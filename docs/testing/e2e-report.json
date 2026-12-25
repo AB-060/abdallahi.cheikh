@@ -1,6 +1,6 @@
 {
   "url": "http://localhost:5173",
-  "date": "2026-12-25T14:07:56.943Z",
+  "date": "2026-12-25T14:50:37.864Z",
   "runs": [
     {
       "profile": "desktop",
@@ -111,22 +111,22 @@
           "detail": ""
         },
         {
-          "name": "Idle (or the smoking gesture) playing (mixer +1.30 s)",
+          "name": "Idle (or the smoking gesture) playing (mixer +1.50 s)",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "particle smoke emitting (32 new particles in 1.5 s, 161 alive)",
+          "name": "particle smoke emitting (33 new particles in 1.5 s, 102 alive)",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "smoke never disappeared during the journey (min 136 live particles over 922 samples)",
+          "name": "smoke never disappeared during the journey (min 89 live particles over 834 samples)",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "kept smoking during the journey (6 drags started while scrolling)",
+          "name": "kept smoking during the journey (5 drags started while scrolling)",
           "ok": true,
           "detail": ""
         },
@@ -172,34 +172,34 @@
         }
       ],
       "fps": {
-        "intro": 23,
-        "identity": 31,
-        "about": 21,
-        "skills": 22,
-        "projects": 30,
-        "contact": 25
+        "intro": 40,
+        "identity": 57,
+        "about": 47,
+        "skills": 40,
+        "projects": 60,
+        "contact": 45
       },
-      "loadMs": 20078,
+      "loadMs": 6130,
       "portal": {
-        "x": -0.000007712523689248237,
-        "y": -0.000009395236219076989,
-        "r": 0.8395552699458738,
+        "x": -0.0000014396519376251438,
+        "y": -0.0000017537375802288782,
+        "r": 0.8395526528280106,
         "aspect": 1.6,
         "inside": [
-          0.7809010663549489,
-          0.7782220762217393
+          0.7809420615787959,
+          0.7782214428829537
         ]
       },
       "architecture": {
         "glbRequests": 1,
         "idle": true,
-        "dt": 1.300500000000028,
-        "emittedDelta": 32,
-        "alive": 161,
-        "smokeMin": 136,
-        "samples": 922,
+        "dt": 1.5002000000029483,
+        "emittedDelta": 33,
+        "alive": 102,
+        "smokeMin": 89,
+        "samples": 834,
         "binMin": 0.9,
-        "drags": 6,
+        "drags": 5,
         "same": {
           "scene": true,
           "renderer": true,
@@ -212,7 +212,7 @@
         "binTimeForward": true,
         "ribbonHidden": true,
         "c0": {
-          "sceneId": "c0e3059b-880b-418d-bd58-ed124f52d5de",
+          "sceneId": "ef27888e-74cb-44fb-be04-ad74bde67ab6",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -228,7 +228,7 @@
           "drawCalls": 47
         },
         "cMid": {
-          "sceneId": "c0e3059b-880b-418d-bd58-ed124f52d5de",
+          "sceneId": "ef27888e-74cb-44fb-be04-ad74bde67ab6",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -244,7 +244,7 @@
           "drawCalls": 105
         },
         "c1": {
-          "sceneId": "c0e3059b-880b-418d-bd58-ed124f52d5de",
+          "sceneId": "ef27888e-74cb-44fb-be04-ad74bde67ab6",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -350,17 +350,17 @@
           "detail": ""
         },
         {
-          "name": "Idle (or the smoking gesture) playing (mixer +1.34 s)",
+          "name": "Idle (or the smoking gesture) playing (mixer +1.50 s)",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "particle smoke emitting (28 new particles in 1.5 s, 154 alive)",
+          "name": "particle smoke emitting (33 new particles in 1.5 s, 176 alive)",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "smoke never disappeared during the journey (min 127 live particles over 595 samples)",
+          "name": "smoke never disappeared during the journey (min 102 live particles over 602 samples)",
           "ok": true,
           "detail": ""
         },
@@ -411,28 +411,28 @@
         }
       ],
       "fps": {
-        "intro": 16,
-        "identity": 32
+        "intro": 30,
+        "identity": 33
       },
-      "loadMs": 9253,
+      "loadMs": 3096,
       "portal": {
         "x": 0,
         "y": -5.0108094455057315e-17,
         "r": 0.5867336683417085,
         "aspect": 0.6984924623115578,
         "inside": [
-          0.7695304702180883,
+          0.769513073202582,
           0.7715917329050661
         ]
       },
       "architecture": {
         "glbRequests": 1,
         "idle": true,
-        "dt": 1.3432999999970292,
-        "emittedDelta": 28,
-        "alive": 154,
-        "smokeMin": 127,
-        "samples": 595,
+        "dt": 1.500099999997829,
+        "emittedDelta": 33,
+        "alive": 176,
+        "smokeMin": 102,
+        "samples": 602,
         "binMin": 0.9,
         "drags": 3,
         "same": {
@@ -447,7 +447,7 @@
         "binTimeForward": true,
         "ribbonHidden": true,
         "c0": {
-          "sceneId": "6584c1f3-d6a8-4671-a013-192bbc05ce26",
+          "sceneId": "ef429a1a-53a5-48bd-a589-2aa51f7e914d",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -463,7 +463,7 @@
           "drawCalls": 47
         },
         "cMid": {
-          "sceneId": "6584c1f3-d6a8-4671-a013-192bbc05ce26",
+          "sceneId": "ef429a1a-53a5-48bd-a589-2aa51f7e914d",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -479,7 +479,7 @@
           "drawCalls": 97
         },
         "c1": {
-          "sceneId": "6584c1f3-d6a8-4671-a013-192bbc05ce26",
+          "sceneId": "ef429a1a-53a5-48bd-a589-2aa51f7e914d",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -590,12 +590,12 @@
           "detail": ""
         },
         {
-          "name": "particle smoke emitting (33 new particles in 1.5 s, 132 alive)",
+          "name": "particle smoke emitting (33 new particles in 1.5 s, 150 alive)",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "smoke never disappeared during the journey (min 100 live particles over 580 samples)",
+          "name": "smoke never disappeared during the journey (min 80 live particles over 543 samples)",
           "ok": true,
           "detail": ""
         },
@@ -646,28 +646,28 @@
         }
       ],
       "fps": {
-        "intro": 43,
-        "identity": 50
+        "intro": 60,
+        "identity": 60
       },
-      "loadMs": 8953,
+      "loadMs": 2816,
       "portal": {
         "x": 0,
         "y": 0,
         "r": 0.4124910607866506,
         "aspect": 0.49106078665077474,
         "inside": [
-          0.7427285600418886,
+          0.7418261428457315,
           0.7510005771814199
         ]
       },
       "architecture": {
         "glbRequests": 1,
         "idle": true,
-        "dt": 1.5000000000000284,
+        "dt": 1.4999999999999432,
         "emittedDelta": 33,
-        "alive": 132,
-        "smokeMin": 100,
-        "samples": 580,
+        "alive": 150,
+        "smokeMin": 80,
+        "samples": 543,
         "binMin": 0.9,
         "drags": 3,
         "same": {
@@ -682,7 +682,7 @@
         "binTimeForward": true,
         "ribbonHidden": true,
         "c0": {
-          "sceneId": "64d248b5-c77c-47e1-b500-3e2ee8119f68",
+          "sceneId": "439eaf74-9bf5-4c08-937a-e4357b2724db",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -698,7 +698,7 @@
           "drawCalls": 47
         },
         "cMid": {
-          "sceneId": "64d248b5-c77c-47e1-b500-3e2ee8119f68",
+          "sceneId": "439eaf74-9bf5-4c08-937a-e4357b2724db",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -714,7 +714,7 @@
           "drawCalls": 89
         },
         "c1": {
-          "sceneId": "64d248b5-c77c-47e1-b500-3e2ee8119f68",
+          "sceneId": "439eaf74-9bf5-4c08-937a-e4357b2724db",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -805,17 +805,17 @@
           "detail": ""
         },
         {
-          "name": "Idle (or the smoking gesture) playing (mixer +1.10 s)",
+          "name": "Idle (or the smoking gesture) playing (mixer +1.50 s)",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "particle smoke emitting (23 new particles in 1.5 s, 132 alive)",
+          "name": "particle smoke emitting (36 new particles in 1.5 s, 140 alive)",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "smoke never disappeared during the journey (min 129 live particles over 262 samples)",
+          "name": "smoke never disappeared during the journey (min 83 live particles over 204 samples)",
           "ok": true,
           "detail": ""
         },
@@ -861,28 +861,28 @@
         }
       ],
       "fps": {
-        "intro": 22,
-        "identity": 29
+        "intro": 44,
+        "identity": 60
       },
-      "loadMs": 8777,
+      "loadMs": 2927,
       "portal": {
         "x": 0,
         "y": -1.4347497549002024e-16,
         "r": 0.8399999999999999,
         "aspect": 1.6,
         "inside": [
-          0.7806677363878497,
+          0.780664824975922,
           0.7798055940854092
         ]
       },
       "architecture": {
         "glbRequests": 1,
         "idle": true,
-        "dt": 1.09999999999998,
-        "emittedDelta": 23,
-        "alive": 132,
-        "smokeMin": 129,
-        "samples": 262,
+        "dt": 1.4990999999977532,
+        "emittedDelta": 36,
+        "alive": 140,
+        "smokeMin": 83,
+        "samples": 204,
         "binMin": 0.9,
         "drags": 1,
         "same": {
@@ -897,7 +897,7 @@
         "binTimeForward": false,
         "ribbonHidden": true,
         "c0": {
-          "sceneId": "ca002ff0-8c77-4283-a272-96280d7886cf",
+          "sceneId": "28e85073-cc2d-4d8f-b26a-5528bba3d261",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -913,7 +913,7 @@
           "drawCalls": 47
         },
         "cMid": {
-          "sceneId": "ca002ff0-8c77-4283-a272-96280d7886cf",
+          "sceneId": "28e85073-cc2d-4d8f-b26a-5528bba3d261",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -929,7 +929,7 @@
           "drawCalls": 105
         },
         "c1": {
-          "sceneId": "ca002ff0-8c77-4283-a272-96280d7886cf",
+          "sceneId": "28e85073-cc2d-4d8f-b26a-5528bba3d261",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -1029,10 +1029,10 @@
         }
       ],
       "fps": {
-        "intro": 6,
-        "identity": 9
+        "intro": 35,
+        "identity": 40
       },
-      "loadMs": 2900
+      "loadMs": 945
     },
     {
       "profile": "still-mobile",
@@ -1117,10 +1117,10 @@
         }
       ],
       "fps": {
-        "intro": 19,
-        "identity": 21
+        "intro": 54,
+        "identity": 59
       },
-      "loadMs": 2306
+      "loadMs": 614
     }
   ],
   "links": [
