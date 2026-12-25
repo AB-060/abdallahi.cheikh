@@ -6,6 +6,7 @@ import { motion } from '../lib/store';
 import { prefersReducedMotion } from '../lib/device';
 import { MONUMENT_TOP, riseAt } from './keyframes';
 import { Smoke, smokeState } from './Smoke';
+import { createSunglasses, disposeSunglasses } from './Sunglasses';
 
 export const AVATAR_URL = '/models/character.glb';
 
@@ -14,7 +15,8 @@ const NO_SHADOW = /hair|beard|eyebrow|eyelash|eyes|smoke/i;
 
 /**
  * The approved avatar, used exactly as exported: same meshes, materials and animations.
- * Only runtime flags are set (shadows, culling, render order of the smoke).
+ * Only runtime flags are set (shadows, culling, render order of the smoke), and one accessory
+ * is added at runtime: sunglasses parented to the head bone (Sunglasses.ts).
  */
 export function Avatar({ shadows = true }: { shadows?: boolean }) {
   const group = useRef<THREE.Group>(null!);
@@ -39,6 +41,17 @@ export function Avatar({ shadows = true }: { shadows?: boolean }) {
       if (/smoke/i.test(m.name)) m.visible = false;
     });
   }, [scene, shadows]);
+
+  // sunglasses: a child of the head bone, so they follow every head movement and animation
+  useEffect(() => {
+    if (!head) return;
+    const glasses = createSunglasses();
+    head.add(glasses);
+    return () => {
+      head.remove(glasses);
+      disposeSunglasses(glasses);
+    };
+  }, [head]);
 
   useEffect(() => {
     actions.Idle?.reset().play();
