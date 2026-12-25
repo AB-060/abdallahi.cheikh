@@ -6,7 +6,7 @@ import { Loader } from './ui/Loader';
 import { EnterGate } from './ui/EnterGate';
 import { HUD } from './ui/HUD';
 import { Sections } from './ui/Sections';
-import { Fallback } from './ui/Fallback';
+import { StillScene } from './ui/StillScene';
 
 // three.js + the scene are split out of the first bundle and loaded lazily
 const Experience = lazy(() => import('./experience/Experience'));
@@ -48,20 +48,23 @@ export default function App() {
     return initJourney(journeyRef.current.querySelector('#journey') as HTMLElement);
   }, [entered]);
 
+  // without WebGL (or if the 3D scene fails) the same page runs over frames rendered from the scene
+  const still = !webgl || !!error;
   useEffect(() => {
-    if (!webgl || error) document.documentElement.classList.remove('is-locked');
-  }, [webgl, error]);
-
-  if (!webgl) return <Fallback reason="Your browser does not support WebGL. Here is the still version." />;
-  if (error) return <Fallback reason={error} />;
+    if (still) console.info('[portfolio] WebGL unavailable: showing the pre-rendered version.', error ?? '');
+  }, [still, error]);
 
   return (
     <>
-      <SceneBoundary>
-        <Suspense fallback={null}>
-          <Experience />
-        </Suspense>
-      </SceneBoundary>
+      {still ? (
+        <StillScene />
+      ) : (
+        <SceneBoundary>
+          <Suspense fallback={null}>
+            <Experience />
+          </Suspense>
+        </SceneBoundary>
+      )}
       <div className="vignette" aria-hidden />
       <div className="grain" aria-hidden />
       <HUD />

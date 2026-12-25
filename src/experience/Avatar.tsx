@@ -57,19 +57,38 @@ export function Avatar({ shadows = true }: { shadows?: boolean }) {
     return () => mixer.removeEventListener('finished', onFinish as never);
   }, [actions, mixer]);
 
-  /** click on the avatar: one drag of the cigarette */
-  const onClick = (e: ThreeEvent<MouseEvent>) => {
-    e.stopPropagation();
-    // clicks on links, buttons or text panels above the canvas are not meant for the avatar
-    if ((e.nativeEvent.target as HTMLElement | null)?.closest?.('a, button, [data-reveal]')) return;
+  /** one drag of the cigarette: hand to the lips, exhale, back to Idle */
+  const smoke = () => {
     const g = actions.SmokeGesture, idle = actions.Idle;
-    if (!g || !idle || busy.current || motion.enter < 1) return;
+    if (!g || !idle || busy.current) return false;
     busy.current = true;
     g.reset();
     g.setLoop(THREE.LoopOnce, 1);
     g.clampWhenFinished = false;
     g.crossFadeFrom(idle, 0.5, false).play();
+    return true;
   };
+
+  /** click on the avatar: an extra drag on demand */
+  const onClick = (e: ThreeEvent<MouseEvent>) => {
+    e.stopPropagation();
+    // clicks on links, buttons or text panels above the canvas are not meant for the avatar
+    if ((e.nativeEvent.target as HTMLElement | null)?.closest?.('a, button, [data-reveal]')) return;
+    if (motion.enter < 1) return; // in the intro a click means "enter"
+    smoke();
+  };
+
+  // he smokes on his own: a first drag soon after the page opens, then every 9 to 14 s.
+  // Never during the enter transition, where the camera is moving fast.
+  const nextDrag = useRef(3.5);
+  const elapsed = useRef(0);
+  useFrame((_, dt) => {
+    elapsed.current += dt;
+    if (import.meta.env.DEV && (window as unknown as { __exp?: { noAutoSmoke?: boolean } }).__exp?.noAutoSmoke) return;
+    const transitioning = motion.enter > 0 && motion.enter < 1;
+    if (elapsed.current < nextDrag.current || transitioning || busy.current) return;
+    if (smoke()) nextDrag.current = elapsed.current + 7 + 9 + Math.random() * 5; // 7 s gesture + pause
+  });
 
   // runs after useAnimations' mixer update (same priority, registered later)
   useFrame((_, dt) => {
