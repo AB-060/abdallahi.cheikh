@@ -58,6 +58,8 @@ node tools/capture-stills.mjs
 
 ## Deployment (Vercel)
 
+**Live site: https://abdallahi-cheikh.vercel.app**
+
 The site is a static Vite build, deployed on Vercel (Hobby plan) from this GitHub repository.
 Every push to `main` deploys to production; other branches and pull requests get preview
 deployments.
