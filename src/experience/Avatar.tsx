@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { motion } from '../lib/store';
 import { prefersReducedMotion } from '../lib/device';
 import { MONUMENT_TOP, riseAt } from './keyframes';
+import { Smoke, smokeState } from './Smoke';
 
 export const AVATAR_URL = '/models/character.glb';
 
@@ -23,6 +24,7 @@ export function Avatar({ shadows = true }: { shadows?: boolean }) {
   const head = useMemo(() => scene.getObjectByName('head') as THREE.Bone | undefined, [scene]);
   const ember = useMemo(() => scene.getObjectByName('EmberTip'), [scene]);
   const busy = useRef(false);
+  const returning = useRef(false);
   const look = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
@@ -32,27 +34,26 @@ export function Avatar({ shadows = true }: { shadows?: boolean }) {
       m.frustumCulled = false; // skinned + posed: bounds are the bind pose
       m.castShadow = shadows && !NO_SHADOW.test(m.name);
       m.receiveShadow = shadows && !/smoke/i.test(m.name);
-      if (/smoke/i.test(m.name)) {
-        const mat = m.material as THREE.MeshStandardMaterial;
-        mat.depthWrite = false;
-        m.renderOrder = 10;
-      }
+      // the ribbon of smoke baked into the GLB shrinks away during the gesture; the live particle
+      // system (Smoke.tsx) replaces it, so the mesh is only hidden here (the asset is unchanged)
+      if (/smoke/i.test(m.name)) m.visible = false;
     });
   }, [scene, shadows]);
 
   useEffect(() => {
     actions.Idle?.reset().play();
-    actions.SmokeDrift?.reset().play();
     const onFinish = (e: { action: THREE.AnimationAction }) => {
-      if (e.action === actions.SmokeGesture && actions.Idle) {
-        actions.Idle.reset().crossFadeFrom(actions.SmokeGesture, 0.6, false).play();
+      if (e.action === actions.SmokeGesture) {
+        // Idle is already back at full weight (see the blend below); just release the gesture
+        e.action.stop();
         busy.current = false;
+        returning.current = false;
       }
     };
     mixer.addEventListener('finished', onFinish as never);
     if (import.meta.env.DEV) {
       const w = window as unknown as { __exp?: Record<string, unknown> };
-      if (w.__exp) w.__exp.avatar = { mixer, actions, scene };
+      if (w.__exp) w.__exp.avatar = { mixer, actions, scene, group: group.current };
     }
     return () => mixer.removeEventListener('finished', onFinish as never);
   }, [actions, mixer]);
@@ -64,10 +65,33 @@ export function Avatar({ shadows = true }: { shadows?: boolean }) {
     busy.current = true;
     g.reset();
     g.setLoop(THREE.LoopOnce, 1);
-    g.clampWhenFinished = false;
+    g.clampWhenFinished = true; // hold the last pose while Idle fades back in
+    idle.enabled = true;
     g.crossFadeFrom(idle, 0.5, false).play();
     return true;
   };
+
+  // blend back to Idle *before* the gesture ends: fading in from a finished (disabled) action
+  // would pass through the rest pose for a moment (arms spreading out)
+  useFrame(() => {
+    const g = actions.SmokeGesture, idle = actions.Idle;
+    if (!busy.current || !g || !idle) return;
+    if (returning.current) {
+      // three disables an action whose fade-out completes, before it reaches its end and fires
+      // 'finished': release the gesture here so the next drag can start
+      if (!g.enabled || g.getEffectiveWeight() === 0) {
+        g.stop();
+        busy.current = false;
+        returning.current = false;
+      }
+      return;
+    }
+    if (g.time >= g.getClip().duration - 0.8) {
+      returning.current = true;
+      idle.reset().play();
+      idle.crossFadeFrom(g, 0.7, false);
+    }
+  });
 
   /** click on the avatar: an extra drag on demand */
   const onClick = (e: ThreeEvent<MouseEvent>) => {
@@ -101,6 +125,10 @@ export function Avatar({ shadows = true }: { shadows?: boolean }) {
       look.current.y = THREE.MathUtils.damp(look.current.y, motion.pointer.y, 2, dt);
       head.rotateY(-look.current.x * 0.14);
       head.rotateX(-look.current.y * 0.06);
+      // slow, irregular head movement on top of Idle so he never looks frozen
+      const tt = performance.now() / 1000;
+      head.rotateY(Math.sin(tt * 0.31) * 0.035 + Math.sin(tt * 0.113 + 1.7) * 0.03);
+      head.rotateX(Math.sin(tt * 0.23 + 0.6) * 0.018);
     }
   });
 
@@ -113,6 +141,7 @@ export function Avatar({ shadows = true }: { shadows?: boolean }) {
         onPointerOut={() => (document.body.style.cursor = '')}
       />
       {ember && <EmberGlow target={ember} head={scene.getObjectByName('head') ?? null} />}
+      {ember && <Smoke ember={ember} head={head ?? null} actions={actions} count={reduced ? 140 : 220} />}
     </group>
   );
 }
@@ -152,7 +181,8 @@ function EmberGlow({ target, head }: { target: THREE.Object3D; head: THREE.Objec
     parent.worldToLocal(wp);
     sprite.current.position.copy(wp);
     light.current.position.copy(wp);
-    sprite.current.scale.setScalar(0.05 * flicker * (0.35 + 0.65 * near));
+    // drawing on the cigarette: the ember burns brighter (its light stays off near the face)
+    sprite.current.scale.setScalar(0.05 * flicker * (0.35 + 0.65 * near + 1.1 * smokeState.inhale));
     light.current.intensity = 0.05 * flicker * near;
   });
   return (

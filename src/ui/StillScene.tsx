@@ -61,11 +61,15 @@ export function StillScene() {
     let py = 0;
     let raf = 0;
     const t0 = performance.now();
+    let last = t0;
     const tick = (now: number) => {
       const t = (now - t0) / 1000;
+      const dt = Math.min(0.25, (now - last) / 1000);
+      last = now;
       // position along ORDER: the enter transition covers intro → rise → identity, then scroll
       const target = motion.enter < 1 ? motion.enter * 2 : 2 + motion.progress;
-      smooth += (target - smooth) * (reduced ? 1 : 0.08);
+      // time-based easing: the same feel at 30 or 120 frames per second
+      smooth += (target - smooth) * (reduced ? 1 : 1 - Math.exp(-dt * 4.5));
       motion.smooth = Math.max(0, smooth - 2);
       const i = Math.min(ORDER.length - 1, Math.floor(smooth));
       const f = smooth - i;
@@ -81,8 +85,9 @@ export function StillScene() {
       }
       // slow push-in and a little pointer parallax so the stills feel like a camera
       if (!reduced) {
-        px += (motion.pointer.x - px) * 0.05;
-        py += (motion.pointer.y - py) * 0.05;
+        const kp = 1 - Math.exp(-dt * 3);
+        px += (motion.pointer.x - px) * kp;
+        py += (motion.pointer.y - py) * kp;
         const s = 1.06 + 0.015 * Math.sin(t * 0.12);
         root.current!.style.transform = `scale(${s.toFixed(4)}) translate(${(-px * 0.8).toFixed(3)}%, ${(py * 0.6).toFixed(3)}%)`;
       }
