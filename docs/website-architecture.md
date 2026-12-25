@@ -48,7 +48,7 @@ Low-frequency UI state (loaded, entered, current section, sound) lives in a tiny
 | `src/experience/keyframes.ts` | Camera shots (desktop and portrait sets) and `resolveShot`. |
 | `src/experience/CameraRig.tsx` | Intro shot → enter sweep → per-section shots. Also damping, pointer parallax and fog distance. |
 | `src/experience/Avatar.tsx` | Loads the approved GLB and plays its clips. Also the ember glow and the head following the pointer. |
-| `src/experience/Sunglasses.ts` | Black acetate sunglasses built at runtime and added to the avatar's `head` bone, so they follow every head movement and animation. Fitted from measurements of the model; the GLB is not modified. |
+| `src/experience/Sunglasses.ts` | Black acetate sunglasses built at runtime and added to the avatar's `head` bone, so they follow every head movement and animation. Made to measure from the skinned face in head space (eye centres, nose bridge, brows, cheeks, sides of the head, ears): wrapped front with 6° pantoscopic tilt, keyhole bridge on the nose, tapered temple arms swept along the head onto the ears. The GLB is not modified. |
 | `src/experience/NameMonument.tsx` | Per-letter extruded `TextGeometry` spelling "ABDALLAHI MED SIDINA". The avatar stands on the E of MED. |
 | `src/experience/SkillsRing.tsx` | Skill words orbiting the avatar in the Skills scene, always turned toward the camera. |
 | `src/experience/Portal.tsx` | The intro portal: a camera-facing ring centred on the line of sight through the avatar, with glow, rotating ticks, a ring of code and a backlight. It publishes its screen position for the binary field. |
