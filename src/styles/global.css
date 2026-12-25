@@ -792,8 +792,11 @@ canvas.webgl {
   .panel--right {
     margin-right: 0;
   }
+  /* taller sections on portrait screens: at each section's anchor the avatar owns the top
+     of the viewport and the text panel arrives from below instead of covering him */
   .sec--about,
   .sec--skills {
+    min-height: 230vh;
     align-items: flex-end;
     padding-bottom: 12vh;
   }

@@ -30,7 +30,7 @@ export const SHOTS_DESKTOP: Shot[] = [
   // about — close, three-quarter from his left, avatar on the right of frame
   { pos: [3.4, head + 0.2, 4.1], subject: [0, head - 0.35, 0.4], shift: -1.05, fov: 32, yaw: 0.45 },
   // skills — high orbit, the skill ring reads as an ellipse around him
-  { pos: [-6.2, top + 6.2, 6.8], subject: [0, top + 0.9, 0.4], shift: 2.3, fov: 38, yaw: -0.25 },
+  { pos: [-6.2, top + 6.2, 6.8], subject: [0, top + 0.9, 0.4], shift: 3.4, fov: 40, yaw: -0.25 },
   // projects — low tracking shot along "SIDINA", letters as architecture
   { pos: [9.5, 1.15, 7.2], subject: [3.2, top + 0.6, 0.4], shift: -2.6, fov: 36, yaw: 0.75 },
   // contact — crane up and back, the monument becomes a signature; avatar in the upper third
@@ -39,9 +39,10 @@ export const SHOTS_DESKTOP: Shot[] = [
 
 export const SHOTS_PORTRAIT: Shot[] = [
   { pos: [-5.5, 2.6, 13.5], subject: [1.4, 2.3, 0], fov: 48, yaw: -0.15 },
-  { pos: [2.2, head + 0.9, 4.6], subject: [0, head - 0.2, 0.4], fov: 42, yaw: 0.35 },
+  // about: aim below the feet so the avatar sits in the upper half, above the text panel
+  { pos: [2.4, head + 1.2, 5.8], subject: [0, head - 1.75, 0.4], fov: 44, yaw: 0.35 },
   { pos: [-4.8, top + 6.5, 6.4], subject: [0, top + 0.7, 0.4], fov: 52, yaw: -0.25 },
-  { pos: [7.0, 1.3, 7.4], subject: [3.0, top + 0.5, 0.4], fov: 50, yaw: 0.7 },
+  { pos: [6.2, 1.6, 7.6], subject: [0.5, top + 0.9, 0.2], fov: 50, yaw: 0.7 },
   { pos: [0, 11.5, 17.5], subject: [0, top - 3.6, 0], fov: 44, yaw: 0 },
 ];
 
