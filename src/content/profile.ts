@@ -6,8 +6,10 @@
  * on the page is a placeholder or an invention. Fill them in to make them appear.
  */
 
-export interface LinkItem {
-  label: string;
+export interface SocialLink {
+  id: 'github' | 'instagram' | 'whatsapp';
+  platform: string;
+  handle: string;
   href: string;
 }
 
@@ -163,7 +165,7 @@ export const profile = {
         { name: 'Backend Architecture', level: 'used', evidence: ['SAHEL-SAT', 'Station'] },
         { name: 'Database Integration', level: 'used', evidence: ['Station', 'Chemam'] },
         { name: 'Server-side Programming', level: 'used', evidence: ['Station (PHP)', 'SAHEL-SAT (Python)'] },
-        { name: 'Node.js', level: 'used', evidence: ['this portfolio (contact API, build tools)'] },
+        { name: 'Node.js', level: 'used', evidence: ['this portfolio (build and sync tools)'] },
       ],
     },
     {
@@ -306,8 +308,11 @@ export const profile = {
   ] as Project[],
 
   contact: {
-    /** The form posts to /api/contact; the recipient is set on the server (CONTACT_TO_EMAIL). */
-    links: [{ label: 'GitHub', href: 'https://github.com/AB-060' }] as LinkItem[],
+    socials: [
+      { id: 'github', platform: 'GitHub', handle: 'AB-060', href: 'https://github.com/AB-060' },
+      { id: 'instagram', platform: 'Instagram', handle: 'abdallahi.sidina', href: 'https://www.instagram.com/abdallahi.sidina/' },
+      { id: 'whatsapp', platform: 'WhatsApp', handle: '+22248115983', href: 'https://wa.me/22248115983' },
+    ] as SocialLink[],
   },
 };
 

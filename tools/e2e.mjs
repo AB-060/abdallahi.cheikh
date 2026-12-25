@@ -289,9 +289,9 @@ for (const prof of profiles) {
         others: projects.querySelectorAll('.ghcard--other').length,
         projectsText: projects.textContent,
         status: q('.ghx__status').className + ' ' + q('.ghx__status').textContent,
-        form: ['email', 'subject', 'description'].map((n) => !!q(`.cform [name=${n}]`)),
-        button: q('.cform__submit')?.textContent,
-        html: document.documentElement.outerHTML,
+        forms: document.querySelectorAll('form, input, textarea, .cform').length,
+        sendButton: /send message/i.test(document.body.textContent),
+        socials: [...document.querySelectorAll('[data-section=contact] .social')].map((a) => ({ platform: a.dataset.platform, text: a.textContent, href: a.getAttribute('href'), target: a.target, rel: a.rel, svg: !!a.querySelector('svg') })),
       };
     });
     const aboutLines = [
@@ -320,10 +320,20 @@ for (const prof of profiles) {
     check('Projects: Digital Twin is not in the listing', !/digital twin/i.test(prof_.projectsText));
     check('Projects: every card links to its github.com/AB-060 repository', prof_.links.every((l, k) => l === `https://github.com/AB-060/${prof_.repos[k]}`));
     check(`Projects: GitHub status shown (${prof_.status.replace(/\s+/g, ' ').slice(0, 70)})`, liveGithub ? /is-live/.test(prof_.status) : /is-unavailable/.test(prof_.status) && /unreachable/.test(prof_.status));
-    check('Contact: email, subject and description fields with a SEND MESSAGE button', prof_.form.every(Boolean) && /SEND MESSAGE/.test(prof_.button || ''));
-    // the recipient lives only in the server environment (.env, git-ignored)
-    const to = (fs.existsSync('.env') ? fs.readFileSync('.env', 'utf8') : '').match(/^CONTACT_TO_EMAIL=(.+)$/m)?.[1]?.trim();
-    if (to) check('Contact: the recipient address is not in the page', !prof_.html.toLowerCase().includes(to.toLowerCase()));
+    check('Contact: no form, fields or SEND MESSAGE button', prof_.forms === 0 && !prof_.sendButton);
+    {
+      const want = [
+        ['github', 'GitHub', 'AB-060', 'https://github.com/AB-060'],
+        ['instagram', 'Instagram', 'abdallahi.sidina', 'https://www.instagram.com/abdallahi.sidina/'],
+        ['whatsapp', 'WhatsApp', '+22248115983', 'https://wa.me/22248115983'],
+      ];
+      const ok = prof_.socials.length === 3 && want.every(([id, name, handle, href], k) => {
+        const s = prof_.socials[k];
+        return s && s.platform === id && s.text.includes(name) && s.text.includes(handle) && s.href === href && s.svg;
+      });
+      check('Contact: GitHub, Instagram and WhatsApp cards with icon, platform name, handle and URL', ok);
+      check('Contact: each card opens in a new tab with rel="noopener noreferrer"', prof_.socials.length === 3 && prof_.socials.every((s) => s.target === '_blank' && /\bnoopener\b/.test(s.rel) && /\bnoreferrer\b/.test(s.rel)));
+    }
   }
 
   if (prof.still) {
@@ -335,6 +345,12 @@ for (const prof of profiles) {
     continue;
   }
   // animation, smoke and architecture evidence
+  // the gesture repeats every 16-21 s; a short scroll can fall between two drags, so give the
+  // avatar up to one more full interval (25 s) to start the missing ones
+  {
+    const need = prof.name === 'desktop' || prof.name === 'reduced' ? 1 : 2;
+    for (let k = 0; k < 50 && (await page.evaluate(() => window.__drags)) < need; k++) await sleep(500);
+  }
   const ev = await page.evaluate(async () => {
     const e = window.__exp, a = e.avatar, S = window.__start;
     clearInterval(window.__sampler);
@@ -395,7 +411,7 @@ const links = [
 report.links = [];
 for (const l of links) {
   try {
-    const r = await fetch(l, { method: 'GET', redirect: 'follow' });
+    const r = await fetch(l, { method: 'GET', redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36' } });
     report.links.push({ url: l, status: r.status });
   } catch (e) {
     report.links.push({ url: l, status: String(e) });

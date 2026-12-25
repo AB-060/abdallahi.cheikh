@@ -871,54 +871,6 @@ canvas.webgl {
   margin: 0 0 56px;
   display: grid;
 }
-.contact__links {
-  list-style: none;
-  margin: 0 auto 70px;
-  padding: 0;
-  display: grid;
-  gap: 0;
-  max-width: 720px;
-  text-align: left;
-}
-.contact__links a {
-  display: grid;
-  grid-template-columns: 120px 1fr auto;
-  align-items: center;
-  gap: 20px;
-  padding: 22px 4px;
-  border-top: 1px solid var(--g800);
-  text-decoration: none;
-  transition: padding 0.5s var(--ease), background 0.5s var(--ease), color 0.4s;
-}
-.contact__links li:last-child a {
-  border-bottom: 1px solid var(--g800);
-}
-.contact__links a span {
-  color: var(--g400);
-}
-.contact__links a strong {
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: clamp(22px, 2.6vw, 36px);
-  letter-spacing: 0.01em;
-}
-.contact__links a i {
-  font-style: normal;
-  font-size: 22px;
-  transition: transform 0.5s var(--ease);
-}
-.contact__links a:hover {
-  background: var(--white);
-  color: var(--black);
-  padding-left: 22px;
-  padding-right: 22px;
-}
-.contact__links a:hover span {
-  color: var(--g600);
-}
-.contact__links a:hover i {
-  transform: rotate(45deg);
-}
 .footer {
   display: flex;
   justify-content: space-between;
@@ -1297,7 +1249,7 @@ canvas.webgl {
   border-style: dashed;
 }
 
-/* ---------------------------------------------------------------- contact form */
+/* ---------------------------------------------------------------- contact: social cards */
 .sec--contact .contact__title {
   /* one line, so the avatar keeps the top of the frame */
   display: flex;
@@ -1307,183 +1259,131 @@ canvas.webgl {
   font-size: clamp(38px, 4.4vw, 76px);
   margin-bottom: 30px;
 }
-.contact__body {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  gap: 48px;
-  align-items: start;
+.socials {
+  list-style: none;
   margin: 0 auto 56px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 980px;
   text-align: left;
 }
-.contact__body .contact__links {
-  margin: 0;
-}
-.cform {
+.social {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px 24px;
-  padding: 26px 26px 22px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 18px 16px;
+  padding: 20px 20px 22px;
   border: 1px solid var(--g800);
-  background: linear-gradient(165deg, rgba(14, 14, 14, 0.82), rgba(0, 0, 0, 0.72));
-}
-.cform__field {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-}
-.cform__field--description,
-.cform__actions {
-  grid-column: 1 / -1;
-}
-.cform__field label {
-  font-size: 10.5px;
-  color: var(--g400);
-  margin-bottom: 8px;
-  transition: color 0.3s;
-}
-.cform__field:focus-within label {
-  color: var(--white);
-}
-.cform input,
-.cform textarea {
-  width: 100%;
-  padding: 10px 0 11px;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--g600);
-  border-radius: 0;
-  color: var(--white);
-  font: 15px/1.5 var(--sans);
-  outline: none;
-  transition: border-color 0.3s;
-}
-.cform textarea {
-  resize: vertical;
-  min-height: 118px;
-  max-height: 40vh;
-}
-.cform input::placeholder,
-.cform textarea::placeholder {
-  color: var(--g600);
-}
-.cform input:disabled,
-.cform textarea:disabled {
-  opacity: 0.55;
-}
-/* the focus line grows from the left */
-.cform__line {
-  position: relative;
-  height: 1px;
-  margin-top: -1px;
-  background: var(--white);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.6s var(--ease);
-}
-.cform__field:focus-within .cform__line {
-  transform: scaleX(1);
-}
-.cform__field.has-error input,
-.cform__field.has-error textarea {
-  border-bottom-style: dashed;
-  border-bottom-color: var(--white);
-}
-.cform__count {
-  position: absolute;
-  right: 0;
-  top: 0;
-  font-size: 10px;
-  color: var(--g600);
-}
-.cform__error {
-  min-height: 1.7em;
-  margin: 6px 0 4px;
-  font-size: 12px;
-  line-height: 1.4;
-  color: var(--white);
-}
-.cform__error:not(:empty)::before {
-  content: '— ';
-  color: var(--g400);
-}
-.cform__hp {
-  position: absolute;
-  left: -10000px;
-  width: 1px;
-  height: 1px;
+  background: linear-gradient(rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.42));
+  backdrop-filter: blur(6px);
+  text-decoration: none;
   overflow: hidden;
+  isolation: isolate;
+  transition: color 0.45s var(--ease), border-color 0.45s var(--ease), transform 0.6s var(--ease);
 }
-.cform__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px 24px;
-  margin-top: 6px;
-}
-.cform__submit {
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-  padding: 15px 22px;
-  border: 1px solid var(--white);
+/* white sweep from the bottom on hover: the card inverts, as the rest of the site does */
+.social::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: var(--white);
-  color: var(--black);
-  font: 12px/1 var(--mono);
-  letter-spacing: 0.28em;
-  cursor: pointer;
-  transition: background 0.35s, color 0.35s, gap 0.5s var(--ease);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition: transform 0.55s var(--ease);
 }
-.cform__submit:hover:not(:disabled) {
-  background: transparent;
-  color: var(--white);
-  gap: 24px;
+.social__index {
+  grid-column: 1 / 3;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--g600);
+  transition: color 0.45s var(--ease);
 }
-.cform__submit i {
-  font-style: normal;
+.social__arrow {
+  grid-column: 3;
+  grid-row: 1;
+  font-size: 18px;
+  transition: transform 0.55s var(--ease);
 }
-.cform__submit:disabled {
-  cursor: progress;
-  background: transparent;
-  color: var(--white);
-}
-.cform.is-sending .cform__submit i {
-  width: 12px;
-  height: 12px;
-  border: 1px solid var(--white);
-  border-top-color: transparent;
+.social__mark {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--g700);
   border-radius: 50%;
-  animation: spin 0.8s linear infinite;
+  transition: border-color 0.45s var(--ease), transform 0.6s var(--ease);
 }
-@keyframes spin {
-  to { transform: rotate(360deg); }
+.social__mark svg {
+  width: 24px;
+  height: 24px;
 }
-.cform__status {
-  flex: 1 1 220px;
-}
-.cform__msg {
-  margin: 0;
+.social__text {
+  grid-column: 2 / 4;
   display: grid;
   gap: 4px;
-  padding-left: 14px;
-  border-left: 1px solid var(--white);
-  animation: msgIn 0.6s var(--ease);
+  min-width: 0;
 }
-.cform__msg strong {
-  font: 11px/1.4 var(--mono);
-  letter-spacing: 0.12em;
+.social__platform {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--g400);
+  transition: color 0.45s var(--ease);
+}
+.social__handle {
+  font-family: var(--display);
   font-weight: 400;
+  font-size: clamp(20px, 1.8vw, 28px);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.cform__msg span {
-  font-size: 13px;
-  color: var(--g200);
+.social:hover,
+.social:focus-visible {
+  color: var(--black);
+  border-color: var(--white);
+  transform: translateY(-4px);
 }
-.cform__msg.is-fail {
-  border-left-style: dashed;
+.social:focus-visible {
+  outline: 1px solid var(--white);
+  outline-offset: 4px;
 }
-@keyframes msgIn {
-  from { opacity: 0; transform: translateX(-8px); }
-  to { opacity: 1; transform: none; }
+.social:hover::before,
+.social:focus-visible::before {
+  transform: scaleY(1);
+}
+.social:hover .social__index,
+.social:hover .social__platform,
+.social:focus-visible .social__index,
+.social:focus-visible .social__platform {
+  color: var(--g600);
+}
+.social:hover .social__mark,
+.social:focus-visible .social__mark {
+  border-color: var(--black);
+  transform: rotate(-8deg) scale(1.05);
+}
+.social:hover .social__arrow,
+.social:focus-visible .social__arrow {
+  transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .social,
+  .social::before,
+  .social__mark,
+  .social__arrow {
+    transition-duration: 0.01s;
+  }
+  .social:hover,
+  .social:focus-visible {
+    transform: none;
+  }
 }
 
 @media (max-width: 1200px) and (min-width: 901px) {
@@ -1508,22 +1408,32 @@ canvas.webgl {
   .sec--projects .ghcard {
     background: linear-gradient(rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.7));
   }
-  .contact__body {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-  }
   .sec--contact .contact__title {
     font-size: clamp(40px, 12vw, 80px);
     margin-bottom: 28px;
   }
-  .cform {
+  .socials {
     grid-template-columns: minmax(0, 1fr);
-    padding: 20px 16px 18px;
-    margin: 0 -6px;
+    gap: 10px;
+    margin-bottom: 40px;
   }
-  .cform__submit {
-    width: 100%;
-    justify-content: center;
+  .social {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto;
+    padding: 14px 16px;
+  }
+  .social__index {
+    display: none;
+  }
+  .social__mark {
+    width: 44px;
+    height: 44px;
+  }
+  .social__text {
+    grid-column: 2;
+  }
+  .social__arrow {
+    grid-column: 3;
   }
 }
 @media (max-width: 600px) {
@@ -1538,8 +1448,7 @@ canvas.webgl {
   .rv {
     transform: none;
   }
-  .ghx__status.is-checking i,
-  .cform.is-sending .cform__submit i {
+  .ghx__status.is-checking i {
     animation: none;
   }
 }
@@ -1756,12 +1665,6 @@ canvas.webgl {
   .identity__scroll {
     display: none;
   }
-  .contact__links a {
-    grid-template-columns: 1fr auto;
-  }
-  .contact__links a span {
-    grid-column: 1 / -1;
-  }
   .sec--projects {
     padding-top: 20vh;
   }
@@ -1857,11 +1760,16 @@ canvas.webgl {
     font-size: clamp(34px, 3.6vw, 56px);
     margin-bottom: 20px;
   }
-  .cform textarea {
-    min-height: 76px;
+  .socials {
+    margin-bottom: 22px;
   }
-  .contact__body {
-    margin-bottom: 18px;
+  .social {
+    gap: 12px 14px;
+    padding: 14px 16px 16px;
+  }
+  .social__mark {
+    width: 44px;
+    height: 44px;
   }
   .sec--contact .contact {
     padding-bottom: calc(var(--pad) * 0.6);
@@ -1869,27 +1777,9 @@ canvas.webgl {
   .sec--contact .eyebrow {
     margin-bottom: 10px;
   }
-  .cform {
-    padding: 18px 22px 14px;
-  }
-  .cform__error {
-    min-height: 1.4em;
-    margin: 4px 0 2px;
-  }
-}
-@media (min-width: 901px) {
-  .contact__body .contact__links a strong {
-    font-size: clamp(18px, 1.6vw, 26px);
-  }
-  .contact__body .contact__links a {
-    grid-template-columns: 1fr auto;
-  }
-  .contact__body .contact__links a span {
-    grid-column: 1 / -1;
-  }
 }
 @media (max-width: 900px) {
-  /* the contact shot is reached as its heading arrives, the avatar above it; the form follows */
+  /* the contact shot is reached as its heading arrives, the avatar above it; the social cards follow */
   .sec--contact {
     min-height: 0;
     padding-top: 70vh;

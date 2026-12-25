@@ -5,12 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit -p . && tsc --noEmit -p tsconfig.server.json && vite build",
+    "build": "tsc --noEmit -p . && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit -p . && tsc --noEmit -p tsconfig.server.json",
+    "typecheck": "tsc --noEmit -p .",
     "fonts": "node tools/build-fonts.mjs",
     "test:e2e": "node tools/e2e.mjs",
-    "test:contact": "node tools/test-contact.mjs",
     "sync:github": "node tools/sync-github.mjs"
   },
   "dependencies": {
@@ -20,13 +19,11 @@
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "gsap": "^3.15.1",
-    "nodemailer": "^11.2.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "three": "^0.188.0"
   },
   "devDependencies": {
-    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.188.0",

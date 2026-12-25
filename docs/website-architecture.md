@@ -48,14 +48,14 @@ Low-frequency UI state (loaded, entered, current section, sound) lives in a tiny
 | `src/experience/keyframes.ts` | Camera shots (desktop and portrait sets) and `resolveShot`. |
 | `src/experience/CameraRig.tsx` | Intro shot → enter sweep → per-section shots. Also damping, pointer parallax and fog distance. |
 | `src/experience/Avatar.tsx` | Loads the approved GLB and plays its clips. Also the ember glow and the head following the pointer. |
+| `src/experience/Sunglasses.ts` | Black acetate sunglasses built at runtime and added to the avatar's `head` bone, so they follow every head movement and animation. Fitted from measurements of the model; the GLB is not modified. |
 | `src/experience/NameMonument.tsx` | Per-letter extruded `TextGeometry` spelling "ABDALLAHI MED SIDINA". The avatar stands on the E of MED. |
 | `src/experience/SkillsRing.tsx` | Skill words orbiting the avatar in the Skills scene, always turned toward the camera. |
 | `src/experience/Portal.tsx` | The intro portal: a camera-facing ring centred on the line of sight through the avatar, with glow, rotating ticks, a ring of code and a backlight. It publishes its screen position for the binary field. |
 | `src/experience/BinaryField.tsx` | The permanent digital environment: code fragments in one instanced mesh (one draw call), wrapped in a box that follows the camera. |
 | `src/experience/Smoke.tsx` | Continuous cigarette smoke: a particle pool simulated in world space, emitted from the `EmberTip` node, with inhale and exhale. |
 | `src/experience/Stage.tsx` | Ground with radial fade and grid, studio lights, environment, light beam, dust. |
-| `src/ui/*` | Loader, EnterGate, HUD (section rail + sound toggle), Sections, SkillsPanel, ProjectsPanel (GitHub cards), ContactForm, StillScene (the pre-rendered version). |
-| `server/contact.ts`, `api/contact.ts` | Contact endpoint: validation, spam traps, rate limit, SMTP / Resend delivery. See [contact-and-projects.md](contact-and-projects.md). |
+| `src/ui/*` | Loader, EnterGate, HUD (section rail + sound toggle), Sections, SkillsPanel, ProjectsPanel (GitHub cards), SocialLinks (contact cards), StillScene (the pre-rendered version). |
 | `src/lib/github.ts` | GitHub projects: committed snapshot, refreshed once per session from the public API. |
 | `tools/capture-stills.mjs` | Renders clean frames of every scene from the real 3D scene into `public/stills/` for the pre-rendered version. |
 | `src/App.tsx` | Picks the 3D or fallback path, lazy-loads the canvas, starts the journey after entering. |

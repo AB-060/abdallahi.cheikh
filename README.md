@@ -56,17 +56,12 @@ in `public/stills/`). After changing the 3D scene, regenerate those frames:
 node tools/capture-stills.mjs
 ```
 
-## Contact form and GitHub projects
+## Contact and GitHub projects
 
-The Contact form posts to a small server endpoint (`api/contact.ts`, also served by `npm run dev`)
-that emails the message through SMTP or Resend. It needs server-side settings: copy `.env.example`
-to `.env` and fill it in (never commit `.env`). Until a provider is configured, the form says the
-message could not be sent. Setup, security model and tests:
+The Contact section is three social cards (GitHub, Instagram, WhatsApp), set in
+`profile.contact.socials`. Each opens in a new tab with `rel="noopener noreferrer"`. There is no
+form and no server: the site is a fully static build. Details:
 [`docs/contact-and-projects.md`](docs/contact-and-projects.md).
-
-```bash
-npm run test:contact     # server + local SMTP + browser tests, nothing leaves the machine
-```
 
 The Projects section lists the public repositories of github.com/AB-060 that have a description.
 It starts from a saved snapshot and refreshes from the public GitHub API in the browser. To
@@ -79,8 +74,9 @@ npm run sync:github
 ## Editing the content
 
 All text, skills and links live in `src/content/profile.ts`. Each skill has a level
-(`used`, `exploring` or `familiar`). A `used` skill must name the repository where it can be
-seen (`evidence`). Empty optional fields (education, screenshots) are simply not rendered, so
+(`used`, `exploring` or `familiar`). A `used` skill is one used in my projects; when it appears in
+a public repository, `evidence` names it and the chip shows it on hover. Levels with no skill are
+not shown in the filters or the legend. Empty optional fields (education, screenshots) are simply not rendered, so
 nothing is ever shown as a placeholder. Projects that are not public GitHub repositories go in
 `otherProjects`.
 
@@ -158,12 +154,10 @@ public/models/          character.glb served by the website
 public/fonts/           Anton typeface JSON for the extruded 3D letters
 public/images/          avatar stills (fallback, social card)
 src/content/            profile.ts: all site content; github-projects.json: GitHub snapshot
-src/experience/         3D scene: camera rig, avatar, name monument, stage, skills ring
+src/experience/         3D scene: camera rig, avatar (+ sunglasses), name monument, stage, skills ring
 src/ui/                 DOM layer: loader, enter gate, HUD, sections, project card, fallback
-src/lib/                scroll journey, motion store, device detection, audio, contact rules, GitHub
-server/                 contact endpoint logic (validation, rate limit, SMTP / Resend)
-api/                    serverless adapter for the contact endpoint
-tools/                  font converter, end-to-end and contact tests, GitHub sync, test SMTP server
+src/lib/                scroll journey, motion store, device detection, audio, GitHub
+tools/                  font converter, end-to-end tests, GitHub sync, stills capture
 scripts/face/           landmark + texture tools (OpenCV/MediaPipe)
 scripts/blender/        Blender pipeline stages 01–10 and helpers
 docs/                   character docs, website architecture, testing report, screenshots

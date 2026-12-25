@@ -1,8 +1,7 @@
 import { profile } from '../content/profile';
-import { sound } from '../lib/audio';
 import { SkillsPanel } from './SkillsPanel';
 import { ProjectsPanel } from './ProjectsPanel';
-import { ContactForm } from './ContactForm';
+import { SocialLinks } from './SocialLinks';
 
 /**
  * The DOM half of the journey. Each <section data-section> is a scroll segment whose camera shot
@@ -133,21 +132,8 @@ export function Sections({ staticMode = false }: { staticMode?: boolean }) {
             <span className="outline">something</span>
             <span>secure.</span>
           </h2>
-          <div className="contact__body">
-            <div data-reveal>
-              <ContactForm />
-            </div>
-            <ul className="contact__links" data-reveal>
-              {p.contact.links.map((l) => (
-                <li key={l.href}>
-                  <a href={l.href} target="_blank" rel="noreferrer" onMouseEnter={() => sound.tick()}>
-                    <span className="mono">{l.label.toUpperCase()}</span>
-                    <strong>{l.href.replace(/^https?:\/\//, '')}</strong>
-                    <i aria-hidden>↗</i>
-                  </a>
-                </li>
-              ))}
-            </ul>
+          <div data-reveal>
+            <SocialLinks />
           </div>
           <footer className="footer mono" data-reveal>
             <span>© {new Date().getFullYear()} {p.name}</span>
