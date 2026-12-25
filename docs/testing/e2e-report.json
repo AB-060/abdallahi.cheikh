@@ -1,6 +1,6 @@
 {
   "url": "http://localhost:5173",
-  "date": "2026-12-25T16:20:13.605Z",
+  "date": "2026-12-25T17:14:57.397Z",
   "runs": [
     {
       "profile": "desktop",
@@ -131,12 +131,22 @@
           "detail": ""
         },
         {
-          "name": "Skills: 85 skills, levels used 52 / exploring 3 / familiar 30",
+          "name": "Skills: 87 skills, levels used 85 / exploring 0 / familiar 2",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "Skills: every \"used in projects\" skill names its evidence",
+          "name": "Skills: databases (incl. MongoDB and Firebase) all \"used in projects\"",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Skills: Memory Management, C, C++, Rust, Linux, System Programming \"used in projects\"",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Skills: every Networking, Cybersecurity and Development tools skill \"used in projects\"",
           "ok": true,
           "detail": ""
         },
@@ -171,32 +181,37 @@
           "detail": ""
         },
         {
-          "name": "Contact: email, subject and description fields with a SEND MESSAGE button",
+          "name": "Contact: no form, fields or SEND MESSAGE button",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "Contact: the recipient address is not in the page",
+          "name": "Contact: GitHub, Instagram and WhatsApp cards with icon, platform name, handle and URL",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "Idle (or the smoking gesture) playing (mixer +1.51 s)",
+          "name": "Contact: each card opens in a new tab with rel=\"noopener noreferrer\"",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "particle smoke emitting (93 new particles in 1.5 s, 216 alive)",
+          "name": "Idle (or the smoking gesture) playing (mixer +1.50 s)",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "smoke never disappeared during the journey (min 123 live particles over 907 samples)",
+          "name": "particle smoke emitting (33 new particles in 1.5 s, 85 alive)",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "kept smoking during the journey (6 drags started while scrolling)",
+          "name": "smoke never disappeared during the journey (min 83 live particles over 825 samples)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "kept smoking during the journey (4 drags started while scrolling)",
           "ok": true,
           "detail": ""
         },
@@ -231,7 +246,7 @@
           "detail": ""
         },
         {
-          "name": "nothing recreated while scrolling back (geometries 69→69, textures 26→26)",
+          "name": "nothing recreated while scrolling back (geometries 84→84, textures 26→26)",
           "ok": true,
           "detail": ""
         },
@@ -242,34 +257,34 @@
         }
       ],
       "fps": {
-        "intro": 32,
-        "identity": 39,
-        "about": 30,
-        "skills": 28,
-        "projects": 43,
-        "contact": 28
+        "intro": 57,
+        "identity": 60,
+        "about": 60,
+        "skills": 55,
+        "projects": 60,
+        "contact": 56
       },
-      "loadMs": 8996,
+      "loadMs": 4154,
       "portal": {
-        "x": -0.0000031000529603024185,
-        "y": -0.000003776393730124502,
-        "r": 0.8395533225162878,
+        "x": -2.313655907862219e-7,
+        "y": -2.81841597338797e-7,
+        "r": 0.8395521538211499,
         "aspect": 1.6,
         "inside": [
-          0.7809560123158371,
-          0.7782215373512277
+          0.7809559852432304,
+          0.7782213382732691
         ]
       },
       "architecture": {
         "glbRequests": 1,
         "idle": true,
-        "dt": 1.5111000000014911,
-        "emittedDelta": 93,
-        "alive": 216,
-        "smokeMin": 123,
-        "samples": 907,
+        "dt": 1.4998999999984193,
+        "emittedDelta": 33,
+        "alive": 85,
+        "smokeMin": 83,
+        "samples": 825,
         "binMin": 0.9,
-        "drags": 6,
+        "drags": 4,
         "same": {
           "scene": true,
           "renderer": true,
@@ -282,7 +297,7 @@
         "binTimeForward": true,
         "ribbonHidden": true,
         "c0": {
-          "sceneId": "794081eb-8228-468f-9bb2-1be56f409007",
+          "sceneId": "b2005117-86eb-4406-bf18-cb5160666f80",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -292,13 +307,13 @@
             "CigaretteSmoke": 1
           },
           "canvases": 1,
-          "geometries": 42,
+          "geometries": 57,
           "textures": 26,
-          "programs": 29,
-          "drawCalls": 47
+          "programs": 33,
+          "drawCalls": 79
         },
         "cMid": {
-          "sceneId": "794081eb-8228-468f-9bb2-1be56f409007",
+          "sceneId": "b2005117-86eb-4406-bf18-cb5160666f80",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -308,13 +323,13 @@
             "CigaretteSmoke": 1
           },
           "canvases": 1,
-          "geometries": 69,
+          "geometries": 84,
           "textures": 26,
-          "programs": 31,
-          "drawCalls": 105
+          "programs": 34,
+          "drawCalls": 137
         },
         "c1": {
-          "sceneId": "794081eb-8228-468f-9bb2-1be56f409007",
+          "sceneId": "b2005117-86eb-4406-bf18-cb5160666f80",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -324,10 +339,10 @@
             "CigaretteSmoke": 1
           },
           "canvases": 1,
-          "geometries": 69,
+          "geometries": 84,
           "textures": 26,
-          "programs": 31,
-          "drawCalls": 107
+          "programs": 34,
+          "drawCalls": 139
         }
       }
     },
@@ -431,12 +446,22 @@
           "detail": ""
         },
         {
-          "name": "Skills: 85 skills, levels used 52 / exploring 3 / familiar 30",
+          "name": "Skills: 87 skills, levels used 85 / exploring 0 / familiar 2",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "Skills: every \"used in projects\" skill names its evidence",
+          "name": "Skills: databases (incl. MongoDB and Firebase) all \"used in projects\"",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Skills: Memory Management, C, C++, Rust, Linux, System Programming \"used in projects\"",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Skills: every Networking, Cybersecurity and Development tools skill \"used in projects\"",
           "ok": true,
           "detail": ""
         },
@@ -471,27 +496,32 @@
           "detail": ""
         },
         {
-          "name": "Contact: email, subject and description fields with a SEND MESSAGE button",
+          "name": "Contact: no form, fields or SEND MESSAGE button",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "Contact: the recipient address is not in the page",
+          "name": "Contact: GitHub, Instagram and WhatsApp cards with icon, platform name, handle and URL",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "Idle (or the smoking gesture) playing (mixer +1.43 s)",
+          "name": "Contact: each card opens in a new tab with rel=\"noopener noreferrer\"",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "particle smoke emitting (30 new particles in 1.5 s, 180 alive)",
+          "name": "Idle (or the smoking gesture) playing (mixer +1.50 s)",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "smoke never disappeared during the journey (min 120 live particles over 598 samples)",
+          "name": "particle smoke emitting (33 new particles in 1.5 s, 206 alive)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "smoke never disappeared during the journey (min 102 live particles over 584 samples)",
           "ok": true,
           "detail": ""
         },
@@ -531,7 +561,7 @@
           "detail": ""
         },
         {
-          "name": "nothing recreated while scrolling back (geometries 65→65, textures 26→26)",
+          "name": "nothing recreated while scrolling back (geometries 80→80, textures 26→26)",
           "ok": true,
           "detail": ""
         },
@@ -542,28 +572,28 @@
         }
       ],
       "fps": {
-        "intro": 22,
-        "identity": 42
+        "intro": 43,
+        "identity": 49
       },
-      "loadMs": 3688,
+      "loadMs": 1841,
       "portal": {
         "x": 0,
         "y": -5.0108094455057315e-17,
         "r": 0.5867336683417085,
         "aspect": 0.6984924623115578,
         "inside": [
-          0.7696025629395613,
+          0.7694834918378773,
           0.7715917329050661
         ]
       },
       "architecture": {
         "glbRequests": 1,
         "idle": true,
-        "dt": 1.433199999995452,
-        "emittedDelta": 30,
-        "alive": 180,
-        "smokeMin": 120,
-        "samples": 598,
+        "dt": 1.5000999999940063,
+        "emittedDelta": 33,
+        "alive": 206,
+        "smokeMin": 102,
+        "samples": 584,
         "binMin": 0.9,
         "drags": 3,
         "same": {
@@ -578,7 +608,7 @@
         "binTimeForward": true,
         "ribbonHidden": true,
         "c0": {
-          "sceneId": "cf808630-4213-4039-9b09-677084ad0994",
+          "sceneId": "c5693a71-ca53-4977-b62c-9fe3ce39814e",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -588,13 +618,13 @@
             "CigaretteSmoke": 1
           },
           "canvases": 1,
-          "geometries": 42,
+          "geometries": 57,
           "textures": 26,
-          "programs": 29,
-          "drawCalls": 47
+          "programs": 33,
+          "drawCalls": 79
         },
         "cMid": {
-          "sceneId": "cf808630-4213-4039-9b09-677084ad0994",
+          "sceneId": "c5693a71-ca53-4977-b62c-9fe3ce39814e",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -604,13 +634,13 @@
             "CigaretteSmoke": 1
           },
           "canvases": 1,
-          "geometries": 65,
+          "geometries": 80,
           "textures": 26,
-          "programs": 31,
-          "drawCalls": 97
+          "programs": 34,
+          "drawCalls": 129
         },
         "c1": {
-          "sceneId": "cf808630-4213-4039-9b09-677084ad0994",
+          "sceneId": "c5693a71-ca53-4977-b62c-9fe3ce39814e",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -620,10 +650,10 @@
             "CigaretteSmoke": 1
           },
           "canvases": 1,
-          "geometries": 65,
+          "geometries": 80,
           "textures": 26,
-          "programs": 31,
-          "drawCalls": 93
+          "programs": 34,
+          "drawCalls": 125
         }
       }
     },
@@ -727,12 +757,22 @@
           "detail": ""
         },
         {
-          "name": "Skills: 85 skills, levels used 52 / exploring 3 / familiar 30",
+          "name": "Skills: 87 skills, levels used 85 / exploring 0 / familiar 2",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "Skills: every \"used in projects\" skill names its evidence",
+          "name": "Skills: databases (incl. MongoDB and Firebase) all \"used in projects\"",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Skills: Memory Management, C, C++, Rust, Linux, System Programming \"used in projects\"",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Skills: every Networking, Cybersecurity and Development tools skill \"used in projects\"",
           "ok": true,
           "detail": ""
         },
@@ -767,12 +807,17 @@
           "detail": ""
         },
         {
-          "name": "Contact: email, subject and description fields with a SEND MESSAGE button",
+          "name": "Contact: no form, fields or SEND MESSAGE button",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "Contact: the recipient address is not in the page",
+          "name": "Contact: GitHub, Instagram and WhatsApp cards with icon, platform name, handle and URL",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Contact: each card opens in a new tab with rel=\"noopener noreferrer\"",
           "ok": true,
           "detail": ""
         },
@@ -782,17 +827,17 @@
           "detail": ""
         },
         {
-          "name": "particle smoke emitting (86 new particles in 1.5 s, 158 alive)",
+          "name": "particle smoke emitting (45 new particles in 1.5 s, 102 alive)",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "smoke never disappeared during the journey (min 84 live particles over 591 samples)",
+          "name": "smoke never disappeared during the journey (min 82 live particles over 363 samples)",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "kept smoking during the journey (3 drags started while scrolling)",
+          "name": "kept smoking during the journey (2 drags started while scrolling)",
           "ok": true,
           "detail": ""
         },
@@ -827,7 +872,7 @@
           "detail": ""
         },
         {
-          "name": "nothing recreated while scrolling back (geometries 65→65, textures 26→26)",
+          "name": "nothing recreated while scrolling back (geometries 79→79, textures 24→24)",
           "ok": true,
           "detail": ""
         },
@@ -838,30 +883,30 @@
         }
       ],
       "fps": {
-        "intro": 57,
-        "identity": 57
+        "intro": 60,
+        "identity": 60
       },
-      "loadMs": 3479,
+      "loadMs": 1783,
       "portal": {
         "x": 0,
         "y": 0,
         "r": 0.4124910607866506,
         "aspect": 0.49106078665077474,
         "inside": [
-          0.7418261428457315,
+          0.7418636051436907,
           0.7510005771814199
         ]
       },
       "architecture": {
         "glbRequests": 1,
         "idle": true,
-        "dt": 1.495200000002896,
-        "emittedDelta": 86,
-        "alive": 158,
-        "smokeMin": 84,
-        "samples": 591,
+        "dt": 1.5004000000059179,
+        "emittedDelta": 45,
+        "alive": 102,
+        "smokeMin": 82,
+        "samples": 363,
         "binMin": 0.9,
-        "drags": 3,
+        "drags": 2,
         "same": {
           "scene": true,
           "renderer": true,
@@ -874,7 +919,7 @@
         "binTimeForward": true,
         "ribbonHidden": true,
         "c0": {
-          "sceneId": "050f8f5d-1fdb-4c9e-ad6c-abbea6038d8e",
+          "sceneId": "7676303b-88e1-46f1-8c3c-02a0df778ae9",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -884,13 +929,13 @@
             "CigaretteSmoke": 1
           },
           "canvases": 1,
-          "geometries": 42,
-          "textures": 26,
-          "programs": 29,
-          "drawCalls": 47
+          "geometries": 56,
+          "textures": 24,
+          "programs": 33,
+          "drawCalls": 79
         },
         "cMid": {
-          "sceneId": "050f8f5d-1fdb-4c9e-ad6c-abbea6038d8e",
+          "sceneId": "7676303b-88e1-46f1-8c3c-02a0df778ae9",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -900,13 +945,13 @@
             "CigaretteSmoke": 1
           },
           "canvases": 1,
-          "geometries": 65,
-          "textures": 26,
-          "programs": 31,
-          "drawCalls": 89
+          "geometries": 79,
+          "textures": 24,
+          "programs": 34,
+          "drawCalls": 121
         },
         "c1": {
-          "sceneId": "050f8f5d-1fdb-4c9e-ad6c-abbea6038d8e",
+          "sceneId": "7676303b-88e1-46f1-8c3c-02a0df778ae9",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -916,10 +961,10 @@
             "CigaretteSmoke": 1
           },
           "canvases": 1,
-          "geometries": 65,
-          "textures": 26,
-          "programs": 31,
-          "drawCalls": 89
+          "geometries": 79,
+          "textures": 24,
+          "programs": 34,
+          "drawCalls": 121
         }
       }
     },
@@ -1008,12 +1053,22 @@
           "detail": ""
         },
         {
-          "name": "Skills: 85 skills, levels used 52 / exploring 3 / familiar 30",
+          "name": "Skills: 87 skills, levels used 85 / exploring 0 / familiar 2",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "Skills: every \"used in projects\" skill names its evidence",
+          "name": "Skills: databases (incl. MongoDB and Firebase) all \"used in projects\"",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Skills: Memory Management, C, C++, Rust, Linux, System Programming \"used in projects\"",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Skills: every Networking, Cybersecurity and Development tools skill \"used in projects\"",
           "ok": true,
           "detail": ""
         },
@@ -1048,27 +1103,32 @@
           "detail": ""
         },
         {
-          "name": "Contact: email, subject and description fields with a SEND MESSAGE button",
+          "name": "Contact: no form, fields or SEND MESSAGE button",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "Contact: the recipient address is not in the page",
+          "name": "Contact: GitHub, Instagram and WhatsApp cards with icon, platform name, handle and URL",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "Idle (or the smoking gesture) playing (mixer +1.50 s)",
+          "name": "Contact: each card opens in a new tab with rel=\"noopener noreferrer\"",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "particle smoke emitting (33 new particles in 1.5 s, 127 alive)",
+          "name": "Idle (or the smoking gesture) playing (mixer +1.52 s)",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "smoke never disappeared during the journey (min 122 live particles over 232 samples)",
+          "name": "particle smoke emitting (38 new particles in 1.5 s, 92 alive)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "smoke never disappeared during the journey (min 82 live particles over 182 samples)",
           "ok": true,
           "detail": ""
         },
@@ -1103,7 +1163,7 @@
           "detail": ""
         },
         {
-          "name": "nothing recreated while scrolling back (geometries 67→67, textures 26→26)",
+          "name": "nothing recreated while scrolling back (geometries 82→82, textures 26→26)",
           "ok": true,
           "detail": ""
         },
@@ -1114,28 +1174,28 @@
         }
       ],
       "fps": {
-        "intro": 32,
-        "identity": 38
+        "intro": 60,
+        "identity": 60
       },
-      "loadMs": 3566,
+      "loadMs": 1697,
       "portal": {
         "x": 0,
         "y": -1.4347497549002024e-16,
         "r": 0.8399999999999999,
         "aspect": 1.6,
         "inside": [
-          0.780664824975922,
+          0.7806668361549826,
           0.7798055940854092
         ]
       },
       "architecture": {
         "glbRequests": 1,
         "idle": true,
-        "dt": 1.4969999999999928,
-        "emittedDelta": 33,
-        "alive": 127,
-        "smokeMin": 122,
-        "samples": 232,
+        "dt": 1.516899999998504,
+        "emittedDelta": 38,
+        "alive": 92,
+        "smokeMin": 82,
+        "samples": 182,
         "binMin": 0.9,
         "drags": 1,
         "same": {
@@ -1150,7 +1210,7 @@
         "binTimeForward": false,
         "ribbonHidden": true,
         "c0": {
-          "sceneId": "9fcea0d4-64e9-454d-a104-c4c961907baa",
+          "sceneId": "fba5a979-6da4-4308-b8be-fb806cfd1241",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -1160,13 +1220,13 @@
             "CigaretteSmoke": 1
           },
           "canvases": 1,
-          "geometries": 42,
+          "geometries": 57,
           "textures": 26,
-          "programs": 29,
-          "drawCalls": 47
+          "programs": 33,
+          "drawCalls": 79
         },
         "cMid": {
-          "sceneId": "9fcea0d4-64e9-454d-a104-c4c961907baa",
+          "sceneId": "fba5a979-6da4-4308-b8be-fb806cfd1241",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -1176,13 +1236,13 @@
             "CigaretteSmoke": 1
           },
           "canvases": 1,
-          "geometries": 67,
+          "geometries": 82,
           "textures": 26,
-          "programs": 31,
-          "drawCalls": 105
+          "programs": 34,
+          "drawCalls": 137
         },
         "c1": {
-          "sceneId": "9fcea0d4-64e9-454d-a104-c4c961907baa",
+          "sceneId": "fba5a979-6da4-4308-b8be-fb806cfd1241",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -1192,10 +1252,10 @@
             "CigaretteSmoke": 1
           },
           "canvases": 1,
-          "geometries": 67,
+          "geometries": 82,
           "textures": 26,
-          "programs": 31,
-          "drawCalls": 107
+          "programs": 34,
+          "drawCalls": 139
         }
       }
     },
@@ -1293,12 +1353,22 @@
           "detail": ""
         },
         {
-          "name": "Skills: 85 skills, levels used 52 / exploring 3 / familiar 30",
+          "name": "Skills: 87 skills, levels used 85 / exploring 0 / familiar 2",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "Skills: every \"used in projects\" skill names its evidence",
+          "name": "Skills: databases (incl. MongoDB and Firebase) all \"used in projects\"",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Skills: Memory Management, C, C++, Rust, Linux, System Programming \"used in projects\"",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Skills: every Networking, Cybersecurity and Development tools skill \"used in projects\"",
           "ok": true,
           "detail": ""
         },
@@ -1333,21 +1403,26 @@
           "detail": ""
         },
         {
-          "name": "Contact: email, subject and description fields with a SEND MESSAGE button",
+          "name": "Contact: no form, fields or SEND MESSAGE button",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "Contact: the recipient address is not in the page",
+          "name": "Contact: GitHub, Instagram and WhatsApp cards with icon, platform name, handle and URL",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Contact: each card opens in a new tab with rel=\"noopener noreferrer\"",
           "ok": true,
           "detail": ""
         }
       ],
       "fps": {
-        "intro": 20,
-        "identity": 19
+        "intro": 52,
+        "identity": 53
       },
-      "loadMs": 1281
+      "loadMs": 611
     },
     {
       "profile": "still-mobile",
@@ -1443,12 +1518,22 @@
           "detail": ""
         },
         {
-          "name": "Skills: 85 skills, levels used 52 / exploring 3 / familiar 30",
+          "name": "Skills: 87 skills, levels used 85 / exploring 0 / familiar 2",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "Skills: every \"used in projects\" skill names its evidence",
+          "name": "Skills: databases (incl. MongoDB and Firebase) all \"used in projects\"",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Skills: Memory Management, C, C++, Rust, Linux, System Programming \"used in projects\"",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Skills: every Networking, Cybersecurity and Development tools skill \"used in projects\"",
           "ok": true,
           "detail": ""
         },
@@ -1483,12 +1568,17 @@
           "detail": ""
         },
         {
-          "name": "Contact: email, subject and description fields with a SEND MESSAGE button",
+          "name": "Contact: no form, fields or SEND MESSAGE button",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "Contact: the recipient address is not in the page",
+          "name": "Contact: GitHub, Instagram and WhatsApp cards with icon, platform name, handle and URL",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Contact: each card opens in a new tab with rel=\"noopener noreferrer\"",
           "ok": true,
           "detail": ""
         }
@@ -1497,12 +1587,20 @@
         "intro": 60,
         "identity": 60
       },
-      "loadMs": 1115
+      "loadMs": 448
     }
   ],
   "links": [
     {
       "url": "https://github.com/AB-060",
+      "status": 200
+    },
+    {
+      "url": "https://www.instagram.com/abdallahi.sidina/",
+      "status": 200
+    },
+    {
+      "url": "https://wa.me/22248115983",
       "status": 200
     },
     {

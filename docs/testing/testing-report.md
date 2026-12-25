@@ -4,15 +4,66 @@ Date: 2026-12-25. Machine: Linux laptop, Intel UHD Graphics 620 (integrated GPU)
 
 Everything below was actually run. The raw output of the last automated run is in [`e2e-report.json`](e2e-report.json). Screenshots are in [`../screenshots/`](../screenshots/).
 
+## Update — sunglasses, skills levels, social contact cards (2026-12-25)
+
+Everything below was run on the final code.
+
+| Suite | Result |
+|---|---|
+| `npm run typecheck` and `npm run build` | no errors |
+| `npm run test:e2e`, 6 profiles | **234 / 234** (desktop 49, tablet 43, mobile 43, reduced motion 39, no WebGL 30, no WebGL mobile 30) |
+| Links (profile, Instagram, WhatsApp, every repository and homepage) | 17 / 17 answer 200 |
+
+**Sunglasses** (`src/experience/Sunglasses.ts`):
+
+- **Attachment:** one `Sunglasses` group, a child of the avatar's `head` bone.
+- **Following the head:** 14 samples were taken during the smoking gesture while the pointer moved. The head had 14 different world orientations. The pose of the glasses relative to the head was identical in all 14.
+- **Fit:** checked on close-up renders from the front, three-quarter, both profiles and during the gesture:
+  - the lenses cover the eyes;
+  - the frame clears the brows, cheeks and nose bridge;
+  - the arms pass outside the hair and rest on the ears.
+- **Single avatar:** the census still reports 1 skeleton, 1 `head` node, 1 canvas and 1 GLB request. The GLB file is unchanged.
+- **Stills:** `public/stills` (the no-WebGL version) was re-captured with the glasses.
+- **Not updated:** the social card image `public/images/og.jpg` is an older render, without the glasses.
+
+**Skills (new checks, every profile):**
+
+- **Databases:** MongoDB, Firebase, Supabase, PostgreSQL, SQL, Database Design, Data Modeling, Authentication and Database Integration are all "used in projects".
+- **Systems programming:** Memory Management, C, C++, Rust, Linux and System Programming are "used in projects".
+- **Networking & infrastructure, Cybersecurity and Development tools:** every skill is "used in projects".
+- **Totals:** 87 skills, of which 85 are used and 2 familiar (Go, Operating Systems). There are no "exploring" skills left, so that filter and legend entry are hidden.
+- **Still checked:** no percentages, years or certifications.
+
+**Contact (new checks, every profile):**
+
+- No `form`, `input` or `textarea`, and no SEND MESSAGE text anywhere in the page.
+- Three cards in this order: GitHub / AB-060, Instagram / abdallahi.sidina, WhatsApp / +22248115983. Each has its icon and exact URL, and opens with `target="_blank"` and `rel="noopener noreferrer"`.
+- The production bundle contains no nodemailer, mail endpoint or form code.
+
+**Layout:** screenshots were taken at 1440×900, 1366×700 and 390×844.
+
+- The cards sit right under the title, with no gap left by the form.
+- Nothing overflows horizontally.
+- The hover state inverts the card.
+
+**Unchanged and re-checked:**
+
+- **Persistent world:** the portal, binary field, camera journey and reverse scroll still pass.
+- **Smoke:** never below 82 live particles.
+- **Recreation:** no geometry or texture is recreated when scrolling back.
+- **Console:** no errors. The only warnings are the deliberate network abort of the GitHub API in tests and a three.js deprecation notice (`THREE.Clock`).
+
+**Flaky check fixed:** the reduced-motion profile could scroll for less than one gesture interval (16–21 s) and see no drag. The check now waits up to one more interval before counting.
+
 ## Update — About, Skills, Projects and Contact (2026-12-25)
 
 Everything below was run on the final code.
 
 | Suite | Result |
 |---|---|
-| `npm run typecheck` (site + server) and `npm run build` | no errors |
+| `npm run typecheck` (site + server, at the time) and `npm run build` | no errors |
 | `npm run test:e2e`, 6 profiles | **217 / 217** (desktop 46, tablet 40, mobile 40, reduced motion 36, no WebGL 27, no WebGL mobile 28) |
-| `npm run test:contact` | **69 / 69** |
+| `npm run test:contact` (removed since, with the form) | **69 / 69** |
 | Links (every repository and homepage on the Projects page) | 15 / 15 answer 200 |
 
 **New e2e checks, on every profile:**
