@@ -1,0 +1,138 @@
+import { useAnimations, useGLTF } from '@react-three/drei';
+import { useFrame, type ThreeEvent } from '@react-three/fiber';
+import { useEffect, useMemo, useRef } from 'react';
+import * as THREE from 'three';
+import { motion } from '../lib/store';
+import { prefersReducedMotion } from '../lib/device';
+import { MONUMENT_TOP, riseAt } from './keyframes';
+
+export const AVATAR_URL = '/models/character.glb';
+
+/** meshes whose alpha-clipped / transparent surfaces must not cast opaque shadows */
+const NO_SHADOW = /hair|beard|eyebrow|eyelash|eyes|smoke/i;
+
+/**
+ * The approved avatar, used exactly as exported: same meshes, materials and animations.
+ * Only runtime flags are set (shadows, culling, render order of the smoke).
+ */
+export function Avatar({ shadows = true }: { shadows?: boolean }) {
+  const group = useRef<THREE.Group>(null!);
+  const { scene, animations } = useGLTF(AVATAR_URL);
+  const { actions, mixer } = useAnimations(animations, group);
+  const reduced = useMemo(prefersReducedMotion, []);
+  const head = useMemo(() => scene.getObjectByName('head') as THREE.Bone | undefined, [scene]);
+  const ember = useMemo(() => scene.getObjectByName('EmberTip'), [scene]);
+  const busy = useRef(false);
+  const look = useRef({ x: 0, y: 0 });
+
+  useEffect(() => {
+    scene.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (!m.isMesh) return;
+      m.frustumCulled = false; // skinned + posed: bounds are the bind pose
+      m.castShadow = shadows && !NO_SHADOW.test(m.name);
+      m.receiveShadow = shadows && !/smoke/i.test(m.name);
+      if (/smoke/i.test(m.name)) {
+        const mat = m.material as THREE.MeshStandardMaterial;
+        mat.depthWrite = false;
+        m.renderOrder = 10;
+      }
+    });
+  }, [scene, shadows]);
+
+  useEffect(() => {
+    actions.Idle?.reset().play();
+    actions.SmokeDrift?.reset().play();
+    const onFinish = (e: { action: THREE.AnimationAction }) => {
+      if (e.action === actions.SmokeGesture && actions.Idle) {
+        actions.Idle.reset().crossFadeFrom(actions.SmokeGesture, 0.6, false).play();
+        busy.current = false;
+      }
+    };
+    mixer.addEventListener('finished', onFinish as never);
+    if (import.meta.env.DEV) {
+      const w = window as unknown as { __exp?: Record<string, unknown> };
+      if (w.__exp) w.__exp.avatar = { mixer, actions, scene };
+    }
+    return () => mixer.removeEventListener('finished', onFinish as never);
+  }, [actions, mixer]);
+
+  /** click on the avatar: one drag of the cigarette */
+  const onClick = (e: ThreeEvent<MouseEvent>) => {
+    e.stopPropagation();
+    const g = actions.SmokeGesture, idle = actions.Idle;
+    if (!g || !idle || busy.current || motion.enter < 1) return;
+    busy.current = true;
+    g.reset();
+    g.setLoop(THREE.LoopOnce, 1);
+    g.clampWhenFinished = false;
+    g.crossFadeFrom(idle, 0.5, false).play();
+  };
+
+  // runs after useAnimations' mixer update (same priority, registered later)
+  useFrame((_, dt) => {
+    const g = group.current;
+    g.position.y = MONUMENT_TOP * riseAt(motion.enter, 0);
+    g.rotation.y = THREE.MathUtils.damp(g.rotation.y, motion.avatarYaw, 2.5, Math.min(dt, 0.05));
+    if (head && !reduced) {
+      // gentle head follow of the pointer, additive on top of the animation
+      look.current.x = THREE.MathUtils.damp(look.current.x, motion.pointer.x, 2, dt);
+      look.current.y = THREE.MathUtils.damp(look.current.y, motion.pointer.y, 2, dt);
+      head.rotateY(-look.current.x * 0.14);
+      head.rotateX(-look.current.y * 0.06);
+    }
+  });
+
+  return (
+    <group ref={group}>
+      <primitive
+        object={scene}
+        onClick={onClick}
+        onPointerOver={() => (document.body.style.cursor = motion.enter >= 1 ? 'pointer' : '')}
+        onPointerOut={() => (document.body.style.cursor = '')}
+      />
+      {ember && <EmberGlow target={ember} />}
+    </group>
+  );
+}
+
+/** Soft glow + tiny warm light following the EmberTip node (the only warm accent in the scene). */
+function EmberGlow({ target }: { target: THREE.Object3D }) {
+  const sprite = useRef<THREE.Sprite>(null!);
+  const light = useRef<THREE.PointLight>(null!);
+  const tex = useMemo(() => {
+    const c = document.createElement('canvas');
+    c.width = c.height = 64;
+    const g = c.getContext('2d')!;
+    const grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grd.addColorStop(0, 'rgba(255,190,140,1)');
+    grd.addColorStop(0.25, 'rgba(255,110,40,0.55)');
+    grd.addColorStop(1, 'rgba(255,80,20,0)');
+    g.fillStyle = grd;
+    g.fillRect(0, 0, 64, 64);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  }, []);
+  const wp = useMemo(() => new THREE.Vector3(), []);
+  useFrame(({ clock }) => {
+    target.getWorldPosition(wp);
+    const flicker = 0.85 + 0.15 * Math.sin(clock.elapsedTime * 7.3) * Math.sin(clock.elapsedTime * 3.1);
+    const parent = sprite.current.parent!;
+    parent.worldToLocal(wp);
+    sprite.current.position.copy(wp);
+    light.current.position.copy(wp);
+    sprite.current.scale.setScalar(0.05 * flicker);
+    light.current.intensity = 0.05 * flicker;
+  });
+  return (
+    <>
+      <sprite ref={sprite}>
+        <spriteMaterial map={tex} blending={THREE.AdditiveBlending} depthWrite={false} transparent />
+      </sprite>
+      <pointLight ref={light} color="#ff8a3c" distance={0.45} decay={2} />
+    </>
+  );
+}
+
+useGLTF.preload(AVATAR_URL);
