@@ -4,6 +4,46 @@ Date: 2026-12-25. Machine: Linux laptop, Intel UHD Graphics 620 (integrated GPU)
 
 Everything below was actually run. The raw output of the last automated run is in [`e2e-report.json`](e2e-report.json). Screenshots are in [`../screenshots/`](../screenshots/).
 
+## Update — Projects title, removed texts, refined sunglasses (2026-12-25)
+
+Everything below was run on the final code.
+
+| Suite | Result |
+|---|---|
+| `npm run typecheck` and `npm run build` | no errors |
+| `npm run test:e2e`, 6 profiles | **240 / 240** (desktop 50, tablet 44, mobile 44, reduced motion 40, no WebGL 31, no WebGL mobile 31) |
+| Links | **17 / 17** answer 200 (an earlier run had one network failure on wa.me, which then answered 200 on every retry; the check now retries once) |
+
+**Texts (new checks, every profile):**
+
+- The Projects section title is exactly "Projects", and "GitHub projects" appears nowhere in the page.
+- These texts are absent everywhere, including the production bundle:
+  - "Three.js · React Three Fiber · GSAP · Blender";
+  - "Live from GitHub · N repositories", and the saved/unreachable variants of that status line;
+  - "github.com/AB-060 ↗".
+- The live GitHub refresh still works: on desktop the simulated new repository appears among the cards.
+
+**Sunglasses, made to measure:**
+
+- **New measurements:** the face was measured again in head-bone space. The first fit had used positions skinned twice by mistake, which offset them. The new data covers:
+  - eye centres and corneas;
+  - a height map of the skin, eyebrows and eyelashes;
+  - the sides of the head (skin and hair) at temple height;
+  - the ears.
+- **Fit:**
+  - lenses 47 × 36 mm, their centres 63 mm apart for a 61 mm pupil distance;
+  - the front follows the 3.7° turn of the face in the bone's frame, with a 6° pantoscopic tilt;
+  - the bridge rests on the nose with about 1 mm to spare;
+  - the rims clear brows, lashes and cheeks;
+  - the temple arms run 1.5–3 mm outside the hair, rest on the ears and bend down behind them.
+- **Inspection:** rendered close-ups from the front, the left and right three-quarters, the left and right sides, above and below, at three moments of the smoking gesture, and at very close range. Everything that looked wrong was corrected before the final renders:
+  - arms passing above the ears;
+  - bridge ends showing inside the lens openings;
+  - faceted shading on the bent acetate.
+- **Following the head:** 14 samples during the gesture, with the pointer moving. The head had 14 different orientations; the pose of the glasses relative to the head bone was identical in all of them.
+- **Single avatar:** 1 skeleton, 1 `head` node and 1 `Sunglasses` group. No console errors. Draw calls 75, about 122 k triangles.
+- **Stills:** `public/stills` (the no-WebGL version) was re-captured.
+
 ## Update — sunglasses, skills levels, social contact cards (2026-12-25)
 
 Everything below was run on the final code.

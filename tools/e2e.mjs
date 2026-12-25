@@ -412,12 +412,16 @@ const links = [
 ];
 report.links = [];
 for (const l of links) {
-  try {
-    const r = await fetch(l, { method: 'GET', redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36' } });
-    report.links.push({ url: l, status: r.status });
-  } catch (e) {
-    report.links.push({ url: l, status: String(e) });
+  let status;
+  for (let attempt = 0; attempt < 2 && status !== 200; attempt++) { // one retry on a network blip
+    try {
+      const r = await fetch(l, { method: 'GET', redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36' } });
+      status = r.status;
+    } catch (e) {
+      status = String(e);
+    }
   }
+  report.links.push({ url: l, status });
 }
 for (const l of report.links) console.log(`  link ${l.status} ${l.url}`);
 fs.writeFileSync('docs/testing/e2e-report.json', JSON.stringify(report, null, 2));
