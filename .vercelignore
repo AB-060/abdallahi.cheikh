@@ -1,0 +1,20 @@
+# Never uploaded by a CLI deployment (Git deployments contain none of these either).
+# Personal reference photographs and data derived from them
+photos/
+assets/3d/reference/
+assets/3d/textures/
+assets/3d/source/
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+.claude/
+# Local build and tooling output, documentation media, pipeline scripts
+node_modules/
+dist/
+.vercel/
+docs/
+scripts/
+assets/
+test-results/
+playwright-report/

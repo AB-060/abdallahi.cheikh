@@ -56,6 +56,29 @@ in `public/stills/`). After changing the 3D scene, regenerate those frames:
 node tools/capture-stills.mjs
 ```
 
+## Deployment (Vercel)
+
+The site is a static Vite build, deployed on Vercel (Hobby plan) from this GitHub repository.
+Every push to `main` deploys to production; other branches and pull requests get preview
+deployments.
+
+| Setting | Value |
+|---|---|
+| Framework preset | Vite |
+| Install command | `npm ci` |
+| Build command | `npm run build` (type check, then `vite build`) |
+| Output directory | `dist` |
+| Environment variables | none (see `.env.example`) |
+
+`vercel.json` sets these values and a few response headers:
+
+- long caching for the hashed files in `/assets`;
+- one day of caching for the model, fonts and images;
+- basic security headers;
+- a fallback to `index.html` for paths without a file extension.
+
+`.vercelignore` keeps personal photos, secrets and local tooling out of any CLI upload.
+
 ## Contact and GitHub projects
 
 The Contact section is three social cards (GitHub, Instagram, WhatsApp), set in
