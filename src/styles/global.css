@@ -873,7 +873,7 @@ canvas.webgl {
 }
 .footer {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   gap: 16px;
   flex-wrap: wrap;
   color: var(--g400);
@@ -1137,38 +1137,6 @@ canvas.webgl {
 .sec--projects .panel--wide {
   /* ends before the avatar, who stands just right of centre in the projects shot */
   width: min(760px, 52vw);
-}
-.ghx__status {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 14px;
-  margin: 0 0 26px;
-  color: var(--g400);
-  font-size: 10.5px;
-}
-.ghx__status i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  border: 1px solid var(--g400);
-}
-.ghx__status.is-live i {
-  background: var(--white);
-  border-color: var(--white);
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
-}
-.ghx__status.is-checking i {
-  animation: breathe 1.2s ease-in-out infinite;
-}
-.ghx__status a {
-  color: var(--g200);
-  text-decoration: none;
-  border-bottom: 1px solid var(--g600);
-}
-.ghx__status a:hover {
-  color: var(--white);
-  border-color: var(--white);
 }
 .ghx__grid {
   display: grid;
@@ -1447,9 +1415,6 @@ canvas.webgl {
 @media (prefers-reduced-motion: reduce) {
   .rv {
     transform: none;
-  }
-  .ghx__status.is-checking i {
-    animation: none;
   }
 }
 

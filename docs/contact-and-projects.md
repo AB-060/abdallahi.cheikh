@@ -19,11 +19,11 @@ The Contact section shows three cards, one per platform. They are set in `profil
 
 ## GitHub projects
 
-The Projects section lists the repositories of github.com/AB-060.
+The Projects section (titled "Projects") lists the repositories of github.com/AB-060. No status line, repository count or profile link is shown above the cards: only the cards themselves.
 
 - **Rule:** every repository owned by the account is listed if it is not a fork and has a non-empty description. Excluded: `AB-060` (profile README) and `abdallahi.cheikh` (this website and its 3D digital twin; its files and repository are untouched).
 - **Snapshot:** `npm run sync:github` writes `src/content/github-projects.json` from the public API, with no token needed. Repositories without a description are written to `withoutDescription` for review and are not shown.
-- **Live refresh:** in the browser, `src/lib/github.ts` asks the public API once per session (cached 30 minutes). New described repositories appear, edited descriptions update, and deleted ones disappear. If GitHub is slow or down, the saved snapshot stays and the page says so.
+- **Live refresh:** in the browser, `src/lib/github.ts` asks the public API once per session (cached 30 minutes). New described repositories appear, edited descriptions update, and deleted ones disappear. If GitHub is slow or down, the saved snapshot stays.
 - **Main language:** GitHub labels Flutter apps by their generated desktop runners (C++, CMake). When a repository has a `pubspec.yaml`, the card shows Dart; the GitHub label is kept in the tooltip.
 - **Technologies:** taken from each repository's README, file tree or topics (`profile.github.tech`).
 - **Descriptions:** GitHub's own descriptions are shown word for word, including the French ones. Markdown bold markers are removed. Descriptions cut off at GitHub's 350-character limit end with "…".

@@ -117,7 +117,7 @@ export function Sections({ staticMode = false }: { staticMode?: boolean }) {
         <div className="panel panel--left panel--wide">
           <p className="eyebrow mono" data-reveal>05 — PROJECTS</p>
           <h2 id="h-projects" className="display display--xl" data-reveal>
-            GitHub <span className="outline">projects</span>
+            Projects
           </h2>
           <ProjectsPanel />
         </div>
@@ -137,7 +137,6 @@ export function Sections({ staticMode = false }: { staticMode?: boolean }) {
           </div>
           <footer className="footer mono" data-reveal>
             <span>© {new Date().getFullYear()} {p.name}</span>
-            <span>Three.js · React Three Fiber · GSAP · Blender</span>
           </footer>
         </div>
       </section>

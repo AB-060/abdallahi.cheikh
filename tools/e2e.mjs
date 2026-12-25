@@ -288,7 +288,8 @@ for (const prof of profiles) {
         links: cards.map((c) => c.querySelector('a').href),
         others: projects.querySelectorAll('.ghcard--other').length,
         projectsText: projects.textContent,
-        status: q('.ghx__status').className + ' ' + q('.ghx__status').textContent,
+        projectsTitle: q('#h-projects').textContent.trim(),
+        pageText: document.body.textContent,
         forms: document.querySelectorAll('form, input, textarea, .cform').length,
         sendButton: /send message/i.test(document.body.textContent),
         socials: [...document.querySelectorAll('[data-section=contact] .social')].map((a) => ({ platform: a.dataset.platform, text: a.textContent, href: a.getAttribute('href'), target: a.target, rel: a.rel, svg: !!a.querySelector('svg') })),
@@ -319,7 +320,8 @@ for (const prof of profiles) {
     check('Projects: repositories without a description and excluded ones are not listed', !prof_.repos.includes('e2e-no-description') && !prof_.repos.includes('abdallahi.cheikh') && !prof_.repos.includes('AB-060'));
     check('Projects: Digital Twin is not in the listing', !/digital twin/i.test(prof_.projectsText));
     check('Projects: every card links to its github.com/AB-060 repository', prof_.links.every((l, k) => l === `https://github.com/AB-060/${prof_.repos[k]}`));
-    check(`Projects: GitHub status shown (${prof_.status.replace(/\s+/g, ' ').slice(0, 70)})`, liveGithub ? /is-live/.test(prof_.status) : /is-unavailable/.test(prof_.status) && /unreachable/.test(prof_.status));
+    check(`Projects: section title is "Projects" (${prof_.projectsTitle})`, prof_.projectsTitle === 'Projects' && !/github projects/i.test(prof_.pageText));
+    check('Removed texts absent: technology footer, GitHub status line, github.com/AB-060 ↗', !/Three\.js · React Three Fiber/.test(prof_.pageText) && !/Live from GitHub|repositories ·|· \d+ repositories/i.test(prof_.pageText) && !/github\.com\/AB-060 ↗/.test(prof_.pageText));
     check('Contact: no form, fields or SEND MESSAGE button', prof_.forms === 0 && !prof_.sendButton);
     {
       const want = [

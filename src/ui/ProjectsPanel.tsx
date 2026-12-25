@@ -57,7 +57,7 @@ function GithubCard({ p, n, total }: { p: GithubProject; n: number; total: numbe
 }
 
 export function ProjectsPanel() {
-  const { projects, status, at } = useGithubProjects(true);
+  const { projects } = useGithubProjects(true);
   const others = profile.otherProjects;
   const grid = useReveal<HTMLDivElement>();
   const total = projects.length + others.length;
@@ -71,25 +71,8 @@ export function ProjectsPanel() {
     }
   }, [projects.length]);
 
-  const date = new Date(at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-  const statusText =
-    status === 'checking'
-      ? 'Checking GitHub for updates…'
-      : status === 'live'
-        ? `Live from GitHub · ${projects.length} repositories`
-        : status === 'unavailable'
-          ? `GitHub is unreachable right now · showing the copy saved on ${date}`
-          : `From GitHub · saved on ${date}`;
-
   return (
     <div className="ghx" data-ui>
-      <p className={`ghx__status mono is-${status}`} role="status" aria-live="polite" data-reveal>
-        <i aria-hidden />
-        {statusText}
-        <a href={`https://github.com/${profile.github.user}`} target="_blank" rel="noreferrer">
-          github.com/{profile.github.user} ↗
-        </a>
-      </p>
       <div className="ghx__grid" ref={grid}>
         {projects.map((p, i) => (
           <GithubCard key={p.name} p={p} n={i} total={total} />
