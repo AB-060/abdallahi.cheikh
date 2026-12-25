@@ -53,7 +53,7 @@ export function Avatar({ shadows = true }: { shadows?: boolean }) {
     mixer.addEventListener('finished', onFinish as never);
     if (import.meta.env.DEV) {
       const w = window as unknown as { __exp?: Record<string, unknown> };
-      if (w.__exp) w.__exp.avatar = { mixer, actions, scene, group: group.current };
+      if (w.__exp) w.__exp.avatar = { mixer, actions, scene, group: group.current, smoke: () => smoke() };
     }
     return () => mixer.removeEventListener('finished', onFinish as never);
   }, [actions, mixer]);

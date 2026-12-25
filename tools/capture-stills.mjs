@@ -41,18 +41,12 @@ for (const [layout, viewport] of LAYOUTS) {
     }, [enter, progress]);
     await sleep(4000); // let the damped camera settle
     if (smoking) {
-      await page.evaluate(() => {
-        const { actions } = window.__exp.avatar;
-        const g = actions.SmokeGesture;
-        g.reset();
-        g.setLoop(2200, 1); // THREE.LoopOnce
-        g.crossFadeFrom(actions.Idle, 0.5, false).play();
-      });
+      await page.evaluate(() => window.__exp.avatar.smoke()); // the site's own gesture + blend logic
       await sleep(2600); // hand at the lips
     }
     await page.screenshot({ path: `${OUT}/${layout}-${name}.jpg`, type: 'jpeg', quality: 80 });
     console.log(`${layout}-${name}`);
-    if (smoking) await sleep(5500); // let the gesture finish and return to Idle
+    if (smoking) await sleep(6500); // let the gesture finish and blend back to Idle
   }
   await page.close();
 }

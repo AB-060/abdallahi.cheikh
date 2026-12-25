@@ -59,6 +59,8 @@ for (const prof of profiles) {
   const run = { profile: prof.name, console: [], pageErrors: [], failedRequests: [], checks: [], fps: {} };
   const ctx = await (prof.still ? noGL : browser).newContext(prof.ctx);
   const page = await ctx.newPage();
+  let glbRequests = 0;
+  page.on('request', (r) => r.url().includes('/models/character.glb') && glbRequests++);
   page.on('console', (m) => ['error', 'warning'].includes(m.type()) && run.console.push(`${m.type()}: ${m.text()}`));
   page.on('pageerror', (e) => run.pageErrors.push(String(e)));
   page.on('requestfailed', (r) => run.failedRequests.push(`${r.url()} ${r.failure()?.errorText}`));
@@ -76,13 +78,83 @@ for (const prof of profiles) {
   await page.screenshot({ path: `${SHOTS}/${prof.name}-01-intro.jpg`, quality: 85 });
   run.fps.intro = await fps(page);
 
+  if (!prof.still) {
+    // the portal: centred on screen, inside the viewport, full body inside the circle
+    const portal = await page.evaluate(() => {
+      const { camera } = window.__exp.three;
+      const p = window.__exp.portal;
+      const a = window.__exp.avatar;
+      const V = camera.position.constructor;
+      const aspect = innerWidth / innerHeight;
+      const head = a.scene.getObjectByName('head').getWorldPosition(new V());
+      head.y += 0.17; // top of the head
+      const feet = a.group.getWorldPosition(new V());
+      const inside = [head, feet].map((v) => {
+        v.project(camera);
+        return Math.hypot((v.x - p.ndc.x) * aspect, v.y - p.ndc.y) / p.radius;
+      });
+      return { x: p.ndc.x, y: p.ndc.y, r: p.radius, aspect, inside };
+    });
+    const outer = portal.r * (1.435 / 1.3); // ticks reach R + 0.135
+    check(`portal centred on screen (ndc ${portal.x.toFixed(4)}, ${portal.y.toFixed(4)})`, Math.abs(portal.x) < 0.01 && Math.abs(portal.y) < 0.01);
+    check(`portal fully on screen (outer radius ${outer.toFixed(3)} of ${Math.min(1, portal.aspect).toFixed(3)})`, outer < Math.min(1, portal.aspect));
+    check(`full avatar inside the portal (head ${portal.inside[0].toFixed(2)}, feet ${portal.inside[1].toFixed(2)} of the radius)`, Math.max(...portal.inside) < 0.95);
+    run.portal = portal;
+    const vw = prof.ctx.viewport.width, vh = prof.ctx.viewport.height;
+    const pr = (portal.r * vh) / 2;
+    if (prof.name === 'desktop' || prof.name === 'mobile') {
+      await page.screenshot({ path: `${SHOTS}/${prof.name}-01d-binary-inside-portal.jpg`, quality: 88, clip: { x: Math.max(0, vw / 2 - pr * 0.95), y: Math.max(0, vh / 2 - pr * 0.95), width: Math.min(vw, pr * 0.8), height: Math.min(vh, pr * 1.9) } });
+      if (vw / 2 - pr > 60) await page.screenshot({ path: `${SHOTS}/${prof.name}-01e-binary-outside-portal.jpg`, quality: 88, clip: { x: 0, y: 0, width: vw / 2 - pr * 1.12, height: vh } });
+    }
+    // remember the persistent objects, and sample smoke + binary field during the whole journey
+    await page.evaluate(() => {
+      const e = window.__exp;
+      window.__start = {
+        scene: e.three.scene, gl: e.three.gl, mixer: e.avatar.mixer, binary: e.binary.mesh, smoke: e.smoke.points,
+        avatarScene: e.avatar.scene, census: e.census(), mixerTime: e.avatar.mixer.time, binTime: e.binary.material.uniforms.uTime.value,
+      };
+      window.__smokeMin = 1e9;
+      window.__binMin = 1e9;
+      window.__samples = 0;
+      window.__drags = 0;
+      let wasRunning = e.avatar.actions.SmokeGesture.isRunning();
+      window.__sampler = setInterval(() => {
+        const r = e.avatar.actions.SmokeGesture.isRunning();
+        if (r && !wasRunning) window.__drags++;
+        wasRunning = r;
+        window.__smokeMin = Math.min(window.__smokeMin, e.smoke.state.alive);
+        const b = e.binary.mesh;
+        window.__binMin = Math.min(window.__binMin, b.visible && b.parent ? e.binary.material.uniforms.uGlobal.value : 0);
+        window.__samples++;
+      }, 100);
+    });
+  }
+
   if (!prof.still && prof.name !== 'reduced') {
     let auto = false;
-    for (let k = 0; k < 16 && !auto; k++) {
+    for (let k = 0; k < 46 && !auto; k++) { // first drag ~3.5 s after load, then every 16-21 s
       auto = await page.evaluate(() => window.__exp.avatar.actions.SmokeGesture.isRunning());
       if (!auto) await sleep(500);
     }
     check('the avatar smokes on his own (SmokeGesture without a click)', auto);
+    // and keeps doing it: count drags over a long window later (see the end of the run)
+    // inhale (hand at the lips, ember brighter) then exhale from the mouth
+    let inh = false, exh = false;
+    for (let k = 0; k < 170 && !inh; k++) { // up to one full cycle (~25 s)
+      inh = await page.evaluate(() => window.__exp.smoke.state.inhale > 0.6);
+      if (!inh) await sleep(150);
+    }
+    if (inh && ['desktop', 'mobile'].includes(prof.name)) await page.screenshot({ path: `${SHOTS}/${prof.name}-01b-smoking-inhale.jpg`, quality: 85 });
+    for (let k = 0; k < 40 && !exh; k++) {
+      exh = await page.evaluate(() => window.__exp.smoke.state.exhaling);
+      if (!exh) await sleep(150);
+    }
+    if (exh && ['desktop', 'mobile'].includes(prof.name)) {
+      await sleep(500);
+      await page.screenshot({ path: `${SHOTS}/${prof.name}-01c-smoking-exhale.jpg`, quality: 85 });
+    }
+    check('inhale detected (cigarette at the lips)', inh);
+    check('exhale from the mouth after the inhale', exh);
   }
 
   // enter
@@ -99,7 +171,12 @@ for (const prof of profiles) {
   // forward through every section
   for (let i = 1; i < SECTIONS.length; i++) {
     await scrollToSection(page, i);
-    await sleep(prof.name === 'reduced' ? 1200 : 3200);
+    if (prof.name === 'desktop' && i === 2) {
+      // mid-transition frame: camera travelling, smoke still rising
+      await sleep(700);
+      await page.screenshot({ path: `${SHOTS}/${prof.name}-04c-transition-about-to-skills.jpg`, quality: 85 });
+      await sleep(2500);
+    } else await sleep(prof.name === 'reduced' ? 1200 : 3200);
     const s = await state(page);
     check(`scroll → ${SECTIONS[i]} (progress ${s.progress.toFixed(2)}, section ${s.section})`, Math.abs(s.progress - i) < 0.05 && s.section === i && Math.abs(s.smooth - i) < 0.12);
     if (prof.still) {
@@ -128,6 +205,7 @@ for (const prof of profiles) {
       await page.mouse.click(300, 450);
       await sleep(300);
       check('click on a text panel does not trigger the gesture', !(await page.evaluate(() => window.__exp.avatar.actions.SmokeGesture.isRunning())));
+      await page.evaluate(() => (window.__exp.noAutoSmoke = false)); // automatic smoking back on
     }
     if (prof.name === 'desktop' && i === 2) {
       await page.hover('.skills__group li >> nth=1');
@@ -146,6 +224,7 @@ for (const prof of profiles) {
     await page.screenshot({ path: `${SHOTS}/${prof.name}-06b-projects-cards.jpg`, quality: 85 });
   }
 
+  if (!prof.still) await page.evaluate(() => (window.__mid = window.__exp.census()));
   // reverse: back up through the sections, the scene must return to the same states
   for (let i = SECTIONS.length - 2; i >= 0; i--) {
     await scrollToSection(page, i);
@@ -163,26 +242,46 @@ for (const prof of profiles) {
     for (const m of [...run.console, ...run.pageErrors, ...run.failedRequests]) console.log('  !', m);
     continue;
   }
-  // avatar animation check: Idle + SmokeDrift running, mixer time advancing, smoke morphs moving
-  const anim = await page.evaluate(async () => {
-    const a = window.__exp.avatar;
-    const smoke = a.scene.getObjectByName('Smoke');
-    const w0 = smoke?.morphTargetInfluences ? [...smoke.morphTargetInfluences] : [];
-    const t0 = a.mixer.time;
+  // animation, smoke and architecture evidence
+  const ev = await page.evaluate(async () => {
+    const e = window.__exp, a = e.avatar, S = window.__start;
+    clearInterval(window.__sampler);
+    const t0 = a.mixer.time, em0 = e.smoke.state.emitted;
     await new Promise((r) => setTimeout(r, 1500));
-    const w1 = smoke?.morphTargetInfluences ? [...smoke.morphTargetInfluences] : [];
     return {
       idle: a.actions.Idle?.isRunning() || a.actions.SmokeGesture?.isRunning(), // he may be mid-drag
-      drift: a.actions.SmokeDrift?.isRunning(),
       dt: a.mixer.time - t0,
-      smokeVisible: !!smoke?.visible,
-      morphDelta: w0.reduce((s, v, i) => s + Math.abs(v - w1[i]), 0),
-      cigarette: !!a.scene.getObjectByName('Cigarette'),
+      emittedDelta: e.smoke.state.emitted - em0,
+      alive: e.smoke.state.alive,
+      smokeMin: window.__smokeMin,
+      samples: window.__samples,
+      binMin: window.__binMin,
+      drags: window.__drags,
+      same: {
+        scene: S.scene === e.three.scene, renderer: S.gl === e.three.gl, mixer: S.mixer === a.mixer,
+        avatar: S.avatarScene === a.scene, binaryField: S.binary === e.binary.mesh, smoke: S.smoke === e.smoke.points,
+      },
+      mixerForward: a.mixer.time > S.mixerTime,
+      binTimeForward: e.binary.material.uniforms.uTime.value > S.binTime,
+      ribbonHidden: !a.scene.getObjectByName('Smoke')?.visible,
+      c0: S.census, cMid: window.__mid, c1: e.census(),
     };
   });
-  check(`Idle (or the smoking gesture) playing (mixer +${anim.dt.toFixed(2)} s)`, anim.idle && anim.dt > 1);
-  check(`smoke visible and drifting (morph delta ${anim.morphDelta.toFixed(3)})`, anim.drift && anim.smokeVisible && anim.morphDelta > 0.001);
-  check('cigarette present', anim.cigarette);
+  const c = ev.c1;
+  run.architecture = { glbRequests, ...ev };
+  check(`Idle (or the smoking gesture) playing (mixer +${ev.dt.toFixed(2)} s)`, ev.idle && ev.dt > 1);
+  check(`particle smoke emitting (${ev.emittedDelta} new particles in 1.5 s, ${ev.alive} alive)`, ev.emittedDelta >= 20 && ev.alive >= 20);
+  check(`smoke never disappeared during the journey (min ${ev.smokeMin} live particles over ${ev.samples} samples)`, ev.smokeMin >= 15 && ev.samples > 50);
+  const minDrags = prof.name === 'desktop' || prof.name === 'reduced' ? 1 : 2;
+  check(`kept smoking during the journey (${ev.drags} drags started while scrolling)`, ev.drags >= minDrags);
+  check(`binary field present in every frame of the journey (min presence ${ev.binMin.toFixed(2)})`, ev.binMin >= 0.5);
+  if (prof.name !== 'reduced') check('binary field kept moving (clock never reset)', ev.binTimeForward);
+  check(`GLB requested once (${glbRequests} request)`, glbRequests === 1);
+  check(`exactly one avatar: ${c.avatarSkeletons} skeleton, ${c.named.Cigarette} cigarette, ${c.named.EmberTip} ember, ${c.named.head} head, ${c.canvases} canvas`, c.avatarSkeletons === 1 && c.named.Cigarette === 1 && c.named.EmberTip === 1 && c.named.head === 1 && c.named.CigaretteSmoke === 1 && c.canvases === 1);
+  check(`same scene, renderer, mixer, avatar, binary field and smoke objects from start to end (${Object.entries(ev.same).filter(([, v]) => !v).map(([k]) => k).join(', ') || 'all identical'})`, Object.values(ev.same).every(Boolean));
+  check('animation mixer never reset (time only moved forward)', ev.mixerForward);
+  check(`nothing recreated while scrolling back (geometries ${ev.cMid.geometries}→${c.geometries}, textures ${ev.cMid.textures}→${c.textures})`, c.geometries === ev.cMid.geometries && c.textures === ev.cMid.textures);
+  check('GLB smoke ribbon replaced by the particle system', ev.ribbonHidden);
 
   report.runs.push(run);
   await ctx.close();
