@@ -11,11 +11,11 @@ Everything below was actually run. The raw output of the automated run is in [`e
 | Type safety | `tsc --noEmit` (strict, no unused locals or parameters): no errors. |
 | Production build | `vite build`: succeeds. |
 | End-to-end | `tools/e2e.mjs`: Playwright 1.6x, headless Chromium on the real GPU through ANGLE/OpenGL (`ANGLE (Intel, Mesa Intel(R) UHD Graphics 620 (WHL GT2), OpenGL ES 3.2)`), against `npm run dev`. |
-| No-WebGL fallback | Chromium launched with `--disable-webgl --disable-3d-apis`. |
+| No-WebGL version | Chromium launched with `--disable-webgl --disable-3d-apis` (profiles `still` and `still-mobile`), and the Claude desktop app's built-in browser, which has no WebGL. |
 | External links | Every URL in `src/content/profile.ts` fetched with a GET request. |
 | Visual review | Every screenshot inspected by eye. The camera shots were re-tuned after review: identity framing, Skills ring overlapping the list, avatar hidden by text on portrait screens. |
 
-## End-to-end checks (13 per profile, plus 4 interaction checks on desktop)
+## End-to-end checks (89 in total, 6 profiles)
 
 Each profile runs these checks:
 
@@ -28,6 +28,13 @@ Each profile runs these checks:
 7. The cigarette is present.
 8. Console errors and warnings, page errors and failed requests are recorded.
 
+On the 3D profiles except reduced motion, one more check: the avatar starts smoking on his own (`SmokeGesture` without any click) within 8 s of the gate appearing. The "Idle playing" check accepts the gesture too, since he may be mid-drag.
+
+On the pre-rendered profiles, checks 5–7 are replaced by:
+
+- a check that no canvas exists and the pre-rendered scene is shown;
+- a check, at each section, that the right frame is fully visible.
+
 Desktop only, 4 more checks:
 
 - Clicking the avatar in the About shot plays `SmokeGesture`.
@@ -37,12 +44,14 @@ Desktop only, 4 more checks:
 
 | Profile | Viewport | Checks | Load to gate | FPS (intro / identity) |
 |---|---|---|---|---|
-| Desktop | 1440×900 | 17 / 17 pass | 3.0 s (cold dev server) | 60 / 60 |
-| Tablet (iPad Pro 11) | 834×1194, touch | 13 / 13 pass | 1.5 s | 53 / 60 |
-| Mobile (Pixel 7) | 412×915, touch | 13 / 13 pass | 1.4 s | 60 / 60 |
-| Reduced motion | 1440×900, `prefers-reduced-motion: reduce` | 13 / 13 pass | 1.4 s | 60 / 60 |
+| Desktop | 1440×900 | 18 / 18 pass | 3.9 s (cold dev server) | 60 / 60 |
+| Tablet (iPad Pro 11) | 834×1194, touch | 14 / 14 pass | 1.7 s | 48 / 57 |
+| Mobile (Pixel 7) | 412×915, touch | 14 / 14 pass | 1.7 s | 60 / 60 |
+| Reduced motion | 1440×900, `prefers-reduced-motion: reduce` | 13 / 13 pass | 1.5 s | 60 / 60 |
+| No WebGL, desktop | 1440×900 | 15 / 15 pass | 0.5 s | n/a |
+| No WebGL, mobile | 412×915, touch | 15 / 15 pass | 0.3 s | n/a |
 
-Desktop FPS was measured with `requestAnimationFrame` over 2–3 s in every section: 60 in intro, identity, about, projects and contact, and 55 in skills (the busiest shot: monument, ring and shadows all in view). FPS is capped by the display refresh rate. During earlier runs, Skills and Contact sometimes dropped to 51–55 FPS. The adaptive DPR exists for exactly this case.
+Desktop FPS was measured with `requestAnimationFrame` over 2–3 s in every section: 60 in intro, identity, about and projects, 50 in skills and 49 in contact, the two widest shots (the whole monument, the ring and the shadows in view). FPS is capped by the display refresh rate. This last run shared the laptop with a separate dev server and browser, and earlier runs measured 55–60 in those two sections. On weaker GPUs, the adaptive DPR lowers the resolution in these shots. The adaptive DPR exists for exactly this case.
 
 **Console:** no errors on any profile. One warning remains: `THREE.Clock: This module has been deprecated`. It comes from inside `@react-three/fiber` 9.8 (its internal clock), not from this project's code, and is harmless.
 
@@ -53,7 +62,12 @@ Problems found by the tests and the visual review, all fixed:
 - 3D clicks and hovers never reached the canvas, because the text layer sits on top of it. Pointer events are now routed from the page root.
 - During the smoking gesture, the ember's point light tinted the eyes red. The glow now fades as it nears the head.
 
-**No-WebGL fallback:** the fallback rendered, all 5 sections were present and there were no page errors. Screenshot: `fallback-no-webgl.jpg`.
+**No-WebGL version:** a browser without WebGL used to get a plain page with one static image. Seen in the desktop app's built-in browser, that looked nothing like the screenshots. It now gets the pre-rendered version: the same gate, scroll journey and layout, over frames rendered from the 3D scene. That includes the smoking frames.
+
+- **Automated:** both no-WebGL profiles check the gate, the enter transition, every section down and back up, and the right frame at each section.
+- **By hand:** the result was also checked in the desktop app's built-in browser (intro, enter, identity, about, skills).
+
+Screenshots: `still-*.jpg`, `still-mobile-*.jpg`.
 
 **Links:** HTTP 200 for github.com/AB-060, AB-060/Chemam, AB-060/game-hub, AB-060/Block-Notes and AB-060/abdallahi.cheikh. Eindak's repository is private (404 when signed out), so the site shows no link for it, only the note "Team repository (private)".
 

@@ -18,6 +18,8 @@ const profiles = [
   { name: 'tablet', ctx: { ...devices['iPad Pro 11'], userAgent: undefined } },
   { name: 'mobile', ctx: { ...devices['Pixel 7'], userAgent: undefined } },
   { name: 'reduced', ctx: { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' } },
+  { name: 'still', still: true, ctx: { viewport: { width: 1440, height: 900 } } },
+  { name: 'still-mobile', still: true, ctx: { ...devices['Pixel 7'], userAgent: undefined } },
 ].filter((p) => !ONLY || p.name === ONLY);
 
 async function fps(page, ms = 3000) {
@@ -50,10 +52,12 @@ const state = (page) => page.evaluate(() => ({ ...window.__exp.getUi(), progress
 
 const report = { url: URL, date: new Date().toISOString(), runs: [] };
 const browser = await chromium.launch({ headless: true, args: GPU });
+// a browser without WebGL: the site must fall back to the pre-rendered version of the same scenes
+const noGL = await chromium.launch({ headless: true, args: ['--disable-gpu', '--disable-webgl', '--disable-3d-apis'] });
 
 for (const prof of profiles) {
   const run = { profile: prof.name, console: [], pageErrors: [], failedRequests: [], checks: [], fps: {} };
-  const ctx = await browser.newContext(prof.ctx);
+  const ctx = await (prof.still ? noGL : browser).newContext(prof.ctx);
   const page = await ctx.newPage();
   page.on('console', (m) => ['error', 'warning'].includes(m.type()) && run.console.push(`${m.type()}: ${m.text()}`));
   page.on('pageerror', (e) => run.pageErrors.push(String(e)));
@@ -66,10 +70,20 @@ for (const prof of profiles) {
   run.loadMs = Date.now() - t0;
   await sleep(2500); // loader curtain fade
   const s0 = await state(page);
+  if (prof.still) check('no WebGL: pre-rendered scene shown, no canvas', (await page.locator('.stills').count()) === 1 && (await page.locator('canvas').count()) === 0);
   check('loaded, gate shown, scroll locked', s0.loaded && !s0.entered && (await page.evaluate(() => document.documentElement.classList.contains('is-locked'))));
   await page.mouse.move(prof.ctx.viewport?.width ? prof.ctx.viewport.width * 0.62 : 300, 300);
   await page.screenshot({ path: `${SHOTS}/${prof.name}-01-intro.jpg`, quality: 85 });
   run.fps.intro = await fps(page);
+
+  if (!prof.still && prof.name !== 'reduced') {
+    let auto = false;
+    for (let k = 0; k < 16 && !auto; k++) {
+      auto = await page.evaluate(() => window.__exp.avatar.actions.SmokeGesture.isRunning());
+      if (!auto) await sleep(500);
+    }
+    check('the avatar smokes on his own (SmokeGesture without a click)', auto);
+  }
 
   // enter
   await page.click('.gate');
@@ -88,11 +102,17 @@ for (const prof of profiles) {
     await sleep(prof.name === 'reduced' ? 1200 : 3200);
     const s = await state(page);
     check(`scroll → ${SECTIONS[i]} (progress ${s.progress.toFixed(2)}, section ${s.section})`, Math.abs(s.progress - i) < 0.05 && s.section === i && Math.abs(s.smooth - i) < 0.12);
+    if (prof.still) {
+      const op = await page.evaluate((n) => getComputedStyle(document.querySelector(`[data-frame="${n}"]`)).opacity, SECTIONS[i]);
+      check(`still frame "${SECTIONS[i]}" fully shown (opacity ${op})`, Number(op) > 0.97);
+    }
     await page.screenshot({ path: `${SHOTS}/${prof.name}-${String(i + 3).padStart(2, '0')}-${SECTIONS[i]}.jpg`, quality: 85 });
     if (prof.name === 'desktop') run.fps[SECTIONS[i]] = await fps(page, 2000);
 
     // desktop interactions: click the avatar in About (smoke gesture), hover a skill in Skills
     if (prof.name === 'desktop' && i === 1) {
+      await page.evaluate(() => (window.__exp.noAutoSmoke = true));
+      await sleep(7500); // let any automatic drag finish
       let hit = null;
       for (const [x, y] of [[1050, 450], [1060, 520], [1040, 600], [1000, 500], [1100, 480]]) {
         await page.mouse.click(x, y);
@@ -135,6 +155,14 @@ for (const prof of profiles) {
   }
   await page.screenshot({ path: `${SHOTS}/${prof.name}-99-identity-after-reverse.jpg`, quality: 85 });
 
+  if (prof.still) {
+    report.runs.push(run);
+    await ctx.close();
+    console.log(`[${prof.name}] load ${run.loadMs} ms`);
+    for (const c of run.checks) console.log(`  ${c.ok ? 'PASS' : 'FAIL'} ${c.name}`);
+    for (const m of [...run.console, ...run.pageErrors, ...run.failedRequests]) console.log('  !', m);
+    continue;
+  }
   // avatar animation check: Idle + SmokeDrift running, mixer time advancing, smoke morphs moving
   const anim = await page.evaluate(async () => {
     const a = window.__exp.avatar;
@@ -144,7 +172,7 @@ for (const prof of profiles) {
     await new Promise((r) => setTimeout(r, 1500));
     const w1 = smoke?.morphTargetInfluences ? [...smoke.morphTargetInfluences] : [];
     return {
-      idle: a.actions.Idle?.isRunning(),
+      idle: a.actions.Idle?.isRunning() || a.actions.SmokeGesture?.isRunning(), // he may be mid-drag
       drift: a.actions.SmokeDrift?.isRunning(),
       dt: a.mixer.time - t0,
       smokeVisible: !!smoke?.visible,
@@ -152,7 +180,7 @@ for (const prof of profiles) {
       cigarette: !!a.scene.getObjectByName('Cigarette'),
     };
   });
-  check(`Idle playing (mixer +${anim.dt.toFixed(2)} s)`, anim.idle && anim.dt > 1);
+  check(`Idle (or the smoking gesture) playing (mixer +${anim.dt.toFixed(2)} s)`, anim.idle && anim.dt > 1);
   check(`smoke visible and drifting (morph delta ${anim.morphDelta.toFixed(3)})`, anim.drift && anim.smokeVisible && anim.morphDelta > 0.001);
   check('cigarette present', anim.cigarette);
 
@@ -163,6 +191,7 @@ for (const prof of profiles) {
   for (const m of [...run.console, ...run.pageErrors, ...run.failedRequests]) console.log('  !', m);
 }
 await browser.close();
+await noGL.close();
 
 // external links (from the content file, via the built DOM of the last run is not needed)
 const src = fs.readFileSync('src/content/profile.ts', 'utf8');

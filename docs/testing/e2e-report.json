@@ -1,6 +1,6 @@
 {
   "url": "http://localhost:5173",
-  "date": "2026-12-25T05:58:06.831Z",
+  "date": "2026-12-25T06:42:41.963Z",
   "runs": [
     {
       "profile": "desktop",
@@ -12,6 +12,11 @@
       "checks": [
         {
           "name": "loaded, gate shown, scroll locked",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "the avatar smokes on his own (SmokeGesture without a click)",
           "ok": true,
           "detail": ""
         },
@@ -46,7 +51,7 @@
           "detail": ""
         },
         {
-          "name": "hovering a skill highlights its 3D word",
+          "name": "hovering a skill in the list selects its 3D word (motion.hoverSkill)",
           "ok": true,
           "detail": ""
         },
@@ -81,12 +86,12 @@
           "detail": ""
         },
         {
-          "name": "Idle playing (mixer +1.50 s)",
+          "name": "Idle (or the smoking gesture) playing (mixer +1.50 s)",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "smoke visible and drifting (morph delta 0.756)",
+          "name": "smoke visible and drifting (morph delta 0.738)",
           "ok": true,
           "detail": ""
         },
@@ -100,11 +105,11 @@
         "intro": 60,
         "identity": 60,
         "about": 60,
-        "skills": 55,
+        "skills": 50,
         "projects": 60,
-        "contact": 60
+        "contact": 49
       },
-      "loadMs": 2965
+      "loadMs": 3916
     },
     {
       "profile": "tablet",
@@ -116,6 +121,11 @@
       "checks": [
         {
           "name": "loaded, gate shown, scroll locked",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "the avatar smokes on his own (SmokeGesture without a click)",
           "ok": true,
           "detail": ""
         },
@@ -165,12 +175,12 @@
           "detail": ""
         },
         {
-          "name": "Idle playing (mixer +1.50 s)",
+          "name": "Idle (or the smoking gesture) playing (mixer +1.52 s)",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "smoke visible and drifting (morph delta 0.757)",
+          "name": "smoke visible and drifting (morph delta 0.776)",
           "ok": true,
           "detail": ""
         },
@@ -181,10 +191,10 @@
         }
       ],
       "fps": {
-        "intro": 53,
-        "identity": 60
+        "intro": 48,
+        "identity": 57
       },
-      "loadMs": 1461
+      "loadMs": 1655
     },
     {
       "profile": "mobile",
@@ -196,6 +206,11 @@
       "checks": [
         {
           "name": "loaded, gate shown, scroll locked",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "the avatar smokes on his own (SmokeGesture without a click)",
           "ok": true,
           "detail": ""
         },
@@ -245,12 +260,12 @@
           "detail": ""
         },
         {
-          "name": "Idle playing (mixer +1.50 s)",
+          "name": "Idle (or the smoking gesture) playing (mixer +1.50 s)",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "smoke visible and drifting (morph delta 0.730)",
+          "name": "smoke visible and drifting (morph delta 0.778)",
           "ok": true,
           "detail": ""
         },
@@ -264,7 +279,7 @@
         "intro": 60,
         "identity": 60
       },
-      "loadMs": 1512
+      "loadMs": 1691
     },
     {
       "profile": "reduced",
@@ -325,12 +340,12 @@
           "detail": ""
         },
         {
-          "name": "Idle playing (mixer +1.50 s)",
+          "name": "Idle (or the smoking gesture) playing (mixer +1.50 s)",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "smoke visible and drifting (morph delta 0.751)",
+          "name": "smoke visible and drifting (morph delta 0.760)",
           "ok": true,
           "detail": ""
         },
@@ -344,7 +359,183 @@
         "intro": 60,
         "identity": 60
       },
-      "loadMs": 1414
+      "loadMs": 1506
+    },
+    {
+      "profile": "still",
+      "console": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "checks": [
+        {
+          "name": "no WebGL: pre-rendered scene shown, no canvas",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "loaded, gate shown, scroll locked",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "entered after click, scroll unlocked",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "scroll → about (progress 1.00, section 1)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "still frame \"about\" fully shown (opacity 1)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "scroll → skills (progress 2.00, section 2)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "still frame \"skills\" fully shown (opacity 1)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "scroll → projects (progress 3.00, section 3)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "still frame \"projects\" fully shown (opacity 1)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "scroll → contact (progress 3.99, section 4)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "still frame \"contact\" fully shown (opacity 0.99)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "reverse → projects (progress 3.00)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "reverse → skills (progress 2.00)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "reverse → about (progress 1.00)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "reverse → identity (progress 0.00)",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "fps": {
+        "intro": 50,
+        "identity": 55
+      },
+      "loadMs": 477
+    },
+    {
+      "profile": "still-mobile",
+      "console": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "checks": [
+        {
+          "name": "no WebGL: pre-rendered scene shown, no canvas",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "loaded, gate shown, scroll locked",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "entered after click, scroll unlocked",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "scroll → about (progress 1.00, section 1)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "still frame \"about\" fully shown (opacity 1)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "scroll → skills (progress 2.00, section 2)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "still frame \"skills\" fully shown (opacity 1)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "scroll → projects (progress 3.00, section 3)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "still frame \"projects\" fully shown (opacity 1)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "scroll → contact (progress 3.99, section 4)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "still frame \"contact\" fully shown (opacity 0.986)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "reverse → projects (progress 3.00)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "reverse → skills (progress 2.00)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "reverse → about (progress 1.00)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "reverse → identity (progress 0.00)",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "fps": {
+        "intro": 60,
+        "identity": 60
+      },
+      "loadMs": 331
     }
   ],
   "links": [

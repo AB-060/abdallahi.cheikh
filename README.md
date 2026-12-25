@@ -13,7 +13,7 @@ and Contact. Scrolling back up plays it all in reverse.
 | Stack | Vite, React 19, TypeScript, three.js r188, React Three Fiber 9, Drei 10, GSAP 3 + ScrollTrigger |
 | Architecture | [`docs/website-architecture.md`](docs/website-architecture.md) |
 | Testing and performance | [`docs/testing/testing-report.md`](docs/testing/testing-report.md) |
-| Screenshots | [`docs/screenshots/`](docs/screenshots/) (desktop, tablet, mobile, reduced motion, no-WebGL fallback) |
+| Screenshots | [`docs/screenshots/`](docs/screenshots/) (desktop, tablet, mobile, reduced motion, pre-rendered no-WebGL version) |
 | Content (single source) | [`src/content/profile.ts`](src/content/profile.ts) |
 
 ## Run it
@@ -44,6 +44,13 @@ npx playwright install chromium   # first time only
 
 ```bash
 npm run test:e2e                  # writes docs/screenshots/*.jpg and docs/testing/e2e-report.json
+```
+
+Browsers without WebGL get a pre-rendered version of the same scenes (frames from the 3D scene
+in `public/stills/`). After changing the 3D scene, regenerate those frames:
+
+```bash
+node tools/capture-stills.mjs
 ```
 
 ## Editing the content

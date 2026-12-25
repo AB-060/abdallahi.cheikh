@@ -48,7 +48,8 @@ Low-frequency UI state (loaded, entered, current section, sound) lives in a tiny
 | `src/experience/NameMonument.tsx` | Per-letter extruded `TextGeometry` spelling "ABDALLAHI MED SIDINA". The avatar stands on the E of MED. |
 | `src/experience/SkillsRing.tsx` | Skill words orbiting the avatar in the Skills scene, always turned toward the camera. |
 | `src/experience/Stage.tsx` | Ground with radial fade and grid, studio lights, environment, light beam, dust. |
-| `src/ui/*` | Loader, EnterGate, HUD (section rail + sound toggle), Sections, ProjectCard, Fallback. |
+| `src/ui/*` | Loader, EnterGate, HUD (section rail + sound toggle), Sections, ProjectCard, StillScene (the pre-rendered version). |
+| `tools/capture-stills.mjs` | Renders clean frames of every scene from the real 3D scene into `public/stills/` for the pre-rendered version. |
 | `src/App.tsx` | Picks the 3D or fallback path, lazy-loads the canvas, starts the journey after entering. |
 
 ## The intro and the enter transition
@@ -88,7 +89,8 @@ The GLB is used as exported (`public/models/character.glb`); nothing in it is ch
 - Shadow casting is turned off on the hair, beard, lash, eye and smoke shells.
 - The smoke material is set to `depthWrite = false` and drawn last.
 - `Idle` and `SmokeDrift` loop.
-- Clicking the avatar plays `SmokeGesture` once, then cross-fades back to `Idle`.
+- He smokes on his own: `SmokeGesture` plays about 3.5 s after the page opens, then every 9 to 14 s, and cross-fades back to `Idle`. It never plays during the enter transition.
+- Clicking the avatar triggers an extra drag.
 - An additive head turn follows the pointer (disabled with reduced motion and on touch screens).
 - A small warm sprite and point light follow the `EmberTip` node, which is the lit end of the cigarette.
 
@@ -102,7 +104,13 @@ The GLB is used as exported (`public/models/character.glb`); nothing in it is ch
 
 ## Accessibility and fallbacks
 
-- **No WebGL**, or a scene error (an error boundary plus the loading manager's `onError`): the page falls back to a still render of the avatar with the same sections and content, laid out as a normal page.
+- **No WebGL**, or a scene error (an error boundary plus the loading manager's `onError`): the page switches to the **pre-rendered version**, `StillScene`. It is the same page:
+  - the same loader, gate, HUD, sections and scroll journey;
+  - over frames rendered from the real 3D scene (`public/stills/`, 18 JPEGs, 0.7 MB, separate sets for landscape and portrait screens);
+  - frames cross-fade as `motion.enter` and `motion.progress` change, with a slow push-in and pointer parallax;
+  - in the intro and About frames, the avatar regularly cross-fades to a frame captured with the cigarette at his lips.
+
+  Regenerate the frames with `node tools/capture-stills.mjs` (dev server running) after changing the scene.
 - **`prefers-reduced-motion`:**
   - shorter enter transition;
   - no pointer parallax and no head follow;
