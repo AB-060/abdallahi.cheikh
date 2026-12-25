@@ -98,6 +98,7 @@ for name in want:
     yaw, tgt, dist, lens, res, fstop = SHOTS[name]
     a = math.radians(yaw); tgt = Vector(tgt)
     cam.data.lens = lens
+    floor.rotation_euler.z = a  # keep the cyclorama wall behind the subject for every camera yaw
     elev = 0.02 if name != "fullbody_hero" else 0.06
     cam.location = tgt + Vector((math.sin(a), -math.cos(a), elev)).normalized() * dist
     cam.rotation_euler = (tgt - cam.location).to_track_quat("-Z", "Y").to_euler()
