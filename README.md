@@ -1,12 +1,15 @@
 # Abdallahi Med Sidina: immersive 3D portfolio
 
-A cinematic, scroll-driven 3D portfolio built around a digital twin of me. You enter a dark studio
-where my avatar stands smoking. One click and the camera sweeps up as my name rises out of the floor
-in giant extruded letters, with the avatar riding on top. From there, scrolling drives the whole
-scene: camera, lighting, typography and the avatar's orientation, through About, Skills, Projects
-and Contact. Scrolling back up plays it all in reverse.
+A cinematic, scroll-driven 3D portfolio built around a digital twin of me, in one continuous
+monochrome world. You arrive in front of a large circular portal. Inside it my avatar stands and
+smokes, surrounded by a slowly drifting field of code fragments (`0`, `1`, `</01>`, `{ }`, `=>`…).
+One click and the portal opens: the camera sweeps up as my name rises out of the floor in giant
+extruded letters, with the avatar riding on top. From there, scrolling drives the whole scene
+through About, Skills, Projects and Contact: camera, lighting, typography and the avatar's position.
+Scrolling back up plays it all in reverse. It is one scene with one avatar from start to end: he
+keeps smoking, with live particle smoke from the cigarette, and the code field never stops.
 
-![Identity scene](docs/screenshots/desktop-03-identity.jpg)
+![Intro portal](docs/screenshots/desktop-01-intro.jpg)
 
 | | |
 |---|---|
