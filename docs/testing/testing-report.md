@@ -4,6 +4,76 @@ Date: 2026-12-25. Machine: Linux laptop, Intel UHD Graphics 620 (integrated GPU)
 
 Everything below was actually run. The raw output of the last automated run is in [`e2e-report.json`](e2e-report.json). Screenshots are in [`../screenshots/`](../screenshots/).
 
+## Update — About, Skills, Projects and Contact (2026-12-25)
+
+Everything below was run on the final code.
+
+| Suite | Result |
+|---|---|
+| `npm run typecheck` (site + server) and `npm run build` | no errors |
+| `npm run test:e2e`, 6 profiles | **217 / 217** (desktop 46, tablet 40, mobile 40, reduced motion 36, no WebGL 27, no WebGL mobile 28) |
+| `npm run test:contact` | **69 / 69** |
+| Links (every repository and homepage on the Projects page) | 15 / 15 answer 200 |
+
+**New e2e checks, on every profile:**
+
+- **About:** the profile text and the six approach points.
+- **Skills:**
+  - nine categories and 85 skills (52 used in projects, 3 exploring, 30 familiar);
+  - every "used" skill names its evidence;
+  - no percentages, scores, years or certifications appear;
+  - desktop only: the level filter dims the other skills, hovering a skill shows its evidence, and hovering a category lights its 3D ring word.
+- **Projects:**
+  - The GitHub API is never called by the tests.
+  - Desktop gets a simulated live answer. A new repository appears in it, while a repository without a description and an excluded one stay out.
+  - Every other profile gets a network error. The 12 saved repositories stay listed, and the page says GitHub is unreachable.
+  - Every card links to its own `github.com/AB-060/…` page.
+  - Digital Twin is absent from the listing.
+- **Contact:** the three fields and the SEND MESSAGE button are present, and the recipient address does not appear in the page. The production bundle was also searched: it contains neither the address nor any server code.
+- **3D architecture**, re-checked on all four 3D profiles:
+  - 1 GLB request, 1 skeleton, 1 canvas;
+  - the same scene, renderer, mixer, avatar, binary field and smoke objects from start to end;
+  - geometries and textures unchanged when scrolling back;
+  - the smoke never dropped below 84 live particles.
+
+**Avatar not covered:** the avatar's screen box was measured at each section's camera anchor, at 1440×900, 1280×720, 834×1194 and 412×915.
+
+- About, Skills and Contact text never overlaps it.
+- Projects is clear on desktop.
+- On portrait screens the project cards fill the width and scroll over him. Each card has a translucent backing so he stays faintly visible.
+
+**Contact tests** (`tools/test-contact.mjs`, local SMTP test server, nothing sent outside the machine):
+
+- **Validation:**
+  - empty, malformed, two-`@` and TLD-less emails;
+  - an email or subject carrying `\r\nBcc:` (header injection);
+  - a missing or too long subject;
+  - an empty, whitespace-only or too long message;
+  - non-string values.
+- **Malformed requests:** malformed JSON (400), wrong content type (415), oversized body (413), GET (405).
+- **Spam traps:** honeypot filled; form sent in under 2.5 s.
+- **Delivery:**
+  - The envelope and `To` contain only `CONTACT_TO_EMAIL`, even when the request adds `to`, `cc`, `bcc` or header fields.
+  - `Reply-To` is the visitor's address; `Subject` is the visitor's subject.
+  - The body contains the email, subject, message and date.
+- **Rate limit:** the sixth message from one address in 15 minutes gets 429.
+- **Errors:** the SMTP server rejecting the recipient or being unreachable gives 502; missing credentials, recipient or Resend key gives 503.
+- **Browser, desktop and mobile:**
+  - error messages appear and nothing is sent for invalid input;
+  - the loading state shows and the button is disabled while sending;
+  - a double click sends one request and one email;
+  - the success message appears and the form is cleared;
+  - backend and network failures show the failure message, never a success.
+
+**Not done:**
+
+- **No real email was delivered:** no SMTP or Resend credentials are configured (see `docs/contact-and-projects.md`).
+- **The live GitHub refresh was not tested against the real API:** the unauthenticated rate limit (60 requests per hour) was used up by the repository scan. The snapshot itself was fetched from the real API.
+
+**Flaky check:** in one full run before the final one, the reduced-motion profile reported no smoking gesture during its short scroll (about 15 s, against a 16–21 s gesture interval). It passed in two reruns and in the final full run. The smoking code did not change.
+
+**Frame rate:** 28–60 FPS on desktop during the final run, with the machine under load from other applications. On an earlier, less loaded run it was 54–60 FPS on desktop and 60 on mobile.
+
 ## How it was tested
 
 | What | How |

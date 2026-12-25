@@ -56,12 +56,33 @@ in `public/stills/`). After changing the 3D scene, regenerate those frames:
 node tools/capture-stills.mjs
 ```
 
+## Contact form and GitHub projects
+
+The Contact form posts to a small server endpoint (`api/contact.ts`, also served by `npm run dev`)
+that emails the message through SMTP or Resend. It needs server-side settings: copy `.env.example`
+to `.env` and fill it in (never commit `.env`). Until a provider is configured, the form says the
+message could not be sent. Setup, security model and tests:
+[`docs/contact-and-projects.md`](docs/contact-and-projects.md).
+
+```bash
+npm run test:contact     # server + local SMTP + browser tests, nothing leaves the machine
+```
+
+The Projects section lists the public repositories of github.com/AB-060 that have a description.
+It starts from a saved snapshot and refreshes from the public GitHub API in the browser. To
+update the snapshot:
+
+```bash
+npm run sync:github
+```
+
 ## Editing the content
 
-All text, skills, projects and links live in `src/content/profile.ts`. Empty optional fields
-(education, live demo links, screenshots, contact email) are simply not rendered, so nothing is
-ever shown as a placeholder. To add a project, append an object to `projects`. The `ProjectCard`
-component renders name, description, highlights, tech, screenshots, source and live links.
+All text, skills and links live in `src/content/profile.ts`. Each skill has a level
+(`used`, `exploring` or `familiar`). A `used` skill must name the repository where it can be
+seen (`evidence`). Empty optional fields (education, screenshots) are simply not rendered, so
+nothing is ever shown as a placeholder. Projects that are not public GitHub repositories go in
+`otherProjects`.
 
 ---
 
@@ -136,11 +157,13 @@ assets/3d/renders/      presentation renders
 public/models/          character.glb served by the website
 public/fonts/           Anton typeface JSON for the extruded 3D letters
 public/images/          avatar stills (fallback, social card)
-src/content/            profile.ts: all site content
+src/content/            profile.ts: all site content; github-projects.json: GitHub snapshot
 src/experience/         3D scene: camera rig, avatar, name monument, stage, skills ring
 src/ui/                 DOM layer: loader, enter gate, HUD, sections, project card, fallback
-src/lib/                scroll journey, shared motion store, device detection, audio
-tools/                  font converter, end-to-end test
+src/lib/                scroll journey, motion store, device detection, audio, contact rules, GitHub
+server/                 contact endpoint logic (validation, rate limit, SMTP / Resend)
+api/                    serverless adapter for the contact endpoint
+tools/                  font converter, end-to-end and contact tests, GitHub sync, test SMTP server
 scripts/face/           landmark + texture tools (OpenCV/MediaPipe)
 scripts/blender/        Blender pipeline stages 01–10 and helpers
 docs/                   character docs, website architecture, testing report, screenshots

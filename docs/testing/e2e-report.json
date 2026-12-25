@@ -1,6 +1,6 @@
 {
   "url": "http://localhost:5173",
-  "date": "2026-12-25T14:50:37.864Z",
+  "date": "2026-12-25T16:20:13.605Z",
   "runs": [
     {
       "profile": "desktop",
@@ -76,7 +76,17 @@
           "detail": ""
         },
         {
-          "name": "hovering a skill in the list selects its 3D word (motion.hoverSkill)",
+          "name": "hovering a skill category selects its 3D word (motion.hoverSkill)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "skills filter \"Used in projects\" dims every other skill",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "hovering a used skill shows where it is used (\"Chemam · game-hub · Block-Notes · brick…)",
           "ok": true,
           "detail": ""
         },
@@ -86,7 +96,7 @@
           "detail": ""
         },
         {
-          "name": "scroll → contact (progress 3.99, section 4)",
+          "name": "scroll → contact (progress 4.00, section 4)",
           "ok": true,
           "detail": ""
         },
@@ -111,22 +121,82 @@
           "detail": ""
         },
         {
-          "name": "Idle (or the smoking gesture) playing (mixer +1.50 s)",
+          "name": "About: profile text and the six approach points",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "particle smoke emitting (33 new particles in 1.5 s, 102 alive)",
+          "name": "Skills: nine categories (9)",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "smoke never disappeared during the journey (min 89 live particles over 834 samples)",
+          "name": "Skills: 85 skills, levels used 52 / exploring 3 / familiar 30",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "kept smoking during the journey (5 drags started while scrolling)",
+          "name": "Skills: every \"used in projects\" skill names its evidence",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Skills: no percentages, scores, years of experience or certifications",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Projects: 13 GitHub repositories listed (expected 13), including the new one from the live API",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Projects: repositories without a description and excluded ones are not listed",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Projects: Digital Twin is not in the listing",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Projects: every card links to its github.com/AB-060 repository",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Projects: GitHub status shown (ghx__status mono is-live Live from GitHub · 13 repositoriesgithub.com/)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Contact: email, subject and description fields with a SEND MESSAGE button",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Contact: the recipient address is not in the page",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Idle (or the smoking gesture) playing (mixer +1.51 s)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "particle smoke emitting (93 new particles in 1.5 s, 216 alive)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "smoke never disappeared during the journey (min 123 live particles over 907 samples)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "kept smoking during the journey (6 drags started while scrolling)",
           "ok": true,
           "detail": ""
         },
@@ -161,7 +231,7 @@
           "detail": ""
         },
         {
-          "name": "nothing recreated while scrolling back (geometries 67→67, textures 26→26)",
+          "name": "nothing recreated while scrolling back (geometries 69→69, textures 26→26)",
           "ok": true,
           "detail": ""
         },
@@ -172,34 +242,34 @@
         }
       ],
       "fps": {
-        "intro": 40,
-        "identity": 57,
-        "about": 47,
-        "skills": 40,
-        "projects": 60,
-        "contact": 45
+        "intro": 32,
+        "identity": 39,
+        "about": 30,
+        "skills": 28,
+        "projects": 43,
+        "contact": 28
       },
-      "loadMs": 6130,
+      "loadMs": 8996,
       "portal": {
-        "x": -0.0000014396519376251438,
-        "y": -0.0000017537375802288782,
-        "r": 0.8395526528280106,
+        "x": -0.0000031000529603024185,
+        "y": -0.000003776393730124502,
+        "r": 0.8395533225162878,
         "aspect": 1.6,
         "inside": [
-          0.7809420615787959,
-          0.7782214428829537
+          0.7809560123158371,
+          0.7782215373512277
         ]
       },
       "architecture": {
         "glbRequests": 1,
         "idle": true,
-        "dt": 1.5002000000029483,
-        "emittedDelta": 33,
-        "alive": 102,
-        "smokeMin": 89,
-        "samples": 834,
+        "dt": 1.5111000000014911,
+        "emittedDelta": 93,
+        "alive": 216,
+        "smokeMin": 123,
+        "samples": 907,
         "binMin": 0.9,
-        "drags": 5,
+        "drags": 6,
         "same": {
           "scene": true,
           "renderer": true,
@@ -212,7 +282,7 @@
         "binTimeForward": true,
         "ribbonHidden": true,
         "c0": {
-          "sceneId": "ef27888e-74cb-44fb-be04-ad74bde67ab6",
+          "sceneId": "794081eb-8228-468f-9bb2-1be56f409007",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -228,7 +298,7 @@
           "drawCalls": 47
         },
         "cMid": {
-          "sceneId": "ef27888e-74cb-44fb-be04-ad74bde67ab6",
+          "sceneId": "794081eb-8228-468f-9bb2-1be56f409007",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -238,13 +308,13 @@
             "CigaretteSmoke": 1
           },
           "canvases": 1,
-          "geometries": 67,
+          "geometries": 69,
           "textures": 26,
           "programs": 31,
           "drawCalls": 105
         },
         "c1": {
-          "sceneId": "ef27888e-74cb-44fb-be04-ad74bde67ab6",
+          "sceneId": "794081eb-8228-468f-9bb2-1be56f409007",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -254,7 +324,7 @@
             "CigaretteSmoke": 1
           },
           "canvases": 1,
-          "geometries": 67,
+          "geometries": 69,
           "textures": 26,
           "programs": 31,
           "drawCalls": 107
@@ -264,6 +334,7 @@
     {
       "profile": "tablet",
       "console": [
+        "error: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
         "warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
       ],
       "pageErrors": [],
@@ -325,7 +396,7 @@
           "detail": ""
         },
         {
-          "name": "scroll → contact (progress 3.98, section 4)",
+          "name": "scroll → contact (progress 4.00, section 4)",
           "ok": true,
           "detail": ""
         },
@@ -350,17 +421,77 @@
           "detail": ""
         },
         {
-          "name": "Idle (or the smoking gesture) playing (mixer +1.50 s)",
+          "name": "About: profile text and the six approach points",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "particle smoke emitting (33 new particles in 1.5 s, 176 alive)",
+          "name": "Skills: nine categories (9)",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "smoke never disappeared during the journey (min 102 live particles over 602 samples)",
+          "name": "Skills: 85 skills, levels used 52 / exploring 3 / familiar 30",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Skills: every \"used in projects\" skill names its evidence",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Skills: no percentages, scores, years of experience or certifications",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Projects: 12 GitHub repositories listed (expected 12)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Projects: repositories without a description and excluded ones are not listed",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Projects: Digital Twin is not in the listing",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Projects: every card links to its github.com/AB-060 repository",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Projects: GitHub status shown (ghx__status mono is-unavailable GitHub is unreachable right now · show)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Contact: email, subject and description fields with a SEND MESSAGE button",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Contact: the recipient address is not in the page",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Idle (or the smoking gesture) playing (mixer +1.43 s)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "particle smoke emitting (30 new particles in 1.5 s, 180 alive)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "smoke never disappeared during the journey (min 120 live particles over 598 samples)",
           "ok": true,
           "detail": ""
         },
@@ -400,7 +531,7 @@
           "detail": ""
         },
         {
-          "name": "nothing recreated while scrolling back (geometries 63→63, textures 26→26)",
+          "name": "nothing recreated while scrolling back (geometries 65→65, textures 26→26)",
           "ok": true,
           "detail": ""
         },
@@ -411,28 +542,28 @@
         }
       ],
       "fps": {
-        "intro": 30,
-        "identity": 33
+        "intro": 22,
+        "identity": 42
       },
-      "loadMs": 3096,
+      "loadMs": 3688,
       "portal": {
         "x": 0,
         "y": -5.0108094455057315e-17,
         "r": 0.5867336683417085,
         "aspect": 0.6984924623115578,
         "inside": [
-          0.769513073202582,
+          0.7696025629395613,
           0.7715917329050661
         ]
       },
       "architecture": {
         "glbRequests": 1,
         "idle": true,
-        "dt": 1.500099999997829,
-        "emittedDelta": 33,
-        "alive": 176,
-        "smokeMin": 102,
-        "samples": 602,
+        "dt": 1.433199999995452,
+        "emittedDelta": 30,
+        "alive": 180,
+        "smokeMin": 120,
+        "samples": 598,
         "binMin": 0.9,
         "drags": 3,
         "same": {
@@ -447,7 +578,7 @@
         "binTimeForward": true,
         "ribbonHidden": true,
         "c0": {
-          "sceneId": "ef429a1a-53a5-48bd-a589-2aa51f7e914d",
+          "sceneId": "cf808630-4213-4039-9b09-677084ad0994",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -463,7 +594,7 @@
           "drawCalls": 47
         },
         "cMid": {
-          "sceneId": "ef429a1a-53a5-48bd-a589-2aa51f7e914d",
+          "sceneId": "cf808630-4213-4039-9b09-677084ad0994",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -473,13 +604,13 @@
             "CigaretteSmoke": 1
           },
           "canvases": 1,
-          "geometries": 63,
+          "geometries": 65,
           "textures": 26,
           "programs": 31,
           "drawCalls": 97
         },
         "c1": {
-          "sceneId": "ef429a1a-53a5-48bd-a589-2aa51f7e914d",
+          "sceneId": "cf808630-4213-4039-9b09-677084ad0994",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -489,7 +620,7 @@
             "CigaretteSmoke": 1
           },
           "canvases": 1,
-          "geometries": 63,
+          "geometries": 65,
           "textures": 26,
           "programs": 31,
           "drawCalls": 93
@@ -499,6 +630,7 @@
     {
       "profile": "mobile",
       "console": [
+        "error: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
         "warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
       ],
       "pageErrors": [],
@@ -560,7 +692,7 @@
           "detail": ""
         },
         {
-          "name": "scroll → contact (progress 3.99, section 4)",
+          "name": "scroll → contact (progress 4.00, section 4)",
           "ok": true,
           "detail": ""
         },
@@ -585,17 +717,77 @@
           "detail": ""
         },
         {
+          "name": "About: profile text and the six approach points",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Skills: nine categories (9)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Skills: 85 skills, levels used 52 / exploring 3 / familiar 30",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Skills: every \"used in projects\" skill names its evidence",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Skills: no percentages, scores, years of experience or certifications",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Projects: 12 GitHub repositories listed (expected 12)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Projects: repositories without a description and excluded ones are not listed",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Projects: Digital Twin is not in the listing",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Projects: every card links to its github.com/AB-060 repository",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Projects: GitHub status shown (ghx__status mono is-unavailable GitHub is unreachable right now · show)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Contact: email, subject and description fields with a SEND MESSAGE button",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Contact: the recipient address is not in the page",
+          "ok": true,
+          "detail": ""
+        },
+        {
           "name": "Idle (or the smoking gesture) playing (mixer +1.50 s)",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "particle smoke emitting (33 new particles in 1.5 s, 150 alive)",
+          "name": "particle smoke emitting (86 new particles in 1.5 s, 158 alive)",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "smoke never disappeared during the journey (min 80 live particles over 543 samples)",
+          "name": "smoke never disappeared during the journey (min 84 live particles over 591 samples)",
           "ok": true,
           "detail": ""
         },
@@ -635,7 +827,7 @@
           "detail": ""
         },
         {
-          "name": "nothing recreated while scrolling back (geometries 63→63, textures 26→26)",
+          "name": "nothing recreated while scrolling back (geometries 65→65, textures 26→26)",
           "ok": true,
           "detail": ""
         },
@@ -646,10 +838,10 @@
         }
       ],
       "fps": {
-        "intro": 60,
-        "identity": 60
+        "intro": 57,
+        "identity": 57
       },
-      "loadMs": 2816,
+      "loadMs": 3479,
       "portal": {
         "x": 0,
         "y": 0,
@@ -663,11 +855,11 @@
       "architecture": {
         "glbRequests": 1,
         "idle": true,
-        "dt": 1.4999999999999432,
-        "emittedDelta": 33,
-        "alive": 150,
-        "smokeMin": 80,
-        "samples": 543,
+        "dt": 1.495200000002896,
+        "emittedDelta": 86,
+        "alive": 158,
+        "smokeMin": 84,
+        "samples": 591,
         "binMin": 0.9,
         "drags": 3,
         "same": {
@@ -682,7 +874,7 @@
         "binTimeForward": true,
         "ribbonHidden": true,
         "c0": {
-          "sceneId": "439eaf74-9bf5-4c08-937a-e4357b2724db",
+          "sceneId": "050f8f5d-1fdb-4c9e-ad6c-abbea6038d8e",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -698,7 +890,7 @@
           "drawCalls": 47
         },
         "cMid": {
-          "sceneId": "439eaf74-9bf5-4c08-937a-e4357b2724db",
+          "sceneId": "050f8f5d-1fdb-4c9e-ad6c-abbea6038d8e",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -708,13 +900,13 @@
             "CigaretteSmoke": 1
           },
           "canvases": 1,
-          "geometries": 63,
+          "geometries": 65,
           "textures": 26,
           "programs": 31,
           "drawCalls": 89
         },
         "c1": {
-          "sceneId": "439eaf74-9bf5-4c08-937a-e4357b2724db",
+          "sceneId": "050f8f5d-1fdb-4c9e-ad6c-abbea6038d8e",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -724,7 +916,7 @@
             "CigaretteSmoke": 1
           },
           "canvases": 1,
-          "geometries": 63,
+          "geometries": 65,
           "textures": 26,
           "programs": 31,
           "drawCalls": 89
@@ -734,6 +926,7 @@
     {
       "profile": "reduced",
       "console": [
+        "error: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
         "warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
       ],
       "pageErrors": [],
@@ -780,7 +973,7 @@
           "detail": ""
         },
         {
-          "name": "scroll → contact (progress 3.99, section 4)",
+          "name": "scroll → contact (progress 4.00, section 4)",
           "ok": true,
           "detail": ""
         },
@@ -805,17 +998,77 @@
           "detail": ""
         },
         {
+          "name": "About: profile text and the six approach points",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Skills: nine categories (9)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Skills: 85 skills, levels used 52 / exploring 3 / familiar 30",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Skills: every \"used in projects\" skill names its evidence",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Skills: no percentages, scores, years of experience or certifications",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Projects: 12 GitHub repositories listed (expected 12)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Projects: repositories without a description and excluded ones are not listed",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Projects: Digital Twin is not in the listing",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Projects: every card links to its github.com/AB-060 repository",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Projects: GitHub status shown (ghx__status mono is-unavailable GitHub is unreachable right now · show)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Contact: email, subject and description fields with a SEND MESSAGE button",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Contact: the recipient address is not in the page",
+          "ok": true,
+          "detail": ""
+        },
+        {
           "name": "Idle (or the smoking gesture) playing (mixer +1.50 s)",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "particle smoke emitting (36 new particles in 1.5 s, 140 alive)",
+          "name": "particle smoke emitting (33 new particles in 1.5 s, 127 alive)",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "smoke never disappeared during the journey (min 83 live particles over 204 samples)",
+          "name": "smoke never disappeared during the journey (min 122 live particles over 232 samples)",
           "ok": true,
           "detail": ""
         },
@@ -850,7 +1103,7 @@
           "detail": ""
         },
         {
-          "name": "nothing recreated while scrolling back (geometries 66→66, textures 26→26)",
+          "name": "nothing recreated while scrolling back (geometries 67→67, textures 26→26)",
           "ok": true,
           "detail": ""
         },
@@ -861,10 +1114,10 @@
         }
       ],
       "fps": {
-        "intro": 44,
-        "identity": 60
+        "intro": 32,
+        "identity": 38
       },
-      "loadMs": 2927,
+      "loadMs": 3566,
       "portal": {
         "x": 0,
         "y": -1.4347497549002024e-16,
@@ -878,11 +1131,11 @@
       "architecture": {
         "glbRequests": 1,
         "idle": true,
-        "dt": 1.4990999999977532,
-        "emittedDelta": 36,
-        "alive": 140,
-        "smokeMin": 83,
-        "samples": 204,
+        "dt": 1.4969999999999928,
+        "emittedDelta": 33,
+        "alive": 127,
+        "smokeMin": 122,
+        "samples": 232,
         "binMin": 0.9,
         "drags": 1,
         "same": {
@@ -897,7 +1150,7 @@
         "binTimeForward": false,
         "ribbonHidden": true,
         "c0": {
-          "sceneId": "28e85073-cc2d-4d8f-b26a-5528bba3d261",
+          "sceneId": "9fcea0d4-64e9-454d-a104-c4c961907baa",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -913,7 +1166,7 @@
           "drawCalls": 47
         },
         "cMid": {
-          "sceneId": "28e85073-cc2d-4d8f-b26a-5528bba3d261",
+          "sceneId": "9fcea0d4-64e9-454d-a104-c4c961907baa",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -923,13 +1176,13 @@
             "CigaretteSmoke": 1
           },
           "canvases": 1,
-          "geometries": 66,
+          "geometries": 67,
           "textures": 26,
           "programs": 31,
           "drawCalls": 105
         },
         "c1": {
-          "sceneId": "28e85073-cc2d-4d8f-b26a-5528bba3d261",
+          "sceneId": "9fcea0d4-64e9-454d-a104-c4c961907baa",
           "avatarSkeletons": 1,
           "skinnedMeshes": 23,
           "named": {
@@ -939,7 +1192,7 @@
             "CigaretteSmoke": 1
           },
           "canvases": 1,
-          "geometries": 66,
+          "geometries": 67,
           "textures": 26,
           "programs": 31,
           "drawCalls": 107
@@ -948,7 +1201,9 @@
     },
     {
       "profile": "still",
-      "console": [],
+      "console": [
+        "error: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
       "pageErrors": [],
       "failedRequests": [],
       "checks": [
@@ -998,12 +1253,12 @@
           "detail": ""
         },
         {
-          "name": "scroll → contact (progress 3.99, section 4)",
+          "name": "scroll → contact (progress 4.00, section 4)",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "still frame \"contact\" fully shown (opacity 0.99)",
+          "name": "still frame \"contact\" fully shown (opacity 1)",
           "ok": true,
           "detail": ""
         },
@@ -1026,17 +1281,79 @@
           "name": "reverse → identity (progress 0.00)",
           "ok": true,
           "detail": ""
+        },
+        {
+          "name": "About: profile text and the six approach points",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Skills: nine categories (9)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Skills: 85 skills, levels used 52 / exploring 3 / familiar 30",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Skills: every \"used in projects\" skill names its evidence",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Skills: no percentages, scores, years of experience or certifications",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Projects: 12 GitHub repositories listed (expected 12)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Projects: repositories without a description and excluded ones are not listed",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Projects: Digital Twin is not in the listing",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Projects: every card links to its github.com/AB-060 repository",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Projects: GitHub status shown (ghx__status mono is-unavailable GitHub is unreachable right now · show)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Contact: email, subject and description fields with a SEND MESSAGE button",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Contact: the recipient address is not in the page",
+          "ok": true,
+          "detail": ""
         }
       ],
       "fps": {
-        "intro": 35,
-        "identity": 40
+        "intro": 20,
+        "identity": 19
       },
-      "loadMs": 945
+      "loadMs": 1281
     },
     {
       "profile": "still-mobile",
-      "console": [],
+      "console": [
+        "error: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+      ],
       "pageErrors": [],
       "failedRequests": [],
       "checks": [
@@ -1086,12 +1403,12 @@
           "detail": ""
         },
         {
-          "name": "scroll → contact (progress 3.99, section 4)",
+          "name": "scroll → contact (progress 4.00, section 4)",
           "ok": true,
           "detail": ""
         },
         {
-          "name": "still frame \"contact\" fully shown (opacity 0.987)",
+          "name": "still frame \"contact\" fully shown (opacity 1)",
           "ok": true,
           "detail": ""
         },
@@ -1114,18 +1431,94 @@
           "name": "reverse → identity (progress 0.00)",
           "ok": true,
           "detail": ""
+        },
+        {
+          "name": "About: profile text and the six approach points",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Skills: nine categories (9)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Skills: 85 skills, levels used 52 / exploring 3 / familiar 30",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Skills: every \"used in projects\" skill names its evidence",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Skills: no percentages, scores, years of experience or certifications",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Projects: 12 GitHub repositories listed (expected 12)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Projects: repositories without a description and excluded ones are not listed",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Projects: Digital Twin is not in the listing",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Projects: every card links to its github.com/AB-060 repository",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Projects: GitHub status shown (ghx__status mono is-unavailable GitHub is unreachable right now · show)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Contact: email, subject and description fields with a SEND MESSAGE button",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Contact: the recipient address is not in the page",
+          "ok": true,
+          "detail": ""
         }
       ],
       "fps": {
-        "intro": 54,
-        "identity": 59
+        "intro": 60,
+        "identity": 60
       },
-      "loadMs": 614
+      "loadMs": 1115
     }
   ],
   "links": [
     {
-      "url": "https://github.com/AB-060/Chemam",
+      "url": "https://github.com/AB-060",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/AB-060/VEYRO",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/AB-060/mauritania-desertification-monitor",
+      "status": 200
+    },
+    {
+      "url": "https://sahel-sat.vercel.app",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/AB-060/kali-scripts",
       "status": 200
     },
     {
@@ -1133,15 +1526,39 @@
       "status": 200
     },
     {
+      "url": "https://github.com/AB-060/Chemam",
+      "status": 200
+    },
+    {
       "url": "https://github.com/AB-060/Block-Notes",
       "status": 200
     },
     {
-      "url": "https://github.com/AB-060/abdallahi.cheikh",
+      "url": "https://github.com/AB-060/brick-breaker",
       "status": 200
     },
     {
-      "url": "https://github.com/AB-060",
+      "url": "https://github.com/AB-060/flutter-homescreen-widget",
+      "status": 200
+    },
+    {
+      "url": "https://codelabs.developers.google.com/flutter-home-screen-widgets",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/AB-060/flutter_quiz",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/AB-060/Station",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/AB-060/Song",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/AB-060/Equilibre",
       "status": 200
     }
   ]

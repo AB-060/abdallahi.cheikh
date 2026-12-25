@@ -18,7 +18,7 @@ Low-frequency UI state (loaded, entered, current section, sound) lives in a tiny
             ┌────────────── DOM (scrolls) ──────────────┐
  click ───▶ │ EnterGate ── gsap.to(motion.enter 0→1)    │
  scroll ──▶ │ journey.ts ── ScrollTrigger → motion.progress (0..4)
-            │ Sections / ProjectCard / HUD (reveals)    │
+            │ Sections / panels / HUD (reveals)         │
             └───────────────────┬───────────────────────┘
                                 │  motion (plain object, no re-renders)
             ┌───────────────────▼───────────────────────┐
@@ -54,7 +54,9 @@ Low-frequency UI state (loaded, entered, current section, sound) lives in a tiny
 | `src/experience/BinaryField.tsx` | The permanent digital environment: code fragments in one instanced mesh (one draw call), wrapped in a box that follows the camera. |
 | `src/experience/Smoke.tsx` | Continuous cigarette smoke: a particle pool simulated in world space, emitted from the `EmberTip` node, with inhale and exhale. |
 | `src/experience/Stage.tsx` | Ground with radial fade and grid, studio lights, environment, light beam, dust. |
-| `src/ui/*` | Loader, EnterGate, HUD (section rail + sound toggle), Sections, ProjectCard, StillScene (the pre-rendered version). |
+| `src/ui/*` | Loader, EnterGate, HUD (section rail + sound toggle), Sections, SkillsPanel, ProjectsPanel (GitHub cards), ContactForm, StillScene (the pre-rendered version). |
+| `server/contact.ts`, `api/contact.ts` | Contact endpoint: validation, spam traps, rate limit, SMTP / Resend delivery. See [contact-and-projects.md](contact-and-projects.md). |
+| `src/lib/github.ts` | GitHub projects: committed snapshot, refreshed once per session from the public API. |
 | `tools/capture-stills.mjs` | Renders clean frames of every scene from the real 3D scene into `public/stills/` for the pre-rendered version. |
 | `src/App.tsx` | Picks the 3D or fallback path, lazy-loads the canvas, starts the journey after entering. |
 
