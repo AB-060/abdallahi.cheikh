@@ -1,0 +1,372 @@
+{
+  "url": "http://localhost:5173",
+  "date": "2026-12-25T05:58:06.831Z",
+  "runs": [
+    {
+      "profile": "desktop",
+      "console": [
+        "warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+      ],
+      "pageErrors": [],
+      "failedRequests": [],
+      "checks": [
+        {
+          "name": "loaded, gate shown, scroll locked",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "entered after click, scroll unlocked",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "scroll → about (progress 1.00, section 1)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "click on the avatar plays SmokeGesture (at 1050,450)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "gesture returns to Idle",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "click on a text panel does not trigger the gesture",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "scroll → skills (progress 2.00, section 2)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "hovering a skill highlights its 3D word",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "scroll → projects (progress 3.00, section 3)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "scroll → contact (progress 3.99, section 4)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "reverse → projects (progress 3.00)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "reverse → skills (progress 2.00)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "reverse → about (progress 1.00)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "reverse → identity (progress 0.00)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Idle playing (mixer +1.50 s)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "smoke visible and drifting (morph delta 0.756)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "cigarette present",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "fps": {
+        "intro": 60,
+        "identity": 60,
+        "about": 60,
+        "skills": 55,
+        "projects": 60,
+        "contact": 60
+      },
+      "loadMs": 2965
+    },
+    {
+      "profile": "tablet",
+      "console": [
+        "warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+      ],
+      "pageErrors": [],
+      "failedRequests": [],
+      "checks": [
+        {
+          "name": "loaded, gate shown, scroll locked",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "entered after click, scroll unlocked",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "scroll → about (progress 1.00, section 1)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "scroll → skills (progress 2.00, section 2)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "scroll → projects (progress 3.00, section 3)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "scroll → contact (progress 3.98, section 4)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "reverse → projects (progress 3.00)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "reverse → skills (progress 2.00)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "reverse → about (progress 1.00)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "reverse → identity (progress 0.00)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Idle playing (mixer +1.50 s)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "smoke visible and drifting (morph delta 0.757)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "cigarette present",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "fps": {
+        "intro": 53,
+        "identity": 60
+      },
+      "loadMs": 1461
+    },
+    {
+      "profile": "mobile",
+      "console": [
+        "warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+      ],
+      "pageErrors": [],
+      "failedRequests": [],
+      "checks": [
+        {
+          "name": "loaded, gate shown, scroll locked",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "entered after click, scroll unlocked",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "scroll → about (progress 1.00, section 1)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "scroll → skills (progress 2.00, section 2)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "scroll → projects (progress 3.00, section 3)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "scroll → contact (progress 3.99, section 4)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "reverse → projects (progress 3.00)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "reverse → skills (progress 2.00)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "reverse → about (progress 1.00)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "reverse → identity (progress 0.00)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Idle playing (mixer +1.50 s)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "smoke visible and drifting (morph delta 0.730)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "cigarette present",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "fps": {
+        "intro": 60,
+        "identity": 60
+      },
+      "loadMs": 1512
+    },
+    {
+      "profile": "reduced",
+      "console": [
+        "warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+      ],
+      "pageErrors": [],
+      "failedRequests": [],
+      "checks": [
+        {
+          "name": "loaded, gate shown, scroll locked",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "entered after click, scroll unlocked",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "scroll → about (progress 1.00, section 1)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "scroll → skills (progress 2.00, section 2)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "scroll → projects (progress 3.00, section 3)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "scroll → contact (progress 3.99, section 4)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "reverse → projects (progress 3.00)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "reverse → skills (progress 2.00)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "reverse → about (progress 1.00)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "reverse → identity (progress 0.00)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "Idle playing (mixer +1.50 s)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "smoke visible and drifting (morph delta 0.751)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "cigarette present",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "fps": {
+        "intro": 60,
+        "identity": 60
+      },
+      "loadMs": 1414
+    }
+  ],
+  "links": [
+    {
+      "url": "https://github.com/AB-060/Chemam",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/AB-060/game-hub",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/AB-060/Block-Notes",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/AB-060/abdallahi.cheikh",
+      "status": 200
+    },
+    {
+      "url": "https://github.com/AB-060",
+      "status": 200
+    }
+  ]
+}

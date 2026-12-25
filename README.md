@@ -1,7 +1,64 @@
-# myWebSite: 3D digital twin
+# Abdallahi Med Sidina: immersive 3D portfolio
 
-A portfolio website project. This repository currently holds the **3D character** (a digital twin
-built from my reference photos), ready to drop into a three.js / React Three Fiber page.
+A cinematic, scroll-driven 3D portfolio built around a digital twin of me. You enter a dark studio
+where my avatar stands smoking. One click and the camera sweeps up as my name rises out of the floor
+in giant extruded letters, with the avatar riding on top. From there, scrolling drives the whole
+scene: camera, lighting, typography and the avatar's orientation, through About, Skills, Projects
+and Contact. Scrolling back up plays it all in reverse.
+
+![Identity scene](docs/screenshots/desktop-03-identity.jpg)
+
+| | |
+|---|---|
+| Stack | Vite, React 19, TypeScript, three.js r188, React Three Fiber 9, Drei 10, GSAP 3 + ScrollTrigger |
+| Architecture | [`docs/website-architecture.md`](docs/website-architecture.md) |
+| Testing and performance | [`docs/testing/testing-report.md`](docs/testing/testing-report.md) |
+| Screenshots | [`docs/screenshots/`](docs/screenshots/) (desktop, tablet, mobile, reduced motion, no-WebGL fallback) |
+| Content (single source) | [`src/content/profile.ts`](src/content/profile.ts) |
+
+## Run it
+
+Requires Node 20+ (tested with Node 24).
+
+```bash
+npm install
+```
+
+```bash
+npm run dev          # http://localhost:5173
+```
+
+```bash
+npm run build        # type-check + production build into dist/
+```
+
+```bash
+npm run preview      # serve the production build
+```
+
+End-to-end test: Playwright on a real GPU-backed Chromium. Keep `npm run dev` running in another terminal.
+
+```bash
+npx playwright install chromium   # first time only
+```
+
+```bash
+npm run test:e2e                  # writes docs/screenshots/*.jpg and docs/testing/e2e-report.json
+```
+
+## Editing the content
+
+All text, skills, projects and links live in `src/content/profile.ts`. Empty optional fields
+(education, live demo links, screenshots, contact email) are simply not rendered, so nothing is
+ever shown as a placeholder. To add a project, append an object to `projects`. The `ProjectCard`
+component renders name, description, highlights, tech, screenshots, source and live links.
+
+---
+
+# The 3D character
+
+The avatar (`public/models/character.glb`) was built from my reference photos with a fully local,
+free and open-source pipeline. The website uses it unchanged.
 
 | | |
 |---|---|
@@ -67,12 +124,21 @@ assets/3d/textures/     source texture maps
 assets/3d/exports/      character.glb copy + validation_report.json
 assets/3d/renders/      presentation renders
 public/models/          character.glb served by the website
+public/fonts/           Anton typeface JSON for the extruded 3D letters
+public/images/          avatar stills (fallback, social card)
+src/content/            profile.ts: all site content
+src/experience/         3D scene: camera rig, avatar, name monument, stage, skills ring
+src/ui/                 DOM layer: loader, enter gate, HUD, sections, project card, fallback
+src/lib/                scroll journey, shared motion store, device detection, audio
+tools/                  font converter, end-to-end test
 scripts/face/           landmark + texture tools (OpenCV/MediaPipe)
 scripts/blender/        Blender pipeline stages 01–10 and helpers
-docs/                   analysis + technical documentation
+docs/                   character docs, website architecture, testing report, screenshots
 ```
 
 ## Credits and licences
 
+- Fonts: Anton, Inter and JetBrains Mono (SIL Open Font License), self-hosted via Fontsource.
+- Libraries: three.js, React Three Fiber, Drei, GSAP (see `package.json` for versions and licences).
 - Base mesh, rig, eyes, brows, lashes, suit and shoes: MakeHuman / MPFB2 system assets (CC0).
 - Likeness, textures and grooming: derived from my own photos.
