@@ -1,0 +1,666 @@
+{
+ "file_mb": 3.91,
+ "triangles": 55726,
+ "primitives": [
+  {
+   "mesh": "Beard",
+   "tris": 794,
+   "verts": 509,
+   "skinned": true,
+   "morphs": 0,
+   "material": "Beard_shell00"
+  },
+  {
+   "mesh": "Beard",
+   "tris": 794,
+   "verts": 509,
+   "skinned": true,
+   "morphs": 0,
+   "material": "Beard_shell01"
+  },
+  {
+   "mesh": "Beard",
+   "tris": 794,
+   "verts": 509,
+   "skinned": true,
+   "morphs": 0,
+   "material": "Beard_shell02"
+  },
+  {
+   "mesh": "Beard",
+   "tris": 794,
+   "verts": 509,
+   "skinned": true,
+   "morphs": 0,
+   "material": "Beard_shell03"
+  },
+  {
+   "mesh": "Beard",
+   "tris": 794,
+   "verts": 509,
+   "skinned": true,
+   "morphs": 0,
+   "material": "Beard_shell04"
+  },
+  {
+   "mesh": "Beard",
+   "tris": 794,
+   "verts": 509,
+   "skinned": true,
+   "morphs": 0,
+   "material": "Beard_shell05"
+  },
+  {
+   "mesh": "Beard",
+   "tris": 794,
+   "verts": 509,
+   "skinned": true,
+   "morphs": 0,
+   "material": "Beard_shell06"
+  },
+  {
+   "mesh": "Beard",
+   "tris": 794,
+   "verts": 509,
+   "skinned": true,
+   "morphs": 0,
+   "material": "Beard_shell07"
+  },
+  {
+   "mesh": "Cigarette",
+   "tris": 44,
+   "verts": 24,
+   "skinned": false,
+   "morphs": 0,
+   "material": "Cig_Ember"
+  },
+  {
+   "mesh": "Cigarette",
+   "tris": 92,
+   "verts": 48,
+   "skinned": false,
+   "morphs": 0,
+   "material": "Cig_Filter"
+  },
+  {
+   "mesh": "Cigarette",
+   "tris": 92,
+   "verts": 48,
+   "skinned": false,
+   "morphs": 0,
+   "material": "Cig_Band"
+  },
+  {
+   "mesh": "Cigarette",
+   "tris": 92,
+   "verts": 48,
+   "skinned": false,
+   "morphs": 0,
+   "material": "Cig_Paper"
+  },
+  {
+   "mesh": "Cigarette",
+   "tris": 44,
+   "verts": 24,
+   "skinned": false,
+   "morphs": 0,
+   "material": "Cig_Ash"
+  },
+  {
+   "mesh": "Smoke",
+   "tris": 576,
+   "verts": 1152,
+   "skinned": false,
+   "morphs": 3,
+   "material": "Smoke"
+  },
+  {
+   "mesh": "Body",
+   "tris": 15480,
+   "verts": 8488,
+   "skinned": true,
+   "morphs": 0,
+   "material": "Skin"
+  },
+  {
+   "mesh": "Eyebrows",
+   "tris": 192,
+   "verts": 124,
+   "skinned": true,
+   "morphs": 0,
+   "material": "Eyebrows"
+  },
+  {
+   "mesh": "Eyelashes",
+   "tris": 368,
+   "verts": 250,
+   "skinned": true,
+   "morphs": 0,
+   "material": "Eyelashes"
+  },
+  {
+   "mesh": "Eyes",
+   "tris": 2040,
+   "verts": 1076,
+   "skinned": true,
+   "morphs": 0,
+   "material": "Eyes"
+  },
+  {
+   "mesh": "Hair",
+   "tris": 1342,
+   "verts": 833,
+   "skinned": true,
+   "morphs": 0,
+   "material": "Hair_shell00"
+  },
+  {
+   "mesh": "Hair",
+   "tris": 1342,
+   "verts": 833,
+   "skinned": true,
+   "morphs": 0,
+   "material": "Hair_shell01"
+  },
+  {
+   "mesh": "Hair",
+   "tris": 1342,
+   "verts": 833,
+   "skinned": true,
+   "morphs": 0,
+   "material": "Hair_shell02"
+  },
+  {
+   "mesh": "Hair",
+   "tris": 1342,
+   "verts": 833,
+   "skinned": true,
+   "morphs": 0,
+   "material": "Hair_shell03"
+  },
+  {
+   "mesh": "Hair",
+   "tris": 1342,
+   "verts": 833,
+   "skinned": true,
+   "morphs": 0,
+   "material": "Hair_shell04"
+  },
+  {
+   "mesh": "Hair",
+   "tris": 1342,
+   "verts": 833,
+   "skinned": true,
+   "morphs": 0,
+   "material": "Hair_shell05"
+  },
+  {
+   "mesh": "Hair",
+   "tris": 1342,
+   "verts": 833,
+   "skinned": true,
+   "morphs": 0,
+   "material": "Hair_shell06"
+  },
+  {
+   "mesh": "Hair",
+   "tris": 1342,
+   "verts": 833,
+   "skinned": true,
+   "morphs": 0,
+   "material": "Hair_shell07"
+  },
+  {
+   "mesh": "Hair",
+   "tris": 1342,
+   "verts": 833,
+   "skinned": true,
+   "morphs": 0,
+   "material": "Hair_shell08"
+  },
+  {
+   "mesh": "Shoes",
+   "tris": 3320,
+   "verts": 1846,
+   "skinned": true,
+   "morphs": 0,
+   "material": "Shoes_Leather"
+  },
+  {
+   "mesh": "Suit",
+   "tris": 14956,
+   "verts": 8250,
+   "skinned": true,
+   "morphs": 0,
+   "material": "Suit_Wool"
+  }
+ ],
+ "materials": [
+  {
+   "name": "Beard_shell00",
+   "alphaMode": "MASK",
+   "alphaCutoff": 0.05999999865889549,
+   "doubleSided": true
+  },
+  {
+   "name": "Beard_shell01",
+   "alphaMode": "MASK",
+   "alphaCutoff": 0.1441626399755478,
+   "doubleSided": true
+  },
+  {
+   "name": "Beard_shell02",
+   "alphaMode": "MASK",
+   "alphaCutoff": 0.21170324087142944,
+   "doubleSided": true
+  },
+  {
+   "name": "Beard_shell03",
+   "alphaMode": "MASK",
+   "alphaCutoff": 0.2741274833679199,
+   "doubleSided": true
+  },
+  {
+   "name": "Beard_shell04",
+   "alphaMode": "MASK",
+   "alphaCutoff": 0.3334452211856842,
+   "doubleSided": true
+  },
+  {
+   "name": "Beard_shell05",
+   "alphaMode": "MASK",
+   "alphaCutoff": 0.39055508375167847,
+   "doubleSided": true
+  },
+  {
+   "name": "Beard_shell06",
+   "alphaMode": "MASK",
+   "alphaCutoff": 0.4459649920463562,
+   "doubleSided": true
+  },
+  {
+   "name": "Beard_shell07",
+   "alphaMode": "MASK",
+   "alphaCutoff": null,
+   "doubleSided": true
+  },
+  {
+   "name": "Cig_Ember",
+   "alphaMode": "OPAQUE",
+   "alphaCutoff": null,
+   "doubleSided": true
+  },
+  {
+   "name": "Cig_Filter",
+   "alphaMode": "OPAQUE",
+   "alphaCutoff": null,
+   "doubleSided": true
+  },
+  {
+   "name": "Cig_Band",
+   "alphaMode": "OPAQUE",
+   "alphaCutoff": null,
+   "doubleSided": true
+  },
+  {
+   "name": "Cig_Paper",
+   "alphaMode": "OPAQUE",
+   "alphaCutoff": null,
+   "doubleSided": true
+  },
+  {
+   "name": "Cig_Ash",
+   "alphaMode": "OPAQUE",
+   "alphaCutoff": null,
+   "doubleSided": true
+  },
+  {
+   "name": "Smoke",
+   "alphaMode": "BLEND",
+   "alphaCutoff": null,
+   "doubleSided": true
+  },
+  {
+   "name": "Skin",
+   "alphaMode": "OPAQUE",
+   "alphaCutoff": null,
+   "doubleSided": true
+  },
+  {
+   "name": "Eyebrows",
+   "alphaMode": "MASK",
+   "alphaCutoff": 0.3499999940395355,
+   "doubleSided": true
+  },
+  {
+   "name": "Eyelashes",
+   "alphaMode": "MASK",
+   "alphaCutoff": 0.4000000059604645,
+   "doubleSided": true
+  },
+  {
+   "name": "Eyes",
+   "alphaMode": "BLEND",
+   "alphaCutoff": null,
+   "doubleSided": true
+  },
+  {
+   "name": "Hair_shell00",
+   "alphaMode": "MASK",
+   "alphaCutoff": 0.12999999523162842,
+   "doubleSided": true
+  },
+  {
+   "name": "Hair_shell01",
+   "alphaMode": "MASK",
+   "alphaCutoff": 0.23074546456336975,
+   "doubleSided": true
+  },
+  {
+   "name": "Hair_shell02",
+   "alphaMode": "MASK",
+   "alphaCutoff": 0.31159380078315735,
+   "doubleSided": true
+  },
+  {
+   "name": "Hair_shell03",
+   "alphaMode": "MASK",
+   "alphaCutoff": 0.3863177001476288,
+   "doubleSided": true
+  },
+  {
+   "name": "Hair_shell04",
+   "alphaMode": "MASK",
+   "alphaCutoff": 0.45732298493385315,
+   "doubleSided": true
+  },
+  {
+   "name": "Hair_shell05",
+   "alphaMode": "MASK",
+   "alphaCutoff": 0.5256854295730591,
+   "doubleSided": true
+  },
+  {
+   "name": "Hair_shell06",
+   "alphaMode": "MASK",
+   "alphaCutoff": 0.592012882232666,
+   "doubleSided": true
+  },
+  {
+   "name": "Hair_shell07",
+   "alphaMode": "MASK",
+   "alphaCutoff": 0.6566945910453796,
+   "doubleSided": true
+  },
+  {
+   "name": "Hair_shell08",
+   "alphaMode": "MASK",
+   "alphaCutoff": 0.7200000286102295,
+   "doubleSided": true
+  },
+  {
+   "name": "Shoes_Leather",
+   "alphaMode": "OPAQUE",
+   "alphaCutoff": null,
+   "doubleSided": true
+  },
+  {
+   "name": "Suit_Wool",
+   "alphaMode": "OPAQUE",
+   "alphaCutoff": null,
+   "doubleSided": true
+  }
+ ],
+ "images": [
+  {
+   "name": "beard_alpha",
+   "mime": "image/webp",
+   "size": [
+    2048,
+    2048
+   ],
+   "kb": 91
+  },
+  {
+   "name": "smoke_wisp",
+   "mime": "image/webp",
+   "size": [
+    256,
+    1024
+   ],
+   "kb": 6
+  },
+  {
+   "name": "skin_normal",
+   "mime": "image/webp",
+   "size": [
+    1024,
+    1024
+   ],
+   "kb": 532
+  },
+  {
+   "name": "skin_albedo",
+   "mime": "image/webp",
+   "size": [
+    2048,
+    2048
+   ],
+   "kb": 115
+  },
+  {
+   "name": "skin_roughness",
+   "mime": "image/webp",
+   "size": [
+    2048,
+    2048
+   ],
+   "kb": 23
+  },
+  {
+   "name": "eyebrow012",
+   "mime": "image/webp",
+   "size": [
+    512,
+    512
+   ],
+   "kb": 44
+  },
+  {
+   "name": "eyelashes01",
+   "mime": "image/webp",
+   "size": [
+    512,
+    512
+   ],
+   "kb": 47
+  },
+  {
+   "name": "eye_darkbrown",
+   "mime": "image/webp",
+   "size": [
+    1024,
+    1024
+   ],
+   "kb": 20
+  },
+  {
+   "name": "hair_alpha",
+   "mime": "image/webp",
+   "size": [
+    2048,
+    2048
+   ],
+   "kb": 275
+  },
+  {
+   "name": "shoes_normal",
+   "mime": "image/webp",
+   "size": [
+    1024,
+    1024
+   ],
+   "kb": 98
+  },
+  {
+   "name": "shoes_albedo",
+   "mime": "image/webp",
+   "size": [
+    1024,
+    1024
+   ],
+   "kb": 87
+  },
+  {
+   "name": "fabric_normal",
+   "mime": "image/webp",
+   "size": [
+    512,
+    512
+   ],
+   "kb": 81
+  },
+  {
+   "name": "suit_albedo",
+   "mime": "image/webp",
+   "size": [
+    2048,
+    2048
+   ],
+   "kb": 79
+  }
+ ],
+ "skins": [
+  {
+   "name": "Armature",
+   "joints": 54
+  }
+ ],
+ "animations": [
+  {
+   "name": "Idle",
+   "channels": 162,
+   "duration_s": 8,
+   "morph": false
+  },
+  {
+   "name": "Pose",
+   "channels": 162,
+   "duration_s": 0.033,
+   "morph": false
+  },
+  {
+   "name": "SmokeGesture",
+   "channels": 162,
+   "duration_s": 7,
+   "morph": false
+  },
+  {
+   "name": "SmokeDrift",
+   "channels": 1,
+   "duration_s": 8,
+   "morph": true
+  }
+ ],
+ "nodes": [
+  "index_03_l",
+  "index_02_l",
+  "index_01_l",
+  "middle_03_l",
+  "middle_02_l",
+  "middle_01_l",
+  "pinky_03_l",
+  "pinky_02_l",
+  "pinky_01_l",
+  "ring_03_l",
+  "ring_02_l",
+  "ring_01_l",
+  "thumb_03_l",
+  "thumb_02_l",
+  "thumb_01_l",
+  "hand_l",
+  "lowerarm_l",
+  "upperarm_l",
+  "clavicle_l",
+  "index_03_r",
+  "index_02_r",
+  "index_01_r",
+  "middle_03_r",
+  "middle_02_r",
+  "middle_01_r",
+  "pinky_03_r",
+  "pinky_02_r",
+  "pinky_01_r",
+  "ring_03_r",
+  "ring_02_r",
+  "ring_01_r",
+  "thumb_03_r",
+  "thumb_02_r",
+  "thumb_01_r",
+  "Cigarette",
+  "EmberTip",
+  "hand_r",
+  "lowerarm_r",
+  "upperarm_r",
+  "clavicle_r",
+  "head",
+  "neck_01",
+  "spine_03",
+  "spine_02",
+  "spine_01",
+  "ball_l",
+  "foot_l",
+  "calf_l",
+  "thigh_l",
+  "ball_r",
+  "foot_r",
+  "calf_r",
+  "thigh_r",
+  "pelvis",
+  "Smoke",
+  "smoke_anchor",
+  "Root",
+  "Beard",
+  "Body",
+  "Eyebrows",
+  "Eyelashes",
+  "Eyes",
+  "Hair",
+  "Shoes",
+  "Suit",
+  "Armature"
+ ],
+ "imported_meshes": [
+  "Beard",
+  "Body",
+  "Cigarette",
+  "Eyebrows",
+  "Eyelashes",
+  "Eyes",
+  "Hair",
+  "Icosphere",
+  "Shoes",
+  "Smoke",
+  "Suit"
+ ],
+ "bbox_min": [
+  -0.317,
+  -0.286,
+  -0.007
+ ],
+ "bbox_max": [
+  0.256,
+  0.119,
+  1.802
+ ],
+ "imported_actions": [
+  "Idle",
+  "Pose",
+  "SmokeDrift",
+  "SmokeGesture"
+ ],
+ "Idle_hand_motion_m": 0.009,
+ "SmokeGesture_hand_motion_m": 0.3111,
+ "passed": true,
+ "failures": []
+}

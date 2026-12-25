@@ -1,0 +1,28 @@
+# --- private inputs: personal reference photos and data derived 1:1 from them stay local
+photos/
+assets/3d/reference/
+assets/3d/textures/face_proj_*.png
+assets/3d/textures/face_mask_*.png
+assets/3d/textures/zone_*.png
+
+# --- Blender intermediates
+assets/3d/source/work/
+*.blend1
+*.blend@
+__pycache__/
+*.pyc
+
+# --- web build / tooling
+node_modules/
+dist/
+.vite/
+coverage/
+test-results/
+playwright-report/
+*.log
+.DS_Store
+
+# --- secrets
+.env
+.env.*
+!.env.example
