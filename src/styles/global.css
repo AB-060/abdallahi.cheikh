@@ -203,6 +203,9 @@ canvas.webgl {
   opacity: 0;
   transition: opacity 1.2s var(--ease) 0.6s;
 }
+.gate__top span:last-child {
+  display: none; /* the portal fills the screen: keep its rim clear (domains are shown in Identity) */
+}
 .gate.is-ready {
   opacity: 1;
 }
@@ -221,7 +224,8 @@ canvas.webgl {
 .gate__cta {
   position: absolute;
   left: 50%;
-  bottom: 15vh;
+  /* on the bottom row, below the portal, never on the avatar */
+  bottom: calc(var(--pad) - 4px);
   transform: translateX(-50%);
   display: flex;
   align-items: center;
@@ -856,6 +860,10 @@ canvas.webgl {
   .gate__bottom span:last-child {
     display: none;
   }
+  /* portrait: the portal fills the width, the call to action sits in the free space below it */
+  .gate__cta {
+    bottom: 15vh;
+  }
   .identity__foot {
     flex-direction: column;
     align-items: flex-start;
@@ -871,6 +879,16 @@ canvas.webgl {
   }
   .sec--projects {
     padding-top: 20vh;
+  }
+  /* projects on portrait screens: no full-screen shade, each card carries its own backing,
+     so the avatar stays visible between and faintly behind the cards */
+  .sec--projects .panel::before {
+    display: none;
+  }
+  .sec--projects .project {
+    background: linear-gradient(rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.62));
+    padding: 22px 18px 24px;
+    margin: 0 -18px;
   }
   .projects {
     gap: 14vh;

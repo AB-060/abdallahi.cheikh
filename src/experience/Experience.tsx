@@ -1,4 +1,4 @@
-import { Canvas } from '@react-three/fiber';
+import { Canvas, useThree } from '@react-three/fiber';
 import { AdaptiveDpr, PerformanceMonitor } from '@react-three/drei';
 import { Suspense, useEffect, useMemo, useState } from 'react';
 import * as THREE from 'three';
@@ -9,6 +9,8 @@ import { NameMonument } from './NameMonument';
 import { SkillsRing } from './SkillsRing';
 import { CameraRig } from './CameraRig';
 import { Dust, Ground, LightBeam, Lights, StudioEnvironment } from './Stage';
+import { BinaryField } from './BinaryField';
+import { Portal } from './Portal';
 
 /**
  * Mirrors three's loading manager into the UI store. Updates are deferred to a macrotask:
@@ -30,6 +32,59 @@ function Ready() {
   useEffect(() => {
     setUi({ loaded: true, loadProgress: 100 });
   }, []);
+  return null;
+}
+
+/** Stop rendering while the tab is hidden; resume when it comes back. */
+function VisibilityPause() {
+  const setFrameloop = useThree((s) => s.setFrameloop);
+  useEffect(() => {
+    const on = () => setFrameloop(document.hidden ? 'never' : 'always');
+    document.addEventListener('visibilitychange', on);
+    return () => document.removeEventListener('visibilitychange', on);
+  }, [setFrameloop]);
+  return null;
+}
+
+/**
+ * Development-only probe used by tools/e2e.mjs to verify the architecture: one scene, one
+ * renderer, one avatar (one skeleton), one cigarette, and what the renderer holds in memory.
+ */
+function DevProbe() {
+  const { scene, gl, camera } = useThree();
+  useEffect(() => {
+    if (!import.meta.env.DEV) return;
+    const w = window as unknown as { __exp?: Record<string, unknown> };
+    if (!w.__exp) return;
+    w.__exp.three = { scene, gl, camera };
+    w.__exp.census = () => {
+      const skeletonRoots = new Set<string>();
+      const named: Record<string, number> = { Cigarette: 0, EmberTip: 0, head: 0, CigaretteSmoke: 0 };
+      let skinned = 0;
+      scene.traverse((o) => {
+        const m = o as THREE.SkinnedMesh;
+        if (m.isSkinnedMesh) {
+          skinned++;
+          // every skinned part of the avatar is bound to the same bone hierarchy
+          let root: THREE.Object3D = m.skeleton.bones[0];
+          while (root.parent && (root.parent as THREE.Bone).isBone) root = root.parent;
+          skeletonRoots.add(root.uuid);
+        }
+        if (o.name in named) named[o.name]++;
+      });
+      return {
+        sceneId: scene.uuid,
+        avatarSkeletons: skeletonRoots.size,
+        skinnedMeshes: skinned,
+        named,
+        canvases: document.querySelectorAll('canvas').length,
+        geometries: gl.info.memory.geometries,
+        textures: gl.info.memory.textures,
+        programs: gl.info.programs?.length ?? 0,
+        drawCalls: gl.info.render.calls,
+      };
+    };
+  }, [scene, gl, camera]);
   return null;
 }
 
@@ -65,6 +120,8 @@ export default function Experience() {
       {/* drop the pixel ratio when the frame rate stays low, raise it back when it recovers */}
       <PerformanceMonitor onDecline={() => setDprMax(1)} onIncline={() => setDprMax(tier === 'high' ? 1.75 : 1.35)} />
       <AdaptiveDpr pixelated={false} />
+      <VisibilityPause />
+      <DevProbe />
       <CameraRig />
       <Lights shadowMap={tier === 'high' ? 2048 : 1024} />
       <Ground />
@@ -76,7 +133,10 @@ export default function Experience() {
         <Ready />
       </Suspense>
       <LightBeam />
-      <Dust count={tier === 'high' ? 650 : 260} />
+      <Dust count={tier === 'high' ? 450 : 180} />
+      {/* one persistent digital environment for every section */}
+      <BinaryField count={tier === 'high' ? 3400 : 1500} />
+      <Portal />
     </Canvas>
   );
 }

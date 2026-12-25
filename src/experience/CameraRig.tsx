@@ -5,6 +5,7 @@ import { motion } from '../lib/store';
 import { prefersReducedMotion, isTouch } from '../lib/device';
 import {
   INTRO_DESKTOP, INTRO_PORTRAIT, SHOTS_DESKTOP, SHOTS_PORTRAIT, resolveShot, smoothstep, easeInOutCubic, type Shot,
+  PORTAL_R, PORTAL_BACK, PORTAL_FILL,
 } from './keyframes';
 
 const tmpP = new THREE.Vector3();
@@ -42,6 +43,8 @@ export function CameraRig() {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   const scene = useThree((s) => s.scene);
   const portrait = useIsPortrait();
+  const size = useThree((s) => s.size);
+  const dir = useMemo(() => new THREE.Vector3(), []);
   const reduced = useMemo(prefersReducedMotion, []);
   const touch = useMemo(isTouch, []);
   const look = useRef(new THREE.Vector3(0, 1, 0));
@@ -57,6 +60,12 @@ export function CameraRig() {
     const intro = portrait ? INTRO_PORTRAIT : INTRO_DESKTOP;
     const j = sampleShots(shots, motion.smooth, tmpP, tmpT);
     resolveShot(intro, aP, aT);
+    // fit the intro distance so the portal ring fills PORTAL_FILL of the smaller screen side
+    const tanV = Math.tan(THREE.MathUtils.degToRad(intro.fov / 2));
+    const tanMin = tanV * Math.min(1, size.width / size.height);
+    const dRing = PORTAL_R / (PORTAL_FILL * tanMin);
+    dir.subVectors(aP, aT).normalize();
+    aP.copy(aT).addScaledVector(dir, dRing - PORTAL_BACK);
 
     const e = easeInOutCubic(motion.enter);
     tmpP.lerpVectors(aP, tmpP, e);
@@ -77,6 +86,7 @@ export function CameraRig() {
     par.current.y = THREE.MathUtils.damp(par.current.y, motion.pointer.y * amt, 2.5, dt);
     right.subVectors(tmpT, tmpP).normalize().cross(camera.up).normalize();
     const dist = tmpP.distanceTo(tmpT);
+    motion.camDist = dist;
     const k = Math.min(0.045 * dist, 0.5);
     tmpP.addScaledVector(right, par.current.x * k);
     tmpP.y += par.current.y * k * 0.55;

@@ -19,6 +19,8 @@ export const motion = {
   hoverSkill: -1,
   /** avatar yaw requested by the current shot (rad) */
   avatarYaw: 0,
+  /** distance from the camera to what it is looking at (written by the camera rig) */
+  camDist: 5,
 };
 
 export type UiState = {

@@ -19,9 +19,21 @@ export interface Shot {
 const top = MONUMENT_TOP; // feet of the avatar once on the monument
 const head = top + 1.62;
 
-/** Shot before the visitor clicks: the avatar alone on the ground, letters still underground. */
-export const INTRO_DESKTOP: Shot = { pos: [0, 1.3, 5.4], subject: [0, 0.98, 0], fov: 30, yaw: 0 };
-export const INTRO_PORTRAIT: Shot = { pos: [0, 1.25, 6.6], subject: [0, 0.95, 0], fov: 38, yaw: 0 };
+/**
+ * Intro portal: a ring of radius PORTAL_R, PORTAL_BACK metres behind the avatar on the camera's
+ * line of sight, sized to fill PORTAL_FILL of the smaller screen dimension (the camera distance
+ * is fitted to the aspect ratio, so the circle and the full body fit on any screen).
+ */
+export const PORTAL_R = 1.3;
+export const PORTAL_BACK = 0.6;
+export const PORTAL_FILL = 0.84;
+/** centre of the body: the portal and the screen are centred on it */
+export const PORTAL_CENTER: [number, number, number] = [0, 0.92, 0];
+
+/** Shot before the visitor clicks: the avatar alone inside the portal, letters still underground.
+ *  Only the direction of `pos` matters here; the distance is fitted by the camera rig. */
+export const INTRO_DESKTOP: Shot = { pos: [0, 1.25, 5.4], subject: PORTAL_CENTER, fov: 30, yaw: 0 };
+export const INTRO_PORTRAIT: Shot = { pos: [0, 1.25, 5.4], subject: PORTAL_CENTER, fov: 38, yaw: 0 };
 
 /** One shot per scroll section, in SECTIONS order. */
 export const SHOTS_DESKTOP: Shot[] = [
@@ -42,7 +54,8 @@ export const SHOTS_PORTRAIT: Shot[] = [
   // about: aim below the feet so the avatar sits in the upper half, above the text panel
   { pos: [2.4, head + 1.2, 5.8], subject: [0, head - 1.75, 0.4], fov: 44, yaw: 0.35 },
   { pos: [-4.8, top + 6.5, 6.4], subject: [0, top + 0.7, 0.4], fov: 52, yaw: -0.25 },
-  { pos: [6.2, 1.6, 7.6], subject: [0.5, top + 0.9, 0.2], fov: 50, yaw: 0.7 },
+  // projects (portrait): closer, so the avatar stays readable between and behind the cards
+  { pos: [3.6, top + 1.7, 4.9], subject: [0.15, top + 0.75, 0.2], fov: 50, yaw: 0.6 },
   { pos: [0, 11.5, 17.5], subject: [0, top - 3.6, 0], fov: 44, yaw: 0 },
 ];
 
