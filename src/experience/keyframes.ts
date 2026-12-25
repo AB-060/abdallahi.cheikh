@@ -50,7 +50,9 @@ export const SHOTS_DESKTOP: Shot[] = [
 ];
 
 export const SHOTS_PORTRAIT: Shot[] = [
-  { pos: [-5.5, 2.6, 13.5], subject: [1.4, 2.3, 0], fov: 48, yaw: -0.15 },
+  // identity (portrait): aimed low so the avatar and the monument sit in the top third, the
+  // identity text fills the rest of the first screen without covering him
+  { pos: [-5.5, 3.4, 13.5], subject: [1.4, -1.2, 0], fov: 48, yaw: -0.15 },
   // about: aim below the feet so the avatar sits in the upper half, above the text panel
   { pos: [2.4, head + 1.2, 5.8], subject: [0, head - 1.75, 0.4], fov: 44, yaw: 0.35 },
   { pos: [-4.8, top + 6.5, 6.4], subject: [0, top + 0.7, 0.4], fov: 52, yaw: -0.25 },

@@ -35,6 +35,34 @@ export const profile = {
   shortName: 'Abdallahi',
   domains: ['Cybersecurity', 'Network Security', 'Software Development'],
 
+  /** Page 01: introduction (text supplied by the owner, verbatim) */
+  intro: {
+    welcome: 'WELCOME TO MY DIGITAL WORLD',
+    tagline: 'A space where technology, creativity and curiosity come together.',
+    name: 'ABDALLAHI MED SIDINA',
+    roles: ['Developer', 'Cybersecurity Enthusiast', 'Network Security Student'],
+    statement: 'Building digital experiences, exploring technology and turning ideas into reality.',
+    cta: 'PRESS ENTER',
+  },
+
+  /** Page 02: identity (text supplied by the owner, verbatim) */
+  identity: {
+    question: 'WHO AM I?',
+    paragraphs: [
+      "I'm Abdallahi Med Sidina, a developer passionate about technology, cybersecurity and digital innovation.",
+      'I enjoy understanding how systems work, building applications and exploring the world of networks and information security.',
+    ],
+    heading: 'MY IDENTITY',
+    pillars: [
+      { title: 'DEVELOPMENT', text: 'Creating applications and digital solutions.' },
+      { title: 'CYBERSECURITY', text: 'Exploring digital security and system protection.' },
+      { title: 'NETWORKING', text: 'Understanding networks, infrastructure and connectivity.' },
+      { title: 'INNOVATION', text: 'Learning, experimenting and building new ideas.' },
+    ],
+    motto: 'ALWAYS LEARNING. ALWAYS BUILDING.',
+    location: 'Based in Mauritania.',
+  },
+
   about: {
     intro:
       'I work where security meets software. I study how networks and systems can be attacked, and how to defend them, and I build cross-platform mobile apps end to end.',

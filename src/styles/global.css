@@ -195,16 +195,13 @@ canvas.webgl {
   position: fixed;
   inset: 0;
   z-index: 20;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: calc(var(--pad) + 52px) var(--pad) var(--pad);
   cursor: pointer;
   opacity: 0;
   transition: opacity 1.2s var(--ease) 0.6s;
-}
-.gate__top span:last-child {
-  display: none; /* the portal fills the screen: keep its rim clear (domains are shown in Identity) */
+  /* outer diameter of the portal (ring + ticks) on screen: it fills 84% of the smaller side,
+     ticks add 10%. Text is kept outside this circle. */
+  --portal: 93vh;
+  --col: min(380px, max(150px, calc((100vw - var(--portal)) / 2 - var(--pad) - 20px)));
 }
 .gate.is-ready {
   opacity: 1;
@@ -214,22 +211,89 @@ canvas.webgl {
   transition: opacity 0.7s var(--ease);
   pointer-events: none;
 }
-.gate__top,
-.gate__bottom {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
+.gate__col {
+  position: absolute;
+  top: 50%;
+  width: var(--col);
+  container-type: inline-size;
+  transform: translateY(-50%);
+}
+.gate__col--left {
+  left: var(--pad);
+}
+.gate__col--right {
+  right: var(--pad);
+  text-align: right;
+}
+.gate__col > * {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 1.1s var(--ease), transform 1.1s var(--ease);
+}
+.gate.is-ready .gate__col > * {
+  opacity: 1;
+  transform: none;
+}
+.gate.is-ready .gate__col--left > :nth-child(2) { transition-delay: 0.9s; }
+.gate.is-ready .gate__col--left > :nth-child(1) { transition-delay: 0.7s; }
+.gate.is-ready .gate__col--right > :nth-child(1) { transition-delay: 1.1s; }
+.gate.is-ready .gate__col--right > :nth-child(2) { transition-delay: 1.3s; }
+.gate.is-ready .gate__col--right > :nth-child(3) { transition-delay: 1.5s; }
+.gate__welcome {
+  margin: 0 0 18px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(22px, 13cqi, 54px);
+  line-height: 0.98;
+  letter-spacing: 0.01em;
+}
+.gate__tagline {
+  margin: 0;
+  max-width: 26em;
+  font-size: clamp(13px, 4.6cqi, 17px);
+  line-height: 1.55;
+  color: var(--g200);
+}
+.gate__name {
+  margin: 0 0 12px;
+  font-family: var(--display);
+  font-size: clamp(20px, 10.5cqi, 40px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.gate__roles {
+  margin: 0 0 16px;
+  font-family: var(--mono);
+  font-size: clamp(10px, 3.2cqi, 12px);
+  letter-spacing: 0.06em;
+  line-height: 1.7;
   color: var(--g400);
+}
+.gate__roles > span {
+  white-space: nowrap; /* break between roles, never inside one */
+}
+.gate__roles i {
+  font-style: normal;
+  color: var(--g600);
+}
+.gate__statement {
+  margin: 0 0 0 auto;
+  max-width: 24em;
+  font-size: clamp(13px, 4.3cqi, 16px);
+  line-height: 1.55;
+  color: var(--g200);
 }
 .gate__cta {
   position: absolute;
-  left: 50%;
-  /* on the bottom row, below the portal, never on the avatar */
-  bottom: calc(var(--pad) - 4px);
-  transform: translateX(-50%);
+  /* bottom-right corner, aligned with the right column: outside the portal on every screen */
+  right: var(--pad);
+  bottom: var(--pad);
   display: flex;
   align-items: center;
   gap: 18px;
+}
+.gate__cta .gate__line:last-child {
+  display: none;
 }
 .gate__label {
   font-family: var(--mono);
@@ -506,31 +570,119 @@ canvas.webgl {
 }
 
 /* ---------------------------------------------------------------- identity */
-.identity__foot {
+.identity {
+  /* everything is laid out inside the first screen of the section (the identity camera shot):
+     text top-left, motto top-right, the four pillars along the bottom, the avatar and the
+     monument free in the middle */
   position: absolute;
-  left: var(--pad);
-  right: var(--pad);
-  top: calc(100vh - var(--pad) - 60px);
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 24px;
+  inset: 0 0 auto 0;
+  height: 100vh;
+  height: 100lvh;
+  padding: 0 var(--pad);
+  pointer-events: none;
 }
-.identity__domains {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 34px;
-  font-size: clamp(14px, 1.2vw, 18px);
+.identity > * {
+  pointer-events: auto;
+}
+.identity__who {
+  position: absolute;
+  top: calc(var(--pad) + 58px);
+  left: var(--pad);
+  width: min(440px, 33vw);
+}
+.identity__question {
+  margin: 0 0 22px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(40px, 4.4vw, 76px);
+  line-height: 0.92;
+}
+.identity__text {
+  margin: 0 0 14px;
+  font-size: clamp(14px, 1.1vw, 17px);
+  line-height: 1.6;
   color: var(--g200);
 }
-.identity__domains em {
-  font-style: normal;
+.identity__motto {
+  position: absolute;
+  top: calc(var(--pad) + 58px);
+  right: calc(var(--pad) + 46px);
+  width: min(360px, 26vw);
+  text-align: right;
+}
+.identity__mottoText {
+  margin: 0 0 12px;
+  font-family: var(--display);
+  font-size: clamp(22px, 2.2vw, 38px);
+  line-height: 1.02;
+}
+.identity__mottoText span {
+  display: block;
+}
+.identity__mottoText span:last-child {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--white);
+}
+.identity__location {
+  margin: 0;
   color: var(--g400);
-  margin-right: 10px;
+}
+.identity__pillars {
+  position: absolute;
+  left: var(--pad);
+  right: calc(var(--pad) + 120px);
+  bottom: var(--pad);
+}
+/* a soft floor shade so the pillars stay readable over the lit letters */
+.identity__pillars::before {
+  content: '';
+  position: absolute;
+  inset: -60px calc(-1 * var(--pad) - 120px) calc(-1 * var(--pad)) calc(-1 * var(--pad));
+  z-index: -1;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.78) 55%);
+  pointer-events: none;
+}
+.identity__pillars ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+}
+.identity__pillars li {
+  display: grid;
+  gap: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--g600);
+  transition: border-color 0.4s;
+}
+.identity__pillars li:hover {
+  border-color: var(--white);
+}
+.identity__num {
+  color: var(--g400);
   font-size: 10px;
+}
+.identity__pillars strong {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(18px, 1.6vw, 26px);
+  letter-spacing: 0.02em;
+}
+.identity__pillarText {
+  font-size: clamp(12px, 0.95vw, 14px);
+  line-height: 1.5;
+  color: var(--g200);
+}
+.identity__scroll {
+  position: absolute;
+  right: var(--pad);
+  bottom: var(--pad);
 }
 .identity__scroll {
   display: flex;
+  flex-direction: column-reverse;
   align-items: center;
   gap: 12px;
   color: var(--g400);
@@ -813,6 +965,60 @@ canvas.webgl {
   margin: 0;
 }
 
+/* ---------------------------------------------------------------- intro on portrait / square screens */
+@media (max-aspect-ratio: 1/1) {
+  /* the portal fills 84% of the width (93% with ticks): text goes above and below it */
+  .gate {
+    --portal: 93vw;
+  }
+  .gate__col {
+    left: var(--pad);
+    right: var(--pad);
+    width: auto;
+    transform: none;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+  }
+  .gate__col--left {
+    top: calc(var(--pad) + 46px);
+    bottom: calc(50lvh + var(--portal) / 2 + 10px);
+    justify-content: flex-end;
+  }
+  .gate__col--right {
+    top: calc(50lvh + var(--portal) / 2 + 12px);
+    bottom: calc(var(--pad) + 34px);
+    justify-content: flex-start;
+  }
+  .gate__welcome {
+    font-size: clamp(22px, 7.4vw, 44px);
+    margin-bottom: 10px;
+  }
+  .gate__tagline,
+  .gate__statement {
+    margin-left: auto;
+    margin-right: auto;
+    font-size: clamp(12px, 3.4vw, 16px);
+  }
+  .gate__name {
+    font-size: clamp(20px, 6.6vw, 38px);
+    margin-bottom: 8px;
+  }
+  .gate__roles {
+    font-size: clamp(9px, 2.6vw, 12px);
+    margin-bottom: 10px;
+  }
+  .gate__cta {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: calc(var(--pad) - 2px);
+  }
+  .gate__cta .gate__line:last-child {
+    display: block;
+  }
+}
+
 /* ---------------------------------------------------------------- short desktop screens */
 @media (min-width: 901px) and (max-height: 1000px) {
   .lead { font-size: 16px; margin-bottom: 26px; }
@@ -856,20 +1062,83 @@ canvas.webgl {
   .hud {
     grid-template-columns: 1fr 1fr;
   }
-  .gate__top span:last-child,
-  .gate__bottom span:last-child {
+
+  /* identity on portrait screens: the camera puts the avatar and the monument in the top third;
+     all the identity text fits in the rest of the first screen, so it never scrolls over him */
+  .identity {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 var(--pad) calc(var(--pad) * 0.8);
+  }
+  .identity::before {
+    content: '';
+    position: absolute;
+    inset: 36% 0 0;
+    z-index: -1;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8) 12%);
+    pointer-events: none;
+  }
+  .identity__who,
+  .identity__motto,
+  .identity__pillars,
+  .identity__scroll {
+    position: static;
+    width: auto;
+  }
+  .identity .eyebrow {
+    margin-bottom: 8px;
+  }
+  .identity__question {
+    font-size: clamp(26px, 4.2vh, 44px);
+    margin-bottom: 1.2vh;
+  }
+  .identity__text {
+    font-size: clamp(12px, 1.6vh, 16px);
+    line-height: 1.5;
+    margin-bottom: 0.9vh;
+  }
+  .identity__pillars {
+    margin-top: 1.6vh;
+  }
+  .identity__pillars .label {
+    margin-bottom: 1vh;
+  }
+  .identity__pillars::before {
     display: none;
   }
-  /* portrait: the portal fills the width, the call to action sits in the free space below it */
-  .gate__cta {
-    bottom: 15vh;
+  .identity__pillars ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.4vh 16px;
   }
-  .identity__foot {
-    flex-direction: column;
-    align-items: flex-start;
+  .identity__pillars li {
+    gap: 2px;
+    padding-top: 0.9vh;
   }
-  .identity__domains {
-    flex-direction: column;
+  .identity__pillars strong {
+    font-size: clamp(15px, 2.1vh, 22px);
+  }
+  .identity__pillarText {
+    font-size: clamp(11px, 1.45vh, 14px);
+  }
+  .identity__motto {
+    text-align: left;
+    margin: 2vh 0 0;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .identity__mottoText {
+    margin: 0;
+    font-size: clamp(18px, 2.7vh, 30px);
+  }
+  .identity__location {
+    font-size: 10px;
+    text-align: right;
+  }
+  .identity__scroll {
+    display: none;
   }
   .contact__links a {
     grid-template-columns: 1fr auto;

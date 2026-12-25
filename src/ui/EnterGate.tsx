@@ -5,6 +5,8 @@ import { prefersReducedMotion } from '../lib/device';
 import { sound } from '../lib/audio';
 import { profile } from '../content/profile';
 
+const intro = profile.intro;
+
 /**
  * Scene 01 overlay. Shown once the world is loaded; a click / tap / Enter starts the
  * cinematic transition (camera sweep + monument rising) and then unlocks scrolling.
@@ -48,20 +50,29 @@ export function EnterGate() {
       onClick={enter}
       role="button"
       tabIndex={0}
-      aria-label="Click to enter the experience"
+      aria-label="Press Enter, or click, to enter the experience"
     >
-      <div className="gate__top">
-        <span className="mono">PORTFOLIO — {new Date().getFullYear()}</span>
-        <span className="mono">{profile.domains.join(' / ').toUpperCase()}</span>
+      {/* landscape: two columns beside the portal; portrait: above and below it */}
+      <div className="gate__col gate__col--left">
+        <h2 className="gate__welcome">{intro.welcome}</h2>
+        <p className="gate__tagline">{intro.tagline}</p>
+      </div>
+      <div className="gate__col gate__col--right">
+        <p className="gate__name">{intro.name}</p>
+        <p className="gate__roles">
+          {intro.roles.map((r, i) => (
+            <span key={r}>
+              {i > 0 && <i aria-hidden> · </i>}
+              {r}
+            </span>
+          ))}
+        </p>
+        <p className="gate__statement">{intro.statement}</p>
       </div>
       <div className="gate__cta">
         <span className="gate__line" />
-        <span className="gate__label">CLICK TO ENTER</span>
+        <span className="gate__label">{intro.cta}</span>
         <span className="gate__line" />
-      </div>
-      <div className="gate__bottom mono">
-        <span>{profile.name}</span>
-        <span>SCENE 01 · INTRODUCTION</span>
       </div>
     </div>
   );

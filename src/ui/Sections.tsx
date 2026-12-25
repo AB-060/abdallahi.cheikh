@@ -15,14 +15,36 @@ export function Sections({ staticMode = false }: { staticMode?: boolean }) {
       <section className="sec sec--identity" data-section="identity" aria-labelledby="h-identity">
         <h1 id="h-identity" className="visually-hidden">{p.name}</h1>
         {staticMode && <h1 className="static-name">{p.name}</h1>}
-        <div className="identity__foot">
-          <div className="identity__domains" data-reveal>
-            {p.domains.map((d, i) => (
-              <span key={d}>
-                <em className="mono">0{i + 1}</em>
-                {d}
-              </span>
+        <div className="identity">
+          <div className="identity__who">
+            <p className="eyebrow mono" data-reveal>02 — IDENTITY</p>
+            <h2 className="identity__question" data-reveal>{p.identity.question}</h2>
+            {p.identity.paragraphs.map((t) => (
+              <p className="identity__text" key={t} data-reveal>
+                {t}
+              </p>
             ))}
+          </div>
+          <div className="identity__pillars">
+            <h3 className="label mono" data-reveal>{p.identity.heading}</h3>
+            <ul>
+              {p.identity.pillars.map((pl, i) => (
+                <li key={pl.title} data-reveal>
+                  <span className="identity__num mono">0{i + 1}</span>
+                  <strong>{pl.title}</strong>
+                  <span className="identity__pillarText">{pl.text}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="identity__motto" data-reveal>
+            <p className="identity__mottoText">
+              {/* one sentence per line, text unchanged */}
+              {p.identity.motto.split(/(?<=\.)\s+/).map((line) => (
+                <span key={line}>{line} </span>
+              ))}
+            </p>
+            <p className="identity__location mono">{p.identity.location}</p>
           </div>
           <div className="identity__scroll mono" data-reveal>
             <span>SCROLL</span>
