@@ -928,6 +928,622 @@ canvas.webgl {
   font-size: 10px;
 }
 
+/* ---------------------------------------------------------------- reveal for live lists */
+.rv {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.9s var(--ease) var(--d, 0ms), transform 0.9s var(--ease) var(--d, 0ms);
+}
+.rv.is-in {
+  opacity: 1;
+  transform: none;
+}
+.is-static .rv {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------------------------------------------------------------- about */
+.about__text {
+  margin: 0 0 16px;
+  max-width: 36em;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--g200);
+}
+.sec--about .lead {
+  margin-bottom: 22px;
+}
+.about__approach {
+  margin: 38px 0 34px;
+}
+.about__approach ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 28px;
+}
+.about__approach li {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  padding: 13px 0;
+  border-top: 1px solid var(--g800);
+  font-family: var(--display);
+  font-size: clamp(17px, 1.35vw, 22px);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  transition: color 0.35s, padding 0.5s var(--ease);
+}
+.about__approach li span {
+  font-size: 10px;
+  color: var(--g400);
+  letter-spacing: 0.1em;
+}
+.about__approach li:hover {
+  padding-left: 8px;
+}
+.about__fields .tags li {
+  font-size: 12px;
+  padding: 7px 11px;
+}
+
+/* ---------------------------------------------------------------- skills */
+.panel--skills {
+  width: min(780px, 54vw);
+}
+.skillsx__bar {
+  margin-bottom: 26px;
+}
+.skillsx__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.skillsx__filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 13px;
+  border: 1px solid var(--g600);
+  background: transparent;
+  color: var(--g200);
+  font: 12px/1 var(--sans);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: border-color 0.3s, background 0.3s, color 0.3s;
+}
+.skillsx__filter span {
+  font-size: 10px;
+  color: var(--g400);
+}
+.skillsx__filter:hover {
+  border-color: var(--white);
+}
+.skillsx__filter[aria-pressed='true'] {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--black);
+}
+.skillsx__filter[aria-pressed='true'] span {
+  color: var(--g600);
+}
+.skillsx__filter.lvl-all i {
+  display: none;
+}
+.skillsx__method {
+  margin: 0;
+  color: var(--g400);
+  font-size: 10px;
+  line-height: 1.7;
+}
+.skillsx__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.skillcat {
+  position: relative;
+  padding: 18px 18px 20px;
+  border: 1px solid var(--g800);
+  background: linear-gradient(160deg, rgba(20, 20, 20, 0.78), rgba(0, 0, 0, 0.62));
+  transition: border-color 0.45s, opacity 0.9s var(--ease) var(--d, 0ms), transform 0.9s var(--ease) var(--d, 0ms);
+}
+.skillcat:hover {
+  border-color: var(--g400);
+}
+.skillcat.is-empty {
+  opacity: 0.35;
+}
+.skillcat__head {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.skillcat__icon {
+  color: var(--white);
+  transition: transform 0.6s var(--ease);
+}
+.skillcat:hover .skillcat__icon {
+  transform: rotate(-8deg) scale(1.08);
+}
+.skillcat__letter,
+.skillcat__count {
+  font-size: 10px;
+  color: var(--g400);
+}
+.skillcat__title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(17px, 1.4vw, 22px);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+.skillcat__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+/* level markers: filled square = used in projects, half = exploring, outline = familiar */
+.skill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  font-size: 12.5px;
+  line-height: 1.2;
+  border: 1px solid var(--g800);
+  cursor: default;
+  transition: opacity 0.35s, border-color 0.3s, background 0.3s, color 0.3s;
+}
+.skill i,
+.skillsx__filter i,
+.skillsx__legend i {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border: 1px solid currentColor;
+}
+.lvl-used i {
+  background: currentColor;
+}
+.lvl-exploring i {
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+.skill.lvl-used {
+  color: var(--white);
+  border-color: var(--g600);
+}
+.skill.lvl-exploring {
+  color: var(--g200);
+  border-style: dashed;
+  border-color: var(--g600);
+}
+.skill.lvl-familiar {
+  color: var(--g400);
+}
+.skill:hover {
+  border-color: var(--white);
+  color: var(--white);
+}
+.skill.is-dim {
+  opacity: 0.22;
+}
+/* where a skill can be seen */
+.skill[data-evidence]::after {
+  content: attr(data-evidence);
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  bottom: calc(100% + 8px);
+  width: max-content;
+  max-width: 260px;
+  padding: 8px 10px;
+  background: var(--white);
+  color: var(--black);
+  font: 10.5px/1.5 var(--mono);
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s var(--ease);
+}
+.skill[data-evidence]:hover::after {
+  opacity: 1;
+  transform: none;
+}
+.skillsx__legend {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 10px;
+  color: var(--g400);
+}
+.skillsx__legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.skillsx__legend strong {
+  font-weight: 400;
+  color: var(--g200);
+}
+
+/* ---------------------------------------------------------------- projects (GitHub) */
+.sec--projects .panel--wide {
+  /* ends before the avatar, who stands just right of centre in the projects shot */
+  width: min(760px, 52vw);
+}
+.ghx__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 0 0 26px;
+  color: var(--g400);
+  font-size: 10.5px;
+}
+.ghx__status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid var(--g400);
+}
+.ghx__status.is-live i {
+  background: var(--white);
+  border-color: var(--white);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+}
+.ghx__status.is-checking i {
+  animation: breathe 1.2s ease-in-out infinite;
+}
+.ghx__status a {
+  color: var(--g200);
+  text-decoration: none;
+  border-bottom: 1px solid var(--g600);
+}
+.ghx__status a:hover {
+  color: var(--white);
+  border-color: var(--white);
+}
+.ghx__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.ghcard {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 22px 20px;
+  border: 1px solid var(--g800);
+  background: linear-gradient(165deg, rgba(18, 18, 18, 0.84), rgba(0, 0, 0, 0.7));
+  transition: border-color 0.45s, background 0.45s, opacity 0.9s var(--ease) var(--d, 0ms), transform 0.9s var(--ease) var(--d, 0ms);
+}
+.ghcard:hover {
+  border-color: var(--g400);
+  background: linear-gradient(165deg, rgba(28, 28, 28, 0.9), rgba(4, 4, 4, 0.78));
+}
+.ghcard__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  font-size: 10.5px;
+  color: var(--g400);
+}
+.ghcard__index em {
+  font-style: normal;
+  color: var(--g600);
+}
+.ghcard__lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--g200);
+  text-align: right;
+}
+.ghcard__lang i {
+  width: 7px;
+  height: 7px;
+  background: var(--white);
+}
+.ghcard__name {
+  margin: 0 0 4px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(24px, 2.2vw, 34px);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+.ghcard__repo {
+  margin: 0 0 14px;
+  font-size: 10.5px;
+  color: var(--g400);
+  overflow-wrap: anywhere;
+}
+.ghcard__desc {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--g200);
+}
+.ghcard .chips {
+  margin-bottom: 18px;
+}
+.ghcard .chips li {
+  font-size: 11.5px;
+  padding: 5px 9px;
+}
+.ghcard__links {
+  margin-top: auto;
+  display: flex;
+  gap: 22px;
+}
+.ghcard--other {
+  border-style: dashed;
+}
+
+/* ---------------------------------------------------------------- contact form */
+.sec--contact .contact__title {
+  /* one line, so the avatar keeps the top of the frame */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 0.28em;
+  font-size: clamp(38px, 4.4vw, 76px);
+  margin-bottom: 30px;
+}
+.contact__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+  margin: 0 auto 56px;
+  text-align: left;
+}
+.contact__body .contact__links {
+  margin: 0;
+}
+.cform {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 24px;
+  padding: 26px 26px 22px;
+  border: 1px solid var(--g800);
+  background: linear-gradient(165deg, rgba(14, 14, 14, 0.82), rgba(0, 0, 0, 0.72));
+}
+.cform__field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.cform__field--description,
+.cform__actions {
+  grid-column: 1 / -1;
+}
+.cform__field label {
+  font-size: 10.5px;
+  color: var(--g400);
+  margin-bottom: 8px;
+  transition: color 0.3s;
+}
+.cform__field:focus-within label {
+  color: var(--white);
+}
+.cform input,
+.cform textarea {
+  width: 100%;
+  padding: 10px 0 11px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--g600);
+  border-radius: 0;
+  color: var(--white);
+  font: 15px/1.5 var(--sans);
+  outline: none;
+  transition: border-color 0.3s;
+}
+.cform textarea {
+  resize: vertical;
+  min-height: 118px;
+  max-height: 40vh;
+}
+.cform input::placeholder,
+.cform textarea::placeholder {
+  color: var(--g600);
+}
+.cform input:disabled,
+.cform textarea:disabled {
+  opacity: 0.55;
+}
+/* the focus line grows from the left */
+.cform__line {
+  position: relative;
+  height: 1px;
+  margin-top: -1px;
+  background: var(--white);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease);
+}
+.cform__field:focus-within .cform__line {
+  transform: scaleX(1);
+}
+.cform__field.has-error input,
+.cform__field.has-error textarea {
+  border-bottom-style: dashed;
+  border-bottom-color: var(--white);
+}
+.cform__count {
+  position: absolute;
+  right: 0;
+  top: 0;
+  font-size: 10px;
+  color: var(--g600);
+}
+.cform__error {
+  min-height: 1.7em;
+  margin: 6px 0 4px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--white);
+}
+.cform__error:not(:empty)::before {
+  content: '— ';
+  color: var(--g400);
+}
+.cform__hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.cform__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: 6px;
+}
+.cform__submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 22px;
+  border: 1px solid var(--white);
+  background: var(--white);
+  color: var(--black);
+  font: 12px/1 var(--mono);
+  letter-spacing: 0.28em;
+  cursor: pointer;
+  transition: background 0.35s, color 0.35s, gap 0.5s var(--ease);
+}
+.cform__submit:hover:not(:disabled) {
+  background: transparent;
+  color: var(--white);
+  gap: 24px;
+}
+.cform__submit i {
+  font-style: normal;
+}
+.cform__submit:disabled {
+  cursor: progress;
+  background: transparent;
+  color: var(--white);
+}
+.cform.is-sending .cform__submit i {
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--white);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.cform__status {
+  flex: 1 1 220px;
+}
+.cform__msg {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+  padding-left: 14px;
+  border-left: 1px solid var(--white);
+  animation: msgIn 0.6s var(--ease);
+}
+.cform__msg strong {
+  font: 11px/1.4 var(--mono);
+  letter-spacing: 0.12em;
+  font-weight: 400;
+}
+.cform__msg span {
+  font-size: 13px;
+  color: var(--g200);
+}
+.cform__msg.is-fail {
+  border-left-style: dashed;
+}
+@keyframes msgIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 1200px) and (min-width: 901px) {
+  .skillsx__grid,
+  .ghx__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .panel--skills,
+  .sec--projects .panel--wide {
+    width: 100%;
+  }
+  .about__approach ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ghx__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sec--projects .ghcard {
+    background: linear-gradient(rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.7));
+  }
+  .contact__body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .sec--contact .contact__title {
+    font-size: clamp(40px, 12vw, 80px);
+    margin-bottom: 28px;
+  }
+  .cform {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 20px 16px 18px;
+    margin: 0 -6px;
+  }
+  .cform__submit {
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media (max-width: 600px) {
+  .skillsx__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .skill[data-evidence]::after {
+    max-width: 200px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv {
+    transform: none;
+  }
+  .ghx__status.is-checking i,
+  .cform.is-sending .cform__submit i {
+    animation: none;
+  }
+}
+
 /* ---------------------------------------------------------------- fallback (no WebGL) */
 .fallback {
   min-height: 100vh;
@@ -1179,5 +1795,106 @@ canvas.webgl {
   * {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ---------------------------------------------------------------- long text sections */
+/* desktop: About fits one screen next to the avatar */
+@media (min-width: 901px) {
+  .sec--about .panel {
+    padding: 0;
+  }
+  .sec--about .display {
+    margin-bottom: 18px;
+  }
+  .sec--about .lead {
+    font-size: clamp(15px, 1.15vw, 18px);
+    margin-bottom: 14px;
+  }
+  .about__text {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  .about__approach {
+    margin: 22px 0 20px;
+  }
+  .about__approach li {
+    padding: 9px 0;
+    font-size: clamp(15px, 1.15vw, 19px);
+  }
+  /* Skills: anchored on its heading (journey.ts), the panel then scrolls past the avatar */
+  .sec--skills {
+    align-items: flex-start;
+    padding-top: 18vh;
+    padding-bottom: 30vh;
+  }
+}
+@media (min-width: 901px) and (max-height: 820px) {
+  .about__text:nth-of-type(n) {
+    font-size: 13px;
+  }
+  .sec--about .display {
+    font-size: clamp(36px, 3.6vw, 60px);
+  }
+  .about__fields .tags li {
+    padding: 5px 9px;
+    font-size: 11px;
+  }
+}
+/* portrait: the avatar gets the first screen of About and Skills, the text arrives below */
+@media (max-width: 900px) {
+  .sec--about,
+  .sec--skills {
+    min-height: 0;
+    align-items: flex-start;
+    padding-top: 85vh;
+    padding-bottom: 14vh;
+  }
+}
+@media (min-width: 901px) and (max-height: 820px) {
+  .sec--contact .contact__title {
+    font-size: clamp(34px, 3.6vw, 56px);
+    margin-bottom: 20px;
+  }
+  .cform textarea {
+    min-height: 76px;
+  }
+  .contact__body {
+    margin-bottom: 18px;
+  }
+  .sec--contact .contact {
+    padding-bottom: calc(var(--pad) * 0.6);
+  }
+  .sec--contact .eyebrow {
+    margin-bottom: 10px;
+  }
+  .cform {
+    padding: 18px 22px 14px;
+  }
+  .cform__error {
+    min-height: 1.4em;
+    margin: 4px 0 2px;
+  }
+}
+@media (min-width: 901px) {
+  .contact__body .contact__links a strong {
+    font-size: clamp(18px, 1.6vw, 26px);
+  }
+  .contact__body .contact__links a {
+    grid-template-columns: 1fr auto;
+  }
+  .contact__body .contact__links a span {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 900px) {
+  /* the contact shot is reached as its heading arrives, the avatar above it; the form follows */
+  .sec--contact {
+    min-height: 0;
+    padding-top: 70vh;
+  }
+  .sec--projects .ghcard {
+    background: linear-gradient(rgba(0, 0, 0, 0.74), rgba(0, 0, 0, 0.58));
   }
 }

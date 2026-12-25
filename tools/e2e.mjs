@@ -39,14 +39,32 @@ async function fps(page, ms = 3000) {
   );
 }
 
+// same anchors as src/lib/journey.ts (middle of the section, or its heading for data-anchor)
 async function scrollToSection(page, i) {
   await page.evaluate((i) => {
-    const el = document.querySelectorAll('[data-section]')[i];
+    const all = document.querySelectorAll('[data-section]');
+    const el = all[i];
     const vh = window.innerHeight;
-    const y = i === 0 ? 0 : el.offsetTop + Math.max(0, (el.offsetHeight - vh) / 2);
+    const narrow = matchMedia('(max-width: 900px)').matches;
+    const lead = el.querySelector('[data-lead]');
+    const useLead = lead && (el.dataset.anchor === 'lead' || (el.dataset.anchor === 'lead-narrow' && narrow));
+    let y = i === 0 ? 0 : el.offsetTop + Math.max(0, (el.offsetHeight - vh) / 2);
+    if (useLead) y = lead.getBoundingClientRect().top + window.scrollY - vh * (narrow ? 0.6 : 0.12);
+    else if (i === all.length - 1) y = document.documentElement.scrollHeight;
     window.scrollTo(0, y);
   }, i);
 }
+
+// GitHub: tests never call the real API (rate limits, determinism). The desktop run gets a
+// "live" answer built from the snapshot plus one new repository, one without a description and
+// one excluded; every other run gets a network error and must fall back to the snapshot.
+const SNAP = JSON.parse(fs.readFileSync('src/content/github-projects.json', 'utf8'));
+const liveFixture = [
+  ...SNAP.projects.map((p) => ({ name: p.name, description: p.description, html_url: p.url, homepage: p.homepage, language: p.language, topics: p.topics, pushed_at: p.pushedAt, fork: false, owner: { login: 'AB-060' } })),
+  { name: 'e2e-new-repo', description: 'A repository created after the snapshot.', html_url: 'https://github.com/AB-060/e2e-new-repo', homepage: null, language: 'Go', topics: [], pushed_at: '2027-01-01T00:00:00Z', fork: false, owner: { login: 'AB-060' } },
+  { name: 'e2e-no-description', description: null, html_url: 'https://github.com/AB-060/e2e-no-description', homepage: null, language: 'C', topics: [], pushed_at: '2027-01-01T00:00:00Z', fork: false, owner: { login: 'AB-060' } },
+  { name: 'abdallahi.cheikh', description: 'excluded even with a description', html_url: 'https://github.com/AB-060/abdallahi.cheikh', homepage: null, language: 'Python', topics: [], pushed_at: '2027-01-01T00:00:00Z', fork: false, owner: { login: 'AB-060' } },
+];
 
 const state = (page) => page.evaluate(() => ({ ...window.__exp.getUi(), progress: window.__exp.motion.progress, smooth: window.__exp.motion.smooth, enter: window.__exp.motion.enter }));
 
@@ -58,12 +76,16 @@ const noGL = await chromium.launch({ headless: true, args: ['--disable-gpu', '--
 for (const prof of profiles) {
   const run = { profile: prof.name, console: [], pageErrors: [], failedRequests: [], checks: [], fps: {} };
   const ctx = await (prof.still ? noGL : browser).newContext(prof.ctx);
+  const liveGithub = prof.name === 'desktop';
+  await ctx.route('https://api.github.com/**', (r) =>
+    liveGithub ? r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(liveFixture) }) : r.abort('internetdisconnected'),
+  );
   const page = await ctx.newPage();
   let glbRequests = 0;
   page.on('request', (r) => r.url().includes('/models/character.glb') && glbRequests++);
   page.on('console', (m) => ['error', 'warning'].includes(m.type()) && run.console.push(`${m.type()}: ${m.text()}`));
   page.on('pageerror', (e) => run.pageErrors.push(String(e)));
-  page.on('requestfailed', (r) => run.failedRequests.push(`${r.url()} ${r.failure()?.errorText}`));
+  page.on('requestfailed', (r) => !r.url().startsWith('https://api.github.com/') && run.failedRequests.push(`${r.url()} ${r.failure()?.errorText}`));
   const check = (name, ok, detail = '') => run.checks.push({ name, ok: !!ok, detail });
 
   const t0 = Date.now();
@@ -208,16 +230,29 @@ for (const prof of profiles) {
       await page.evaluate(() => (window.__exp.noAutoSmoke = false)); // automatic smoking back on
     }
     if (prof.name === 'desktop' && i === 2) {
-      await page.hover('.skills__group li >> nth=1');
+      await page.hover('.skillcat >> nth=1');
       await sleep(400);
-      check('hovering a skill in the list selects its 3D word (motion.hoverSkill)', (await page.evaluate(() => window.__exp.motion.hoverSkill)) === 1);
+      check('hovering a skill category selects its 3D word (motion.hoverSkill)', (await page.evaluate(() => window.__exp.motion.hoverSkill)) === 1);
+      await page.click('.skillsx__filter.lvl-used');
+      await sleep(300);
+      const f = await page.evaluate(() => ({
+        dimNotUsed: [...document.querySelectorAll('.skill:not(.lvl-used)')].every((e) => e.classList.contains('is-dim')),
+        usedLit: [...document.querySelectorAll('.skill.lvl-used')].every((e) => !e.classList.contains('is-dim')),
+        pressed: document.querySelector('.skillsx__filter.lvl-used').getAttribute('aria-pressed'),
+      }));
+      check('skills filter "Used in projects" dims every other skill', f.dimNotUsed && f.usedLit && f.pressed === 'true');
+      await page.click('.skillsx__filter.lvl-all');
+      await page.hover('.skill.lvl-used >> nth=0');
+      await sleep(400);
+      const tip = await page.evaluate(() => getComputedStyle(document.querySelector('.skill.lvl-used'), '::after').content);
+      check(`hovering a used skill shows where it is used (${tip.slice(0, 40)}…)`, tip.length > 4 && tip !== 'none');
       await page.mouse.move(10, 10);
     }
   }
   // project cards further down (desktop only): screenshot a mid-projects frame
   if (prof.name === 'desktop') {
     await page.evaluate(() => {
-      const el = document.querySelectorAll('.project')[2];
+      const el = document.querySelectorAll('.ghcard')[2];
       window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 140);
     });
     await sleep(2600);
@@ -233,6 +268,53 @@ for (const prof of profiles) {
     check(`reverse → ${SECTIONS[i]} (progress ${s.progress.toFixed(2)})`, Math.abs(s.progress - i) < 0.05 && Math.abs(s.smooth - i) < 0.12);
   }
   await page.screenshot({ path: `${SHOTS}/${prof.name}-99-identity-after-reverse.jpg`, quality: 85 });
+
+  // content of About, Skills, Projects and Contact (DOM; same on every profile)
+  {
+    const prof_ = await page.evaluate(async () => {
+      const q = (s) => document.querySelector(s);
+      const about = q('[data-section=about]').textContent;
+      const skills = q('[data-section=skills]');
+      const projects = q('[data-section=projects]');
+      const cards = [...projects.querySelectorAll('.ghcard:not(.ghcard--other)')];
+      return {
+        about,
+        skillsText: skills.textContent,
+        cats: [...skills.querySelectorAll('.skillcat__title')].map((e) => e.textContent),
+        chips: skills.querySelectorAll('.skill').length,
+        levels: { used: skills.querySelectorAll('.skill.lvl-used').length, exploring: skills.querySelectorAll('.skill.lvl-exploring').length, familiar: skills.querySelectorAll('.skill.lvl-familiar').length },
+        usedWithoutEvidence: skills.querySelectorAll('.skill.lvl-used:not([data-evidence])').length,
+        repos: cards.map((c) => c.dataset.repo),
+        links: cards.map((c) => c.querySelector('a').href),
+        others: projects.querySelectorAll('.ghcard--other').length,
+        projectsText: projects.textContent,
+        status: q('.ghx__status').className + ' ' + q('.ghx__status').textContent,
+        form: ['email', 'subject', 'description'].map((n) => !!q(`.cform [name=${n}]`)),
+        button: q('.cform__submit')?.textContent,
+        html: document.documentElement.outerHTML,
+      };
+    });
+    const aboutLines = [
+      "I'm Abdallahi Med Sidina, a developer passionate about software engineering, cybersecurity and network technologies.",
+      'My interests span application development, systems programming, network infrastructure and information security.',
+      'ENGINEERING MINDSET.', 'SECURITY-CONSCIOUS DEVELOPMENT.', 'BUILDING PRACTICAL SOLUTIONS.',
+    ];
+    check('About: profile text and the six approach points', aboutLines.every((l) => prof_.about.toUpperCase().includes(l.toUpperCase())));
+    check(`Skills: nine categories (${prof_.cats.length})`, prof_.cats.length === 9);
+    check(`Skills: ${prof_.chips} skills, levels used ${prof_.levels.used} / exploring ${prof_.levels.exploring} / familiar ${prof_.levels.familiar}`, prof_.chips > 80 && prof_.levels.familiar > 0 && prof_.levels.exploring > 0);
+    check('Skills: every "used in projects" skill names its evidence', prof_.usedWithoutEvidence === 0);
+    check('Skills: no percentages, scores, years of experience or certifications', !/\d+\s*%|\byears?\b|certif|\/\s*10\b|expert/i.test(prof_.skillsText));
+    const expected = SNAP.projects.length + (liveGithub ? 1 : 0);
+    check(`Projects: ${prof_.repos.length} GitHub repositories listed (expected ${expected})${liveGithub ? ', including the new one from the live API' : ''}`, prof_.repos.length === expected && (!liveGithub || prof_.repos.includes('e2e-new-repo')));
+    check('Projects: repositories without a description and excluded ones are not listed', !prof_.repos.includes('e2e-no-description') && !prof_.repos.includes('abdallahi.cheikh') && !prof_.repos.includes('AB-060'));
+    check('Projects: Digital Twin is not in the listing', !/digital twin/i.test(prof_.projectsText));
+    check('Projects: every card links to its github.com/AB-060 repository', prof_.links.every((l, k) => l === `https://github.com/AB-060/${prof_.repos[k]}`));
+    check(`Projects: GitHub status shown (${prof_.status.replace(/\s+/g, ' ').slice(0, 70)})`, liveGithub ? /is-live/.test(prof_.status) : /is-unavailable/.test(prof_.status) && /unreachable/.test(prof_.status));
+    check('Contact: email, subject and description fields with a SEND MESSAGE button', prof_.form.every(Boolean) && /SEND MESSAGE/.test(prof_.button || ''));
+    // the recipient lives only in the server environment (.env, git-ignored)
+    const to = (fs.existsSync('.env') ? fs.readFileSync('.env', 'utf8') : '').match(/^CONTACT_TO_EMAIL=(.+)$/m)?.[1]?.trim();
+    if (to) check('Contact: the recipient address is not in the page', !prof_.html.toLowerCase().includes(to.toLowerCase()));
+  }
 
   if (prof.still) {
     report.runs.push(run);
@@ -294,7 +376,12 @@ await noGL.close();
 
 // external links (from the content file, via the built DOM of the last run is not needed)
 const src = fs.readFileSync('src/content/profile.ts', 'utf8');
-const links = [...new Set([...src.matchAll(/https:\/\/[^'"\s]+/g)].map((m) => m[0]))];
+const links = [
+  ...new Set([
+    ...[...src.matchAll(/https:\/\/[^'"\s]+/g)].map((m) => m[0]),
+    ...SNAP.projects.flatMap((p) => [p.url, p.homepage].filter(Boolean)),
+  ]),
+];
 report.links = [];
 for (const l of links) {
   try {

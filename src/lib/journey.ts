@@ -21,14 +21,28 @@ export function initJourney(root: HTMLElement) {
   const measure = () => {
     const vh = window.innerHeight;
     const maxScroll = document.documentElement.scrollHeight - vh;
+    const narrow = window.matchMedia('(max-width: 900px)').matches;
     anchors = sections.map((s) => {
       const top = s.offsetTop;
       const h = s.offsetHeight;
-      const a = top + Math.max(0, (h - vh) / 2);
+      let a = top + Math.max(0, (h - vh) / 2);
+      // Long text sections can opt in to anchoring on their heading instead of their middle:
+      // the shot is reached as the heading arrives, so the avatar is framed before the text
+      // scrolls over him. data-anchor="lead" (always) or "lead-narrow" (portrait / mobile only).
+      const mode = s.dataset.anchor;
+      const lead = s.querySelector<HTMLElement>('[data-lead]');
+      if (lead && (mode === 'lead' || (mode === 'lead-narrow' && narrow))) {
+        const leadTop = lead.getBoundingClientRect().top + window.scrollY;
+        a = leadTop - vh * (narrow ? 0.6 : 0.12);
+      }
       return Math.min(maxScroll, Math.max(0, a));
     });
     anchors[0] = 0;
-    anchors[anchors.length - 1] = maxScroll;
+    // the last shot is held to the end of the page; it is reached at the bottom unless that
+    // section anchors on its heading
+    const last = sections[sections.length - 1];
+    const lastLead = last.dataset.anchor === 'lead' || (last.dataset.anchor === 'lead-narrow' && narrow);
+    if (!lastLead || !last.querySelector('[data-lead]')) anchors[anchors.length - 1] = maxScroll;
   };
 
   const update = (y: number) => {
@@ -93,6 +107,10 @@ export function scrollToSection(index: number) {
   const el = document.querySelectorAll<HTMLElement>('[data-section]')[index];
   if (!el) return;
   const vh = window.innerHeight;
-  const y = el.offsetTop + Math.max(0, (el.offsetHeight - vh) / 2);
+  let y = el.offsetTop + Math.max(0, (el.offsetHeight - vh) / 2);
+  const lead = el.querySelector<HTMLElement>('[data-lead]');
+  const narrow = window.matchMedia('(max-width: 900px)').matches;
+  if (lead && (el.dataset.anchor === 'lead' || (el.dataset.anchor === 'lead-narrow' && narrow)))
+    y = lead.getBoundingClientRect().top + window.scrollY - vh * (narrow ? 0.6 : 0.12);
   window.scrollTo({ top: index === 0 ? 0 : y, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
 }

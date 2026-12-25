@@ -1,0 +1,202 @@
+{
+  "user": "AB-060",
+  "fetchedAt": "2026-12-25T15:52:11.376Z",
+  "totalPublicRepos": 21,
+  "projects": [
+    {
+      "name": "VEYRO",
+      "description": "VEYRO is a privacy-first, end-to-end encrypted messenger for Android.",
+      "url": "https://github.com/AB-060/VEYRO",
+      "homepage": null,
+      "language": "TypeScript",
+      "mainLanguage": "TypeScript",
+      "topics": [],
+      "pushedAt": "2026-12-19T21:35:32Z"
+    },
+    {
+      "name": "mauritania-desertification-monitor",
+      "description": "SAHEL-SAT is a dashboard for monitoring vegetation and desertification in Mauritania. For each Wilaya it computes the Sahel-adapted spectral indices **SAVI, NDVI, NDWI and BSI** from cloud-masked Sentinel-2 Surface Reflectance with Google Earth Engine. The results are shown in a tactical terminal UI: a live raster overlay on a Leaflet map, a 3D pri",
+      "url": "https://github.com/AB-060/mauritania-desertification-monitor",
+      "homepage": "https://sahel-sat.vercel.app",
+      "language": "TypeScript",
+      "mainLanguage": "TypeScript",
+      "topics": [],
+      "pushedAt": "2026-12-15T04:18:02Z"
+    },
+    {
+      "name": "kali-scripts",
+      "description": "Scripts d'installation app automatique pour Kali Linux",
+      "url": "https://github.com/AB-060/kali-scripts",
+      "homepage": null,
+      "language": "Shell",
+      "mainLanguage": "Shell",
+      "topics": [
+        "bash",
+        "gns3",
+        "kali-linux",
+        "networking",
+        "packet-tracer",
+        "scripts"
+      ],
+      "pushedAt": "2026-12-11T09:35:59Z"
+    },
+    {
+      "name": "game-hub",
+      "description": "Une application Flutter regroupant 6 mini-jeux jouables...",
+      "url": "https://github.com/AB-060/game-hub",
+      "homepage": null,
+      "language": "Dart",
+      "mainLanguage": "Dart",
+      "topics": [],
+      "pushedAt": "2026-10-17T17:46:36Z"
+    },
+    {
+      "name": "Chemam",
+      "description": "Ce projet vise à développer une plateforme numérique agricole intégrée en Mauritanie, reliant tous les acteurs du secteur agricole au sein d'une seule application facile à utiliser, qui travaille à améliorer la production, réduire les coûts et faciliter l'accès aux services agricoles.",
+      "url": "https://github.com/AB-060/Chemam",
+      "homepage": null,
+      "language": "Dart",
+      "mainLanguage": "Dart",
+      "topics": [],
+      "pushedAt": "2026-06-20T19:02:55Z"
+    },
+    {
+      "name": "Block-Notes",
+      "description": "A mobile note-taking app built with Flutter — CRUD, search, sorting, and home screen widget (Android & iOS)",
+      "url": "https://github.com/AB-060/Block-Notes",
+      "homepage": null,
+      "language": "C++",
+      "mainLanguage": "Dart",
+      "topics": [
+        "android",
+        "dart",
+        "flutter",
+        "ios",
+        "mobile-app",
+        "notes",
+        "provider",
+        "widget"
+      ],
+      "pushedAt": "2026-05-28T19:37:30Z"
+    },
+    {
+      "name": "brick-breaker",
+      "description": "Classic Brick Breaker game built with Flutter - no game engine, pure Dart",
+      "url": "https://github.com/AB-060/brick-breaker",
+      "homepage": null,
+      "language": "HTML",
+      "mainLanguage": "Dart",
+      "topics": [
+        "android",
+        "brick-breaker",
+        "dart",
+        "flutter",
+        "game",
+        "ios",
+        "mobile-game"
+      ],
+      "pushedAt": "2026-05-28T14:23:11Z"
+    },
+    {
+      "name": "flutter-homescreen-widget",
+      "description": "Flutter home screen widget app built with home_widget package - Google Codelab",
+      "url": "https://github.com/AB-060/flutter-homescreen-widget",
+      "homepage": "https://codelabs.developers.google.com/flutter-home-screen-widgets",
+      "language": "Dart",
+      "mainLanguage": "Dart",
+      "topics": [
+        "android",
+        "codelab",
+        "dart",
+        "flutter",
+        "google",
+        "home-widget"
+      ],
+      "pushedAt": "2026-05-28T14:13:59Z"
+    },
+    {
+      "name": "flutter_quiz",
+      "description": "A simple Flutter quiz application with images, score tracking, and a progress indicator.",
+      "url": "https://github.com/AB-060/flutter_quiz",
+      "homepage": null,
+      "language": "C++",
+      "mainLanguage": "Dart",
+      "topics": [],
+      "pushedAt": "2026-03-09T02:51:02Z"
+    },
+    {
+      "name": "Station",
+      "description": "Aplication web pour les stations",
+      "url": "https://github.com/AB-060/Station",
+      "homepage": null,
+      "language": "PHP",
+      "mainLanguage": "PHP",
+      "topics": [],
+      "pushedAt": "2026-03-05T02:22:33Z"
+    },
+    {
+      "name": "Song",
+      "description": "petite projet pour pratique sur \"Flutter\" , Song pour les telphone",
+      "url": "https://github.com/AB-060/Song",
+      "homepage": null,
+      "language": "C++",
+      "mainLanguage": "Dart",
+      "topics": [],
+      "pushedAt": "2026-03-03T05:00:16Z"
+    },
+    {
+      "name": "Equilibre",
+      "description": "petite projet pour pratique sur \"Flutter\" , Equilibration des images",
+      "url": "https://github.com/AB-060/Equilibre",
+      "homepage": null,
+      "language": "C++",
+      "mainLanguage": "Dart",
+      "topics": [],
+      "pushedAt": "2026-03-03T00:24:31Z"
+    }
+  ],
+  "withoutDescription": [
+    {
+      "name": "ChatApp",
+      "url": "https://github.com/AB-060/ChatApp",
+      "language": "Dart",
+      "homepage": null
+    },
+    {
+      "name": "litha-coffee-loader",
+      "url": "https://github.com/AB-060/litha-coffee-loader",
+      "language": null,
+      "homepage": null
+    },
+    {
+      "name": "marsa",
+      "url": "https://github.com/AB-060/marsa",
+      "language": "C++",
+      "homepage": null
+    },
+    {
+      "name": "simulation-exe",
+      "url": "https://github.com/AB-060/simulation-exe",
+      "language": "JavaScript",
+      "homepage": "https://simulation-exe.vercel.app"
+    },
+    {
+      "name": "siyaha",
+      "url": "https://github.com/AB-060/siyaha",
+      "language": "Dart",
+      "homepage": null
+    },
+    {
+      "name": "tp-springboot",
+      "url": "https://github.com/AB-060/tp-springboot",
+      "language": "Java",
+      "homepage": null
+    },
+    {
+      "name": "Tp1_SOA",
+      "url": "https://github.com/AB-060/Tp1_SOA",
+      "language": "Java",
+      "homepage": null
+    }
+  ]
+}

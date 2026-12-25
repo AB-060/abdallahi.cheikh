@@ -29,6 +29,23 @@ export interface Project {
   source: string;
 }
 
+export type SkillLevel = 'used' | 'exploring' | 'familiar';
+export interface Skill {
+  name: string;
+  level: SkillLevel;
+  /** where it can be seen: repository names (and what in them) */
+  evidence?: string[];
+}
+export interface SkillCategory {
+  id: string;
+  letter: string;
+  title: string;
+  /** the 3D word for this category in the skills ring */
+  ring: string;
+  icon: 'code' | 'layout' | 'server' | 'phone' | 'chip' | 'database' | 'shield' | 'network' | 'terminal';
+  items: Skill[];
+}
+
 export const profile = {
   name: 'ABDALLAHI MED SIDINA',
   nameWords: ['ABDALLAHI', 'MED', 'SIDINA'] as const,
@@ -64,119 +81,230 @@ export const profile = {
   },
 
   about: {
-    intro:
-      'I work where security meets software. I study how networks and systems can be attacked, and how to defend them, and I build cross-platform mobile apps end to end.',
-    background: [
-      'Cross-platform mobile development in Flutter and Dart, with Supabase handling auth, a Postgres database with row-level security, storage and realtime.',
-      'Shipped as source on GitHub: an agriculture platform for Mauritania, a six-game hub with AI opponents, a notes app with native home-screen widgets, and a services marketplace built as a team.',
-      'Phone-number authentication with SMS one-time codes, with secrets kept server-side in edge functions rather than inside the app.',
+    heading: 'ABOUT ME',
+    /** first paragraph is the lead */
+    paragraphs: [
+      "I'm Abdallahi Med Sidina, a developer passionate about software engineering, cybersecurity and network technologies.",
+      'I enjoy designing and building digital solutions, exploring programming languages, understanding complex systems and solving technical challenges.',
+      'My interests span application development, systems programming, network infrastructure and information security.',
+      'I believe in writing clean code, understanding the technology behind every solution and continuously improving my engineering skills.',
+    ],
+    approachHeading: 'MY APPROACH',
+    approach: [
+      'Engineering mindset.',
+      'Problem-solving oriented.',
+      'Clean and maintainable code.',
+      'Continuous technical learning.',
+      'Security-conscious development.',
+      'Building practical solutions.',
+    ],
+    fieldsHeading: 'FIELDS I WORK AND STUDY IN',
+    fields: [
+      'Software engineering',
+      'Application architecture',
+      'Backend development',
+      'Frontend development',
+      'Mobile development',
+      'Systems programming',
+      'Cybersecurity',
+      'Network engineering',
+      'Database management',
     ],
     /** Fill in to display an Education block, e.g. { title: '…', place: '…', period: '…' } */
     education: [] as { title: string; place: string; period?: string }[],
-    interests: [
-      'Offensive and defensive security',
-      'Networks and infrastructure',
-      'Mobile products built for local needs',
-      'Game logic and AI opponents',
-      'Real-time 3D on the web',
-    ],
   },
 
-  skills: [
-    { group: 'Security', items: ['Cybersecurity', 'Network Security'] },
-    { group: 'Networks', items: ['Networking technologies'] },
-    { group: 'Software', items: ['Software Development', 'Flutter', 'React Native', 'Supabase'] },
-  ],
-  /** words orbiting the avatar in the skills scene */
-  skillRing: ['CYBERSECURITY', 'NETWORK SECURITY', 'SOFTWARE DEVELOPMENT', 'FLUTTER', 'REACT NATIVE', 'SUPABASE', 'NETWORKING'],
-  /** tools evidenced by the project READMEs */
-  toolbelt: ['Dart', 'Provider', 'Postgres + RLS', 'Supabase Realtime', 'Edge Functions', 'Git'],
-
-  projects: [
+  /**
+   * Skills, with an honest level for each one:
+   * - used:      shown in working code in one of my public repositories (`evidence` names them);
+   * - exploring: started in a repository but not functional yet;
+   * - familiar:  part of what I study and work with, not yet shown in a public repository.
+   * Evidence was checked against github.com/AB-060 (READMEs, file trees, language statistics).
+   */
+  skillCategories: [
     {
-      id: 'chemam',
-      name: 'Chemam',
-      kind: 'Mobile platform · Flutter',
-      description:
-        'One platform connecting the actors of Mauritanian agriculture: farmers, owners of agricultural equipment, and buyers.',
-      highlights: [
-        'Sign-in with a Mauritanian phone number and SMS one-time code',
-        'Role-based spaces for farmers, equipment owners and buyers',
-        'Animated intro: falling drop, splash and a growing plant',
+      id: 'languages', letter: 'A', title: 'Programming languages', ring: 'LANGUAGES', icon: 'code',
+      items: [
+        { name: 'Dart', level: 'used', evidence: ['Chemam', 'game-hub', 'Block-Notes', 'brick-breaker'] },
+        { name: 'TypeScript', level: 'used', evidence: ['VEYRO', 'SAHEL-SAT', 'this portfolio'] },
+        { name: 'JavaScript', level: 'used', evidence: ['simulation-exe', 'Station'] },
+        { name: 'Python', level: 'used', evidence: ['SAHEL-SAT (FastAPI backend)', 'this portfolio (Blender pipeline)'] },
+        { name: 'PHP', level: 'used', evidence: ['Station'] },
+        { name: 'Java', level: 'used', evidence: ['tp-springboot', 'Tp1_SOA'] },
+        { name: 'SQL', level: 'used', evidence: ['Station (MySQL)', 'Chemam (Supabase / PostgreSQL)'] },
+        { name: 'Bash', level: 'used', evidence: ['kali-scripts'] },
+        { name: 'HTML5', level: 'used', evidence: ['simulation-exe', 'Station', 'this portfolio'] },
+        { name: 'CSS3', level: 'used', evidence: ['simulation-exe', 'Station', 'this portfolio'] },
+        { name: 'Rust', level: 'exploring', evidence: ['VEYRO (security-core workspace, crate boundaries only)'] },
+        { name: 'C', level: 'familiar' },
+        { name: 'C++', level: 'familiar' },
+        { name: 'Go', level: 'familiar' },
       ],
-      tech: ['Flutter', 'Dart', 'Supabase', 'RLS', 'TextBelt SMS', 'SharedPreferences'],
-      screenshots: [],
-      github: 'https://github.com/AB-060/Chemam',
-      source: '~/projects/chemam/README.md',
     },
+    {
+      id: 'frontend', letter: 'B', title: 'Frontend development', ring: 'FRONTEND', icon: 'layout',
+      items: [
+        { name: 'HTML5', level: 'used', evidence: ['simulation-exe', 'Station', 'this portfolio'] },
+        { name: 'CSS3', level: 'used', evidence: ['simulation-exe', 'Station', 'this portfolio'] },
+        { name: 'JavaScript', level: 'used', evidence: ['simulation-exe', 'Station'] },
+        { name: 'TypeScript', level: 'used', evidence: ['SAHEL-SAT', 'this portfolio'] },
+        { name: 'React', level: 'used', evidence: ['this portfolio', 'SAHEL-SAT (Next.js)', 'VEYRO (React Native)'] },
+        { name: 'Responsive Web Design', level: 'used', evidence: ['this portfolio'] },
+        { name: 'UI/UX Implementation', level: 'used', evidence: ['this portfolio', 'SAHEL-SAT'] },
+        { name: 'Modern Web Architecture', level: 'used', evidence: ['this portfolio (Vite, React Three Fiber)', 'SAHEL-SAT (Next.js App Router)'] },
+      ],
+    },
+    {
+      id: 'backend', letter: 'C', title: 'Backend development', ring: 'BACKEND', icon: 'server',
+      items: [
+        { name: 'REST APIs', level: 'used', evidence: ['SAHEL-SAT (FastAPI)'] },
+        { name: 'Authentication', level: 'used', evidence: ['Station (sessions, bcrypt)', 'Chemam (SMS one-time codes)'] },
+        { name: 'API Integration', level: 'used', evidence: ['SAHEL-SAT (Google Earth Engine)', 'Chemam (Supabase)'] },
+        { name: 'Backend Architecture', level: 'used', evidence: ['SAHEL-SAT', 'Station'] },
+        { name: 'Database Integration', level: 'used', evidence: ['Station', 'Chemam'] },
+        { name: 'Server-side Programming', level: 'used', evidence: ['Station (PHP)', 'SAHEL-SAT (Python)'] },
+        { name: 'Node.js', level: 'used', evidence: ['this portfolio (contact API, build tools)'] },
+      ],
+    },
+    {
+      id: 'mobile', letter: 'D', title: 'Mobile development', ring: 'MOBILE', icon: 'phone',
+      items: [
+        { name: 'Flutter', level: 'used', evidence: ['Chemam', 'game-hub', 'Block-Notes', 'brick-breaker', 'flutter_quiz'] },
+        { name: 'Dart', level: 'used', evidence: ['Chemam', 'game-hub', 'Block-Notes'] },
+        { name: 'React Native', level: 'used', evidence: ['VEYRO (app foundation)'] },
+        { name: 'Android Development', level: 'used', evidence: ['VEYRO (Kotlin host app)', 'Block-Notes (home-screen widget)'] },
+        { name: 'Mobile UI Architecture', level: 'used', evidence: ['game-hub (models / engine / services / ui)', 'VEYRO'] },
+        { name: 'State Management', level: 'used', evidence: ['Block-Notes (Provider)'] },
+        { name: 'API Integration', level: 'used', evidence: ['Chemam (Supabase)'] },
+      ],
+    },
+    {
+      id: 'systems', letter: 'E', title: 'Systems programming', ring: 'SYSTEMS', icon: 'chip',
+      items: [
+        { name: 'Linux', level: 'used', evidence: ['kali-scripts'] },
+        { name: 'Shell Scripting', level: 'used', evidence: ['kali-scripts'] },
+        { name: 'Rust', level: 'exploring', evidence: ['VEYRO (security-core workspace, crate boundaries only)'] },
+        { name: 'C', level: 'familiar' },
+        { name: 'C++', level: 'familiar' },
+        { name: 'Memory Management', level: 'familiar' },
+        { name: 'Operating Systems', level: 'familiar' },
+        { name: 'System-level Programming', level: 'familiar' },
+      ],
+    },
+    {
+      id: 'databases', letter: 'F', title: 'Databases', ring: 'DATABASES', icon: 'database',
+      items: [
+        { name: 'PostgreSQL', level: 'used', evidence: ['Chemam (through Supabase)'] },
+        { name: 'Supabase', level: 'used', evidence: ['Chemam'] },
+        { name: 'SQL', level: 'used', evidence: ['Station (MySQL)', 'Chemam'] },
+        { name: 'Database Design', level: 'used', evidence: ['Station', 'Chemam'] },
+        { name: 'Data Modeling', level: 'used', evidence: ['Station', 'Chemam'] },
+        { name: 'Authentication Systems', level: 'used', evidence: ['Chemam (row-level security, OTP)', 'Station'] },
+        { name: 'MongoDB', level: 'familiar' },
+      ],
+    },
+    {
+      id: 'security', letter: 'G', title: 'Cybersecurity', ring: 'SECURITY', icon: 'shield',
+      items: [
+        { name: 'Authentication and Access Control', level: 'used', evidence: ['Station (role-based access, bcrypt)', 'Chemam (row-level security)'] },
+        { name: 'Application Security', level: 'exploring', evidence: ['VEYRO (threat model and security process)'] },
+        { name: 'Network Security', level: 'familiar' },
+        { name: 'Linux Security', level: 'familiar' },
+        { name: 'System Hardening', level: 'familiar' },
+        { name: 'Vulnerability Assessment', level: 'familiar' },
+        { name: 'Security Testing', level: 'familiar' },
+        { name: 'Basic Penetration Testing Concepts', level: 'familiar' },
+      ],
+    },
+    {
+      id: 'networking', letter: 'H', title: 'Networking & infrastructure', ring: 'NETWORKING', icon: 'network',
+      items: [
+        { name: 'GNS3', level: 'used', evidence: ['kali-scripts (install_gns3.sh)'] },
+        { name: 'FortiGate', level: 'used', evidence: ['kali-scripts (FortiGate VM in GNS3)'] },
+        { name: 'Zabbix', level: 'used', evidence: ['kali-scripts (zabbix_model_optimizer.sh)'] },
+        { name: 'Network Monitoring', level: 'used', evidence: ['kali-scripts (Zabbix templates)'] },
+        { name: 'TCP/IP', level: 'familiar' },
+        { name: 'DNS', level: 'familiar' },
+        { name: 'DHCP', level: 'familiar' },
+        { name: 'VLANs', level: 'familiar' },
+        { name: 'Routing', level: 'familiar' },
+        { name: 'Switching', level: 'familiar' },
+        { name: 'STP', level: 'familiar' },
+        { name: 'EtherChannel', level: 'familiar' },
+        { name: 'Firewalls', level: 'familiar' },
+        { name: 'DMZ', level: 'familiar' },
+        { name: 'VPN', level: 'familiar' },
+        { name: 'Open vSwitch', level: 'familiar' },
+      ],
+    },
+    {
+      id: 'tools', letter: 'I', title: 'Development tools', ring: 'TOOLS', icon: 'terminal',
+      items: [
+        { name: 'Git', level: 'used', evidence: ['every repository'] },
+        { name: 'GitHub', level: 'used', evidence: ['github.com/AB-060'] },
+        { name: 'Linux', level: 'used', evidence: ['kali-scripts'] },
+        { name: 'Kali Linux', level: 'used', evidence: ['kali-scripts'] },
+        { name: 'VS Code', level: 'used', evidence: ['game-hub', 'brick-breaker (.vscode settings)'] },
+        { name: 'Terminal', level: 'used', evidence: ['kali-scripts'] },
+        { name: 'Command-line Tools', level: 'used', evidence: ['kali-scripts'] },
+        { name: 'Android Studio', level: 'familiar' },
+        { name: 'Docker', level: 'familiar' },
+        { name: 'CI/CD Concepts', level: 'familiar' },
+      ],
+    },
+  ] as SkillCategory[],
+  /** words orbiting the avatar in the skills scene: one per category, same order */
+  get skillRing(): string[] {
+    return this.skillCategories.map((c) => c.ring);
+  },
+
+  /**
+   * Projects come from GitHub (see src/content/github-projects.json, refreshed by
+   * `npm run sync:github`, and refreshed again in the browser from the public API).
+   */
+  github: {
+    user: 'AB-060',
+    /** never listed: the profile README repository and this website (the 3D digital twin) */
+    exclude: ['AB-060', 'abdallahi.cheikh'],
+    /** listed first, in this order; every other repository follows by latest activity */
+    featured: ['mauritania-desertification-monitor', 'VEYRO', 'Chemam', 'game-hub', 'Station', 'Block-Notes', 'kali-scripts'],
+    /** display names taken from the repository's own README title */
+    displayName: { 'mauritania-desertification-monitor': 'SAHEL-SAT' } as Record<string, string>,
+    /** technologies named in each repository's README, file tree or topics */
+    tech: {
+      'mauritania-desertification-monitor': ['Next.js', 'React Three Fiber', 'Tailwind CSS', 'FastAPI', 'Python', 'Google Earth Engine'],
+      VEYRO: ['React Native', 'TypeScript', 'Kotlin', 'Rust'],
+      Chemam: ['Flutter', 'Dart', 'Supabase'],
+      'game-hub': ['Flutter', 'Dart', 'Material 3', 'Minimax / alpha-beta'],
+      Station: ['PHP', 'MySQL', 'JavaScript', 'Chart.js', 'Leaflet'],
+      'Block-Notes': ['Flutter', 'Provider', 'home_widget', 'WidgetKit'],
+      'kali-scripts': ['Bash', 'Kali Linux', 'GNS3', 'Packet Tracer', 'FortiGate', 'Zabbix'],
+      'brick-breaker': ['Flutter', 'Dart'],
+      'flutter-homescreen-widget': ['Flutter', 'Dart', 'home_widget', 'SharedPreferences'],
+      flutter_quiz: ['Flutter', 'Dart'],
+      Equilibre: ['Flutter', 'Dart'],
+      Song: ['Flutter', 'Dart'],
+    } as Record<string, string[]>,
+  },
+
+  /** projects that are not public GitHub repositories (shown after the GitHub ones) */
+  otherProjects: [
     {
       id: 'eindak',
       name: 'Eindak',
       kind: 'Services marketplace · team project',
       description:
         'Connects clients with service providers in Mauritania (transport, delivery, cleaning, plumbing, electrical work), with built-in chat.',
-      highlights: [
-        'Chat with text, photos, video and voice messages',
-        'The app talks directly to Supabase: auth, database, storage, realtime',
-        'SMS one-time codes sent through a Supabase Edge Function hook, keeping secrets out of the app',
-      ],
+      highlights: [],
       tech: ['Flutter', 'Provider', 'Supabase', 'Postgres', 'Realtime', 'Edge Functions'],
       screenshots: [],
       note: 'Team repository (private)',
       source: '~/projects/eindakApp/README.md',
     },
-    {
-      id: 'game-hub',
-      name: 'Game Hub',
-      kind: 'Mobile games · Flutter',
-      description:
-        'Six playable mini-games in one Flutter app (chess, Baloot, Ludo, tic-tac-toe, memory and snake) with no external game engine.',
-      highlights: [
-        'Full chess engine with a three-level minimax / alpha-beta AI',
-        'Shared architecture per game: models, engine, services, UI',
-        'Auto-save, persistent statistics and a responsive layout tested on five screen sizes',
-      ],
-      tech: ['Flutter', 'Dart', 'Minimax', 'Alpha-beta'],
-      screenshots: [],
-      github: 'https://github.com/AB-060/game-hub',
-      source: '~/projects/game-hub/README.md',
-    },
-    {
-      id: 'block-notes',
-      name: 'Block-Notes',
-      kind: 'Mobile app · Flutter',
-      description: 'A note-taking app with live search, per-note colours and sorting, plus native home-screen widgets.',
-      highlights: [
-        'Real-time search by title or content',
-        'Home-screen widget on Android and iOS showing the note count and latest note',
-        'Sort by date or title',
-      ],
-      tech: ['Flutter', 'Provider', 'home_widget', 'WidgetKit'],
-      screenshots: [],
-      github: 'https://github.com/AB-060/Block-Notes',
-      source: '~/projects/Block-Notes/README.md',
-    },
-    {
-      id: 'portfolio',
-      name: 'Digital Twin',
-      kind: 'This website · 3D',
-      description:
-        'A 3D digital twin of me, fitted from my own photos with a fully scripted Blender pipeline, and the cinematic WebGL experience you are scrolling through.',
-      highlights: [
-        'Face fitted to photo landmarks to within about 1 mm, with multi-view refinement',
-        'Rigged and animated: idle breathing, smoking gesture, smoke morph targets',
-        'React Three Fiber and GSAP ScrollTrigger camera journey',
-      ],
-      tech: ['Blender', 'Python', 'MediaPipe', 'Three.js', 'React Three Fiber', 'GSAP'],
-      screenshots: ['/images/avatar-closeup.webp', '/images/avatar-hero.webp'],
-      github: 'https://github.com/AB-060/abdallahi.cheikh',
-      source: 'this repository',
-    },
   ] as Project[],
 
   contact: {
-    /** Fill in to show an e-mail link. Left empty on purpose: no public address was provided. */
-    email: '',
+    /** The form posts to /api/contact; the recipient is set on the server (CONTACT_TO_EMAIL). */
     links: [{ label: 'GitHub', href: 'https://github.com/AB-060' }] as LinkItem[],
   },
 };

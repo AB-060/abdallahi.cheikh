@@ -97,7 +97,7 @@ export function Avatar({ shadows = true }: { shadows?: boolean }) {
   const onClick = (e: ThreeEvent<MouseEvent>) => {
     e.stopPropagation();
     // clicks on links, buttons or text panels above the canvas are not meant for the avatar
-    if ((e.nativeEvent.target as HTMLElement | null)?.closest?.('a, button, [data-reveal]')) return;
+    if ((e.nativeEvent.target as HTMLElement | null)?.closest?.('a, button, input, textarea, label, form, [data-reveal], [data-ui]')) return;
     if (motion.enter < 1) return; // in the intro a click means "enter"
     smoke();
   };
