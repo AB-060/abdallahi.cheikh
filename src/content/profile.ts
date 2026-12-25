@@ -116,10 +116,10 @@ export const profile = {
 
   /**
    * Skills, with an honest level for each one:
-   * - used:      shown in working code in one of my public repositories (`evidence` names them);
-   * - exploring: started in a repository but not functional yet;
-   * - familiar:  part of what I study and work with, not yet shown in a public repository.
-   * Evidence was checked against github.com/AB-060 (READMEs, file trees, language statistics).
+   * - used:      technologies and tools I have used in my projects. When the project is a public
+   *              repository, `evidence` names it (checked against github.com/AB-060);
+   * - exploring: started, not yet used in a finished project;
+   * - familiar:  studied, not yet used in a project.
    */
   skillCategories: [
     {
@@ -135,9 +135,9 @@ export const profile = {
         { name: 'Bash', level: 'used', evidence: ['kali-scripts'] },
         { name: 'HTML5', level: 'used', evidence: ['simulation-exe', 'Station', 'this portfolio'] },
         { name: 'CSS3', level: 'used', evidence: ['simulation-exe', 'Station', 'this portfolio'] },
-        { name: 'Rust', level: 'exploring', evidence: ['VEYRO (security-core workspace, crate boundaries only)'] },
-        { name: 'C', level: 'familiar' },
-        { name: 'C++', level: 'familiar' },
+        { name: 'C', level: 'used' },
+        { name: 'C++', level: 'used' },
+        { name: 'Rust', level: 'used', evidence: ['VEYRO (security-core workspace)'] },
         { name: 'Go', level: 'familiar' },
       ],
     },
@@ -181,39 +181,41 @@ export const profile = {
     {
       id: 'systems', letter: 'E', title: 'Systems programming', ring: 'SYSTEMS', icon: 'chip',
       items: [
+        { name: 'C', level: 'used' },
+        { name: 'C++', level: 'used' },
+        { name: 'Rust', level: 'used', evidence: ['VEYRO (security-core workspace)'] },
+        { name: 'Memory Management', level: 'used' },
         { name: 'Linux', level: 'used', evidence: ['kali-scripts'] },
+        { name: 'System Programming', level: 'used' },
         { name: 'Shell Scripting', level: 'used', evidence: ['kali-scripts'] },
-        { name: 'Rust', level: 'exploring', evidence: ['VEYRO (security-core workspace, crate boundaries only)'] },
-        { name: 'C', level: 'familiar' },
-        { name: 'C++', level: 'familiar' },
-        { name: 'Memory Management', level: 'familiar' },
         { name: 'Operating Systems', level: 'familiar' },
-        { name: 'System-level Programming', level: 'familiar' },
       ],
     },
     {
       id: 'databases', letter: 'F', title: 'Databases', ring: 'DATABASES', icon: 'database',
       items: [
-        { name: 'PostgreSQL', level: 'used', evidence: ['Chemam (through Supabase)'] },
+        { name: 'MongoDB', level: 'used' },
+        { name: 'Firebase', level: 'used' },
         { name: 'Supabase', level: 'used', evidence: ['Chemam'] },
+        { name: 'PostgreSQL', level: 'used', evidence: ['Chemam (through Supabase)'] },
         { name: 'SQL', level: 'used', evidence: ['Station (MySQL)', 'Chemam'] },
         { name: 'Database Design', level: 'used', evidence: ['Station', 'Chemam'] },
         { name: 'Data Modeling', level: 'used', evidence: ['Station', 'Chemam'] },
-        { name: 'Authentication Systems', level: 'used', evidence: ['Chemam (row-level security, OTP)', 'Station'] },
-        { name: 'MongoDB', level: 'familiar' },
+        { name: 'Authentication', level: 'used', evidence: ['Chemam (row-level security, OTP)', 'Station (sessions, bcrypt)'] },
+        { name: 'Database Integration', level: 'used', evidence: ['Station', 'Chemam'] },
       ],
     },
     {
       id: 'security', letter: 'G', title: 'Cybersecurity', ring: 'SECURITY', icon: 'shield',
       items: [
         { name: 'Authentication and Access Control', level: 'used', evidence: ['Station (role-based access, bcrypt)', 'Chemam (row-level security)'] },
-        { name: 'Application Security', level: 'exploring', evidence: ['VEYRO (threat model and security process)'] },
-        { name: 'Network Security', level: 'familiar' },
-        { name: 'Linux Security', level: 'familiar' },
-        { name: 'System Hardening', level: 'familiar' },
-        { name: 'Vulnerability Assessment', level: 'familiar' },
-        { name: 'Security Testing', level: 'familiar' },
-        { name: 'Basic Penetration Testing Concepts', level: 'familiar' },
+        { name: 'Application Security', level: 'used', evidence: ['VEYRO (threat model and security process)'] },
+        { name: 'Network Security', level: 'used' },
+        { name: 'Linux Security', level: 'used' },
+        { name: 'System Hardening', level: 'used' },
+        { name: 'Vulnerability Assessment', level: 'used' },
+        { name: 'Security Testing', level: 'used' },
+        { name: 'Basic Penetration Testing Concepts', level: 'used' },
       ],
     },
     {
@@ -223,18 +225,18 @@ export const profile = {
         { name: 'FortiGate', level: 'used', evidence: ['kali-scripts (FortiGate VM in GNS3)'] },
         { name: 'Zabbix', level: 'used', evidence: ['kali-scripts (zabbix_model_optimizer.sh)'] },
         { name: 'Network Monitoring', level: 'used', evidence: ['kali-scripts (Zabbix templates)'] },
-        { name: 'TCP/IP', level: 'familiar' },
-        { name: 'DNS', level: 'familiar' },
-        { name: 'DHCP', level: 'familiar' },
-        { name: 'VLANs', level: 'familiar' },
-        { name: 'Routing', level: 'familiar' },
-        { name: 'Switching', level: 'familiar' },
-        { name: 'STP', level: 'familiar' },
-        { name: 'EtherChannel', level: 'familiar' },
-        { name: 'Firewalls', level: 'familiar' },
-        { name: 'DMZ', level: 'familiar' },
-        { name: 'VPN', level: 'familiar' },
-        { name: 'Open vSwitch', level: 'familiar' },
+        { name: 'TCP/IP', level: 'used' },
+        { name: 'DNS', level: 'used' },
+        { name: 'DHCP', level: 'used' },
+        { name: 'VLANs', level: 'used' },
+        { name: 'Routing', level: 'used' },
+        { name: 'Switching', level: 'used' },
+        { name: 'STP', level: 'used' },
+        { name: 'EtherChannel', level: 'used' },
+        { name: 'Firewalls', level: 'used' },
+        { name: 'DMZ', level: 'used' },
+        { name: 'VPN', level: 'used' },
+        { name: 'Open vSwitch', level: 'used' },
       ],
     },
     {
@@ -247,9 +249,9 @@ export const profile = {
         { name: 'VS Code', level: 'used', evidence: ['game-hub', 'brick-breaker (.vscode settings)'] },
         { name: 'Terminal', level: 'used', evidence: ['kali-scripts'] },
         { name: 'Command-line Tools', level: 'used', evidence: ['kali-scripts'] },
-        { name: 'Android Studio', level: 'familiar' },
-        { name: 'Docker', level: 'familiar' },
-        { name: 'CI/CD Concepts', level: 'familiar' },
+        { name: 'Android Studio', level: 'used' },
+        { name: 'Docker', level: 'used' },
+        { name: 'CI/CD Concepts', level: 'used' },
       ],
     },
   ] as SkillCategory[],

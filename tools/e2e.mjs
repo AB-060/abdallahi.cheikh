@@ -283,7 +283,7 @@ for (const prof of profiles) {
         cats: [...skills.querySelectorAll('.skillcat__title')].map((e) => e.textContent),
         chips: skills.querySelectorAll('.skill').length,
         levels: { used: skills.querySelectorAll('.skill.lvl-used').length, exploring: skills.querySelectorAll('.skill.lvl-exploring').length, familiar: skills.querySelectorAll('.skill.lvl-familiar').length },
-        usedWithoutEvidence: skills.querySelectorAll('.skill.lvl-used:not([data-evidence])').length,
+        byCat: Object.fromEntries([...skills.querySelectorAll('.skillcat')].map((c) => [c.querySelector('.skillcat__title').textContent, [...c.querySelectorAll('.skill')].map((li) => [li.firstChild.nextSibling ? li.childNodes[1].textContent : li.textContent, li.className.match(/lvl-(\w+)/)[1]])])),
         repos: cards.map((c) => c.dataset.repo),
         links: cards.map((c) => c.querySelector('a').href),
         others: projects.querySelectorAll('.ghcard--other').length,
@@ -301,8 +301,18 @@ for (const prof of profiles) {
     ];
     check('About: profile text and the six approach points', aboutLines.every((l) => prof_.about.toUpperCase().includes(l.toUpperCase())));
     check(`Skills: nine categories (${prof_.cats.length})`, prof_.cats.length === 9);
-    check(`Skills: ${prof_.chips} skills, levels used ${prof_.levels.used} / exploring ${prof_.levels.exploring} / familiar ${prof_.levels.familiar}`, prof_.chips > 80 && prof_.levels.familiar > 0 && prof_.levels.exploring > 0);
-    check('Skills: every "used in projects" skill names its evidence', prof_.usedWithoutEvidence === 0);
+    check(`Skills: ${prof_.chips} skills, levels used ${prof_.levels.used} / exploring ${prof_.levels.exploring} / familiar ${prof_.levels.familiar}`, prof_.chips > 80);
+    {
+      const lvl = (cat, name) => prof_.byCat[cat]?.find(([n]) => n.trim() === name)?.[1];
+      const all = (cat) => (prof_.byCat[cat] || []).every(([, l]) => l === 'used') && (prof_.byCat[cat] || []).length > 0;
+      const dbs = ['MongoDB', 'Firebase', 'Supabase', 'PostgreSQL', 'SQL', 'Database Design', 'Data Modeling', 'Authentication', 'Database Integration'];
+      const sys = ['Memory Management', 'C', 'C++', 'Rust', 'Linux', 'System Programming'];
+      const badDb = dbs.filter((n) => lvl('Databases', n) !== 'used');
+      const badSys = sys.filter((n) => lvl('Systems programming', n) !== 'used');
+      check(`Skills: databases (incl. MongoDB and Firebase) all "used in projects"${badDb.length ? ' — not: ' + badDb.join(', ') : ''}`, !badDb.length);
+      check(`Skills: Memory Management, C, C++, Rust, Linux, System Programming "used in projects"${badSys.length ? ' — not: ' + badSys.join(', ') : ''}`, !badSys.length);
+      check('Skills: every Networking, Cybersecurity and Development tools skill "used in projects"', all('Networking & infrastructure') && all('Cybersecurity') && all('Development tools'));
+    }
     check('Skills: no percentages, scores, years of experience or certifications', !/\d+\s*%|\byears?\b|certif|\/\s*10\b|expert/i.test(prof_.skillsText));
     const expected = SNAP.projects.length + (liveGithub ? 1 : 0);
     check(`Projects: ${prof_.repos.length} GitHub repositories listed (expected ${expected})${liveGithub ? ', including the new one from the live API' : ''}`, prof_.repos.length === expected && (!liveGithub || prof_.repos.includes('e2e-new-repo')));

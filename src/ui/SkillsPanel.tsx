@@ -5,9 +5,9 @@ import { sound } from '../lib/audio';
 import { useReveal } from '../lib/useReveal';
 
 const LEVELS: { id: SkillLevel; label: string; hint: string }[] = [
-  { id: 'used', label: 'Used in projects', hint: 'shown in a public repository' },
-  { id: 'exploring', label: 'Currently exploring', hint: 'started, not functional yet' },
-  { id: 'familiar', label: 'Familiar with', hint: 'studied, not yet in a public project' },
+  { id: 'used', label: 'Used in projects', hint: 'used in my projects' },
+  { id: 'exploring', label: 'Currently exploring', hint: 'started, not yet in a finished project' },
+  { id: 'familiar', label: 'Familiar with', hint: 'studied, not yet used in a project' },
 ];
 
 type Filter = 'all' | SkillLevel;
@@ -95,7 +95,7 @@ export function SkillsPanel() {
     <div className="skillsx" data-ui>
       <div className="skillsx__bar" data-reveal>
         <div className="skillsx__filters" role="group" aria-label="Filter skills by level">
-          {(['all', ...LEVELS.map((l) => l.id)] as Filter[]).map((f) => (
+          {(['all', ...LEVELS.map((l) => l.id)] as Filter[]).filter((f) => counts[f] > 0).map((f) => (
             <button
               key={f}
               type="button"
@@ -113,7 +113,7 @@ export function SkillsPanel() {
           ))}
         </div>
         <p className="skillsx__method mono">
-          Levels come from my public repositories. Hover a skill to see where it is used.
+          Hover a skill to see the public repository where it appears, when there is one.
         </p>
       </div>
 
@@ -161,7 +161,7 @@ export function SkillsPanel() {
       </div>
 
       <ul className="skillsx__legend mono" aria-label="Levels">
-        {LEVELS.map((l) => (
+        {LEVELS.filter((l) => counts[l.id] > 0).map((l) => (
           <li key={l.id} className={`lvl-${l.id}`}>
             <i aria-hidden />
             <strong>{l.label}</strong> — {l.hint}
