@@ -60,6 +60,8 @@ export function Avatar({ shadows = true }: { shadows?: boolean }) {
   /** click on the avatar: one drag of the cigarette */
   const onClick = (e: ThreeEvent<MouseEvent>) => {
     e.stopPropagation();
+    // clicks on links, buttons or text panels above the canvas are not meant for the avatar
+    if ((e.nativeEvent.target as HTMLElement | null)?.closest?.('a, button, [data-reveal]')) return;
     const g = actions.SmokeGesture, idle = actions.Idle;
     if (!g || !idle || busy.current || motion.enter < 1) return;
     busy.current = true;
@@ -91,13 +93,13 @@ export function Avatar({ shadows = true }: { shadows?: boolean }) {
         onPointerOver={() => (document.body.style.cursor = motion.enter >= 1 ? 'pointer' : '')}
         onPointerOut={() => (document.body.style.cursor = '')}
       />
-      {ember && <EmberGlow target={ember} />}
+      {ember && <EmberGlow target={ember} head={scene.getObjectByName('head') ?? null} />}
     </group>
   );
 }
 
 /** Soft glow + tiny warm light following the EmberTip node (the only warm accent in the scene). */
-function EmberGlow({ target }: { target: THREE.Object3D }) {
+function EmberGlow({ target, head }: { target: THREE.Object3D; head: THREE.Object3D | null }) {
   const sprite = useRef<THREE.Sprite>(null!);
   const light = useRef<THREE.PointLight>(null!);
   const tex = useMemo(() => {
@@ -115,15 +117,24 @@ function EmberGlow({ target }: { target: THREE.Object3D }) {
     return t;
   }, []);
   const wp = useMemo(() => new THREE.Vector3(), []);
+  const hp = useMemo(() => new THREE.Vector3(), []);
   useFrame(({ clock }) => {
     target.getWorldPosition(wp);
+    // near the face (the smoking gesture) a point light a few cm away would flood the eyes:
+    // fade the glow out as the ember approaches the head
+    let near = 1;
+    if (head) {
+      head.getWorldPosition(hp);
+      const d = wp.distanceTo(hp);
+      near = THREE.MathUtils.smoothstep(d, 0.16, 0.32);
+    }
     const flicker = 0.85 + 0.15 * Math.sin(clock.elapsedTime * 7.3) * Math.sin(clock.elapsedTime * 3.1);
     const parent = sprite.current.parent!;
     parent.worldToLocal(wp);
     sprite.current.position.copy(wp);
     light.current.position.copy(wp);
-    sprite.current.scale.setScalar(0.05 * flicker);
-    light.current.intensity = 0.05 * flicker;
+    sprite.current.scale.setScalar(0.05 * flicker * (0.35 + 0.65 * near));
+    light.current.intensity = 0.05 * flicker * near;
   });
   return (
     <>

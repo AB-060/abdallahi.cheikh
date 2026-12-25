@@ -90,6 +90,31 @@ for (const prof of profiles) {
     check(`scroll → ${SECTIONS[i]} (progress ${s.progress.toFixed(2)}, section ${s.section})`, Math.abs(s.progress - i) < 0.05 && s.section === i && Math.abs(s.smooth - i) < 0.12);
     await page.screenshot({ path: `${SHOTS}/${prof.name}-${String(i + 3).padStart(2, '0')}-${SECTIONS[i]}.jpg`, quality: 85 });
     if (prof.name === 'desktop') run.fps[SECTIONS[i]] = await fps(page, 2000);
+
+    // desktop interactions: click the avatar in About (smoke gesture), hover a skill in Skills
+    if (prof.name === 'desktop' && i === 1) {
+      let hit = null;
+      for (const [x, y] of [[1050, 450], [1060, 520], [1040, 600], [1000, 500], [1100, 480]]) {
+        await page.mouse.click(x, y);
+        await sleep(300);
+        if (await page.evaluate(() => window.__exp.avatar.actions.SmokeGesture.isRunning())) { hit = [x, y]; break; }
+      }
+      check(`click on the avatar plays SmokeGesture (at ${hit})`, hit);
+      await sleep(2200);
+      await page.screenshot({ path: `${SHOTS}/${prof.name}-04b-about-smoke-gesture.jpg`, quality: 85 });
+      await sleep(6500);
+      const back = await page.evaluate(() => ({ g: window.__exp.avatar.actions.SmokeGesture.isRunning(), w: window.__exp.avatar.actions.Idle.getEffectiveWeight() }));
+      check('gesture returns to Idle', !back.g && back.w > 0.99);
+      await page.mouse.click(300, 450);
+      await sleep(300);
+      check('click on a text panel does not trigger the gesture', !(await page.evaluate(() => window.__exp.avatar.actions.SmokeGesture.isRunning())));
+    }
+    if (prof.name === 'desktop' && i === 2) {
+      await page.hover('.skills__group li >> nth=1');
+      await sleep(400);
+      check('hovering a skill in the list selects its 3D word (motion.hoverSkill)', (await page.evaluate(() => window.__exp.motion.hoverSkill)) === 1);
+      await page.mouse.move(10, 10);
+    }
   }
   // project cards further down (desktop only): screenshot a mid-projects frame
   if (prof.name === 'desktop') {

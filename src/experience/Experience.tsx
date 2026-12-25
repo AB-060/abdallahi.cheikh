@@ -40,6 +40,9 @@ export default function Experience() {
   return (
     <Canvas
       className="webgl"
+      // the DOM journey sits above the canvas: listen on the page root so 3D hover and click still work
+      eventSource={document.getElementById('root') ?? undefined}
+      eventPrefix="client"
       shadows={{ type: THREE.PCFShadowMap }}
       dpr={[1, dprMax]}
       camera={{ fov: 30, near: 0.1, far: 120, position: [0, 1.3, 5.4] }}

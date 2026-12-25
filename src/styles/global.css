@@ -401,7 +401,7 @@ canvas.webgl {
 .display {
   font-family: var(--display);
   font-weight: 400;
-  font-size: clamp(44px, 5.8vw, 96px);
+  font-size: clamp(40px, 4.8vw, 84px);
   line-height: 0.92;
   letter-spacing: 0.005em;
   text-transform: uppercase;
