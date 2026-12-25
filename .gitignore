@@ -26,3 +26,6 @@ playwright-report/
 .env
 .env.*
 !.env.example
+
+# --- Vercel CLI link and its local token file (.env.local, covered by .env.* above)
+.vercel/
